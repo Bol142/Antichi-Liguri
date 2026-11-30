@@ -33,8 +33,6 @@
   </script>
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" crossorigin="" />
 
   <style>
     body {
@@ -48,25 +46,6 @@
       height: 100%;
       background: #EFECE6;
       z-index: 1;
-    }
-
-    .custom-cluster {
-      background: rgba(20, 20, 19, 0.92);
-      color: #FAF9F6;
-      border: 2px solid #FAF9F6;
-      border-radius: 9999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-weight: 500;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
-      transition: transform 0.15s ease;
-    }
-    .custom-cluster:hover {
-      transform: scale(1.08);
-      background: #9E2A2B;
     }
 
     .custom-pin {
@@ -175,10 +154,6 @@
           Legenda simboli &amp; categorie
         </div>
         <div id="mapLegend" class="space-y-1.5 text-xs"></div>
-        <div class="mt-2 pt-2 border-t border-rule text-[11px] text-muted flex items-center gap-2">
-          <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-ink text-paper font-mono text-[9px]">5</span>
-          <span>De-zooma per raggruppare i siti vicini</span>
-        </div>
       </div>
 
       <button id="resetZoomBtn" type="button" class="absolute top-3 right-3 z-[400] bg-panel border border-rule px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider text-ink hover:border-ink shadow-sm">
@@ -208,12 +183,11 @@
   <footer class="border-t border-rule bg-paper py-3 px-4 sm:px-8 text-[11px] text-muted">
     <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <span id="statusMessage">Sorgente dati: contenuti_mappa_liguri.csv</span>
-      <span class="font-mono">Leaflet · OpenStreetMap · MarkerCluster · PapaParse</span>
+      <span class="font-mono">Leaflet · OpenStreetMap · PapaParse</span>
     </div>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
   <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js" crossorigin=""></script>
 
   <script>
@@ -296,22 +270,8 @@
       maxZoom: 19
     }).addTo(map);
 
-    const clusterGroup = L.markerClusterGroup({
-      maxClusterRadius: 42,
-      spiderfyOnMaxZoom: true,
-      showCoverageOnHover: false,
-      iconCreateFunction: function (cluster) {
-        const count = cluster.getChildCount();
-        const size = count < 10 ? 34 : count < 50 ? 40 : 46;
-        return L.divIcon({
-          html: `<div class="custom-cluster" style="width:${size}px;height:${size}px;">${count}</div>`,
-          className: "",
-          iconSize: [size, size]
-        });
-      }
-    });
-    map.addLayer(clusterGroup);
-
+    // LayerGroup semplice: nessun accorpamento/cluster dei puntini
+    const markersLayer = L.layerGroup().addTo(map);
     const markersById = {};
 
     function normalizzaRighe(rows) {
@@ -440,13 +400,13 @@
     }
 
     function renderMappa(datiFiltrati) {
-      clusterGroup.clearLayers();
+      markersLayer.clearLayers();
       Object.keys(markersById).forEach(k => delete markersById[k]);
 
       datiFiltrati.forEach(item => {
         const stile = getStileCategoria(item.categoria);
         const isSelected = item.id === sitoSelezionatoId;
-        const size = isSelected ? 26 : 20;
+        const size = isSelected ? 24 : 18;
 
         const icon = L.divIcon({
           html: `<div class="custom-pin" style="width:${size}px;height:${size}px;">${creaSvgSimbolo(stile.forma, stile.colore, size)}</div>`,
@@ -455,7 +415,11 @@
           iconAnchor: [size / 2, size / 2]
         });
 
-        const marker = L.marker([item.lat, item.lon], { icon });
+        const marker = L.marker([item.lat, item.lon], {
+          icon,
+          zIndexOffset: isSelected ? 1000 : 0
+        });
+
         marker.bindPopup(`
           <div class="min-w-[190px]">
             <div class="text-[10px] font-mono uppercase tracking-wider text-neutral-500">${item.categoria}</div>
@@ -467,12 +431,14 @@
         marker.on("click", () => {
           sitoSelezionatoId = item.id;
           mostraTab("detail");
+          renderMappa(datiFiltrati);
           renderDettaglio();
           renderElenco(datiFiltrati);
+          markersById[item.id]?.openPopup();
         });
 
         markersById[item.id] = marker;
-        clusterGroup.addLayer(marker);
+        markersLayer.addLayer(marker);
       });
     }
 
@@ -587,14 +553,14 @@
       map.setView([item.lat, item.lon], 12, { animate: true });
       const marker = markersById[id];
       if (marker) {
-        clusterGroup.zoomToShowLayer(marker, () => marker.openPopup());
+        marker.openPopup();
       }
     }
 
     function selezionaDaElenco(id) {
       sitoSelezionatoId = id;
       mostraTab("detail");
-      renderDettaglio();
+      aggiornaTutto();
       centraSuSito(id);
     }
 
