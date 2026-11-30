@@ -3,14 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Osservatorio dei Liguri Antichi — Atlante Storico-Archeologico</title>
+  <title>Osservatorio dei Liguri Antichi — I Liguri e Roma</title>
 
-  <!-- Google Fonts: stile editoriale europeo (Newsreader + Inter + JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -34,7 +32,6 @@
     };
   </script>
 
-  <!-- Leaflet CSS + MarkerCluster CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" crossorigin="" />
@@ -53,9 +50,8 @@
       z-index: 1;
     }
 
-    /* Personalizzazione cluster (macro-punti allo zoom-out) */
     .custom-cluster {
-      background: rgba(20, 20, 19, 0.9);
+      background: rgba(20, 20, 19, 0.92);
       color: #FAF9F6;
       border: 2px solid #FAF9F6;
       border-radius: 9999px;
@@ -65,7 +61,7 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
       font-weight: 500;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
       transition: transform 0.15s ease;
     }
     .custom-cluster:hover {
@@ -73,7 +69,6 @@
       background: #9E2A2B;
     }
 
-    /* Segnaposti custom SVG */
     .custom-pin {
       display: flex;
       align-items: center;
@@ -84,7 +79,6 @@
       transform: scale(1.22);
     }
 
-    /* Popup minimale stile editoriale */
     .leaflet-popup-content-wrapper {
       border-radius: 2px;
       box-shadow: 0 4px 16px rgba(0,0,0,0.12);
@@ -100,7 +94,6 @@
       border: 1px solid #DCDCD6;
     }
 
-    /* Scrollbar sottile */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -115,13 +108,11 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Barra superiore stile rivista -->
   <div class="bg-ink text-paper text-[11px] font-mono uppercase tracking-widest px-4 py-1.5 flex items-center justify-between">
     <span>Atlante Storico &amp; Cartografia</span>
-    <span class="hidden sm:inline text-neutral-400">Edizione Italiana · Prototipo CSV / GeoJSON</span>
+    <span class="hidden sm:inline text-neutral-400">I Liguri e Roma · OpenStreetMap</span>
   </div>
 
-  <!-- Testata editoriale -->
   <header class="border-b border-rule bg-panel">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 py-5 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
       <div>
@@ -129,154 +120,130 @@
           Osservatorio Tematico
         </div>
         <h1 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-ink leading-tight">
-          Geografia dell’antico popolo dei Liguri
+          I Liguri e Roma — Geografia storica e luoghi
         </h1>
         <p class="text-sm text-muted max-w-2xl mt-1.5 leading-relaxed">
-          Mappatura interattiva degli insediamenti d’altura, delle necropoli, dei santuari rupestri e delle vie transappenniniche tra Età del Ferro e romanizzazione.
+          Mappatura interattiva degli insediamenti liguri, dei ripostigli, dei musei archeologici e delle città etrusche, greche e celtiche in relazione con il mondo ligure.
         </p>
       </div>
 
-      <!-- Azioni CSV -->
       <div class="flex flex-wrap items-center gap-2.5 shrink-0">
         <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium border border-ink bg-ink text-paper hover:bg-neutral-800 transition">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
           </svg>
-          <span>Carica il tuo file CSV</span>
+          <span>Carica CSV locale</span>
           <input type="file" id="csvFileInput" accept=".csv,text/csv" class="hidden" />
         </label>
 
-        <button id="downloadTemplateBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium border border-rule bg-paper text-ink hover:border-ink transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-          <span>Scarica CSV d’esempio</span>
+        <button id="reloadCsvBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium border border-rule bg-paper text-ink hover:border-ink transition">
+          <span>Ricarica CSV</span>
         </button>
       </div>
     </div>
 
-    <!-- Barra filtri e ricerca -->
     <div class="border-t border-rule bg-paper/70">
       <div class="max-w-[1600px] mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-        <!-- Filtri Categoria -->
         <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
-          <span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Tipologia:</span>
-          <!-- Popolato via JS -->
+          <span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Categoria:</span>
         </div>
 
-        <!-- Ricerca + Contatore -->
         <div class="flex items-center gap-3 w-full sm:w-auto">
           <div class="relative flex-1 sm:w-64">
             <input
               type="text"
               id="searchInput"
-              placeholder="Cerca sito, località, periodo..."
+              placeholder="Cerca sito, museo, pagina, nota..."
               class="w-full bg-panel border border-rule px-3 py-1.5 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-ink"
             />
           </div>
           <span id="counterBadge" class="text-xs font-mono text-muted whitespace-nowrap">
-            5 siti
+            0 siti
           </span>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Area principale: Mappa + Dossier Laterale -->
   <main class="flex-1 max-w-[1600px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 border-x border-rule bg-panel">
 
-    <!-- Colonna Mappa (7 colonne su desktop) -->
     <div class="lg:col-span-7 relative h-[52vh] lg:h-[calc(100vh-205px)] min-h-[420px] border-b lg:border-b-0 lg:border-r border-rule">
       <div id="map"></div>
 
-      <!-- Legenda flottante in basso a sinistra -->
       <div class="absolute bottom-4 left-4 z-[400] bg-panel/95 backdrop-blur-sm border border-rule px-3.5 py-2.5 shadow-sm max-w-xs">
         <div class="text-[10px] font-mono uppercase tracking-widest text-muted mb-2">
           Legenda simboli &amp; categorie
         </div>
         <div id="mapLegend" class="space-y-1.5 text-xs"></div>
         <div class="mt-2 pt-2 border-t border-rule text-[11px] text-muted flex items-center gap-2">
-          <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-ink text-paper font-mono text-[9px]">3</span>
+          <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-ink text-paper font-mono text-[9px]">5</span>
           <span>De-zooma per raggruppare i siti vicini</span>
         </div>
       </div>
 
-      <!-- Pulsante reset vista -->
       <button id="resetZoomBtn" type="button" class="absolute top-3 right-3 z-[400] bg-panel border border-rule px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider text-ink hover:border-ink shadow-sm">
         Vista generale
       </button>
     </div>
 
-    <!-- Colonna Dossier / Scheda Storica (5 colonne su desktop) -->
     <aside class="lg:col-span-5 lg:h-[calc(100vh-205px)] overflow-y-auto flex flex-col bg-panel">
-      <!-- Tab Switcher: Scheda Sito vs Elenco Completo -->
       <div class="sticky top-0 z-10 bg-panel border-b border-rule px-6 py-2.5 flex items-center justify-between">
         <div class="flex items-center gap-4 text-xs font-mono uppercase tracking-wider">
           <button id="tabDetailBtn" class="pb-1 border-b-2 border-ink text-ink font-medium">
-            Scheda storica
+            Scheda sito
           </button>
           <button id="tabListBtn" class="pb-1 border-b-2 border-transparent text-muted hover:text-ink">
-            Indice luoghi (<span id="listCount">5</span>)
+            Indice luoghi (<span id="listCount">0</span>)
           </button>
         </div>
-        <span id="activeIdBadge" class="text-[11px] font-mono text-muted">LIG-001</span>
+        <span id="activeIdBadge" class="text-[11px] font-mono text-muted">—</span>
       </div>
 
-      <!-- Vista 1: Scheda Dettaglio Sito Selezionato -->
-      <div id="detailView" class="p-6 sm:p-8 flex-1">
-        <!-- Popolato dinamicamente -->
-      </div>
-
-      <!-- Vista 2: Elenco testuale di tutti i luoghi -->
-      <div id="listView" class="hidden divide-y divide-rule">
-        <!-- Popolato dinamicamente -->
-      </div>
+      <div id="detailView" class="p-6 sm:p-8 flex-1"></div>
+      <div id="listView" class="hidden divide-y divide-rule"></div>
     </aside>
 
   </main>
 
-  <!-- Footer -->
   <footer class="border-t border-rule bg-paper py-3 px-4 sm:px-8 text-[11px] text-muted">
     <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-      <span>Nota metodologica: le coordinate e le schede presenti sono esempi dimostrativi modificabili tramite file CSV.</span>
-      <span class="font-mono">Leaflet · MarkerCluster · PapaParse</span>
+      <span id="statusMessage">Sorgente dati: contenuti_mappa_liguri.csv</span>
+      <span class="font-mono">Leaflet · OpenStreetMap · MarkerCluster · PapaParse</span>
     </div>
   </footer>
 
-  <!-- Librerie JS: Leaflet, MarkerCluster, PapaParse -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
   <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js" crossorigin=""></script>
 
   <script>
-    // =========================================================================
-    // 1. TABELLA DI TRADUZIONE VISIVA (Categoria -> Colore + Forma SVG)
-    // =========================================================================
+    const CSV_DEFAULT_URL = "contenuti_mappa_liguri.csv";
+
     const STILE_PER_CATEGORIA = {
-      "Insediamento / Castelliere": {
+      "Sito / Insediamento ligure": {
         colore: "#B91C1C",
         forma: "cerchio",
-        etichetta: "Insediamento / Castelliere"
+        etichetta: "Sito / Insediamento ligure"
       },
-      "Necropoli / Sepoltura": {
-        colore: "#1D4ED8",
-        forma: "rombo",
-        etichetta: "Necropoli / Sepoltura"
-      },
-      "Sito rupestre / Culto": {
-        colore: "#B45309",
-        forma: "triangolo",
-        etichetta: "Sito rupestre / Culto"
-      },
-      "Emporio / Centro costiero": {
+      "Museo / Parco archeologico": {
         colore: "#15803D",
         forma: "quadrato",
-        etichetta: "Emporio / Centro costiero"
+        etichetta: "Museo / Parco archeologico"
       },
-      "Via / Valico": {
-        colore: "#374151",
+      "Emporio / Città etrusca": {
+        colore: "#7E22CE",
+        forma: "rombo",
+        etichetta: "Emporio / Città etrusca"
+      },
+      "Colonia greca / marsigliese": {
+        colore: "#1D4ED8",
+        forma: "triangolo",
+        etichetta: "Colonia greca / marsigliese"
+      },
+      "Città celtica": {
+        colore: "#B45309",
         forma: "croce",
-        etichetta: "Via / Valico"
+        etichetta: "Città celtica"
       }
     };
 
@@ -287,139 +254,50 @@
     };
 
     function getStileCategoria(categoria) {
-      if (!categoria) return STILE_DEFAULT;
+      if (!categoria || !String(categoria).trim()) return STILE_DEFAULT;
       const key = Object.keys(STILE_PER_CATEGORIA).find(
-        k => k.toLowerCase() === categoria.trim().toLowerCase()
+        k => k.toLowerCase() === String(categoria).trim().toLowerCase()
       );
-      return key ? STILE_PER_CATEGORIA[key] : { ...STILE_DEFAULT, etichetta: categoria };
+      return key ? STILE_PER_CATEGORIA[key] : { ...STILE_DEFAULT, etichetta: String(categoria).trim() };
     }
 
     function creaSvgSimbolo(forma, colore, size = 18) {
       const stroke = "#FFFFFF";
       const sw = 1.8;
       if (forma === "rombo") {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24">
-          <polygon points="12,2 22,12 12,22 2,12" fill="${colore}" stroke="${stroke}" stroke-width="${sw}"/>
-        </svg>`;
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><polygon points="12,2 22,12 12,22 2,12" fill="${colore}" stroke="${stroke}" stroke-width="${sw}"/></svg>`;
       }
       if (forma === "triangolo") {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24">
-          <polygon points="12,3 22,20 2,20" fill="${colore}" stroke="${stroke}" stroke-width="${sw}"/>
-        </svg>`;
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><polygon points="12,3 22,20 2,20" fill="${colore}" stroke="${stroke}" stroke-width="${sw}"/></svg>`;
       }
       if (forma === "quadrato") {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24">
-          <rect x="4" y="4" width="16" height="16" rx="2" fill="${colore}" stroke="${stroke}" stroke-width="${sw}"/>
-        </svg>`;
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="${colore}" stroke="${stroke}" stroke-width="${sw}"/></svg>`;
       }
       if (forma === "croce") {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="9" fill="${colore}" stroke="${stroke}" stroke-width="${sw}"/>
-          <path d="M12 7v10M7 12h10" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>
-        </svg>`;
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="${colore}" stroke="${stroke}" stroke-width="${sw}"/><path d="M12 7v10M7 12h10" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/></svg>`;
       }
-      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="8.5" fill="${colore}" stroke="${stroke}" stroke-width="${sw}"/>
-      </svg>`;
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="${colore}" stroke="${stroke}" stroke-width="${sw}"/></svg>`;
     }
 
-    // =========================================================================
-    // 2. DATASET INIZIALE DI ESEMPIO (5 punti di categorie diverse)
-    // =========================================================================
-    const DATI_INIZIALI = [
-      {
-        id: "LIG-001",
-        nome: "Castelliere di Monte Castellaro",
-        sottotitolo: "Zignago (SP), Val di Vara",
-        categoria: "Insediamento / Castelliere",
-        periodo: "Età del Ferro (VI – II sec. a.C.)",
-        lat: 44.2412,
-        lon: 9.7785,
-        affidabilita: "Verificata",
-        sintesi: "Insediamento fortificato d'altura posto a controllo delle dorsali tra Val di Vara e Lunigiana.",
-        testo_storico: "Il Monte Castellaro di Zignago rappresenta uno degli esempi più studiati di insediamento d'altura ligure dell'Appennino orientale. Collocato in posizione dominante lungo le vie di crinale che collegavano la costa tirrenica all'entroterra padano, il sito presenta strutture difensive a terrazzamenti e mura a secco.\n\nLe indagini stratigrafiche hanno restituito ceramica d'impasto locale accanto a materiali d'importazione etrusca e poi romana, testimoniando la vitalità degli scambi commerciali prima della definitiva sottomissione a Roma nel II secolo a.C.",
-        fonti: "Scavi T. Mannoni (1970–1980); Archeologia in Liguria"
-      },
-      {
-        id: "LIG-002",
-        nome: "Necropoli di Chiavari",
-        sottotitolo: "Chiavari (GE), Tigullio",
-        categoria: "Necropoli / Sepoltura",
-        periodo: "Età del Ferro (VIII – VI sec. a.C.)",
-        lat: 44.3168,
-        lon: 9.3225,
-        affidabilita: "Verificata",
-        sintesi: "Vasta necropoli a incinerazione con tombe a cassetta litica e ricchi corredi metallici e ceramici.",
-        testo_storico: "Scoperta alla fine degli anni Cinquanta durante lavori urbanistici, la necropoli preromana di Chiavari costituisce un caposaldo fondamentale per comprendere la società ligure della prima Età del Ferro.\n\nLe sepolture, prevalentemente a incinerazione entro cassette litiche, rivelano una comunità strutturata e aperta ai traffici marittimi tirrenici: nei corredi compaiono fibule in bronzo, armi, elementi d'ornamento in ambra e vasi etrusco-corinzi che attestano contatti regolari con l'Etruria settentrionale.",
-        fonti: "N. Lamboglia, Rivista di Studi Liguri; Museo Archeologico di Chiavari"
-      },
-      {
-        id: "LIG-003",
-        nome: "Monte Bego e Valle delle Meraviglie",
-        sottotitolo: "Tenda (Alpi Marittime), massiccio del Mercantour",
-        categoria: "Sito rupestre / Culto",
-        periodo: "Età del Rame – Età del Bronzo",
-        lat: 44.0755,
-        lon: 7.4512,
-        affidabilita: "Verificata",
-        sintesi: "Santuario montano d'alta quota con oltre quarantamila incisioni rupestri protostoriche.",
-        testo_storico: "Attorno alle pendici del Monte Bego, oltre i 2.000 metri di altitudine, si concentra uno dei più imponenti complessi di arte rupestre d'Europa. Le rocce levigate dai ghiacciai conservano decine di migliaia di figurazioni martellinate: figure cornute (bovini e aratri), pugnali, alabarde e figure antropomorfe.\n\nPer le popolazioni protostoriche dell'area alpino-ligure, la montagna rappresentava un luogo sacro legato ai culti delle acque, dei pascoli estivi e della fertilità agricola.",
-        fonti: "H. de Lumley, Le Mont Bego; corpus delle incisioni delle Meraviglie"
-      },
-      {
-        id: "LIG-004",
-        nome: "Oppidum ed Emporio di Genua",
-        sottotitolo: "Genova (GE), Collina di Castello",
-        categoria: "Emporio / Centro costiero",
-        periodo: "Età del Ferro (V – II sec. a.C.)",
-        lat: 44.4056,
-        lon: 8.9314,
-        affidabilita: "Verificata",
-        sintesi: "Principale scalo marittimo dei Liguri Genuates, snodo tra rotte mediterranee e valichi appenninici.",
-        testo_storico: "Arroccato sulla collina di Castello a dominio dell'insenatura del Porto Antico, l'abitato preromano di Genua svolgeva la funzione di emporio di mediazione tra mercanti greci, etruschi, punici e le tribù liguri dell'interno.\n\nDistrutta nel 205 a.C. dal cartaginese Magone durante la seconda guerra punica e ricostruita con l'appoggio di Roma, Genua mantenne un ruolo chiave anche in età repubblicana, come documentato dalla celebre Tavola di Polcevera (117 a.C.).",
-        fonti: "Tito Livio, Ab Urbe Condita XXVIII, 46; Tavola di Polcevera (CIL V, 7749)"
-      },
-      {
-        id: "LIG-005",
-        nome: "Valico dei Giovi e direttrice della Polcevera",
-        sottotitolo: "Passo dei Giovi (GE), Appennino Ligure",
-        categoria: "Via / Valico",
-        periodo: "Età preromana – II sec. a.C.",
-        lat: 44.5485,
-        lon: 8.9360,
-        affidabilita: "Indicativa / Tracciato storico",
-        sintesi: "Corridoio naturale di attraversamento appenninico tra il bacino genovese e la Pianura Padana.",
-        testo_storico: "I valichi più bassi dell'Appennino ligure centrale costituirono fin dalla preistoria i punti obbligati di transito stagionale e commerciale tra la costa e l'Oltregiogo.\n\nLungo queste direttrici passavano il sale, i metalli e le ceramiche importate dal mare verso i centri padani. Nel 148 a.C. il tracciato venne sistemato e monumentalizzato con la costruzione della Via Postumia, consolidando il controllo romano sul territorio dei Liguri.",
-        fonti: "Itineraria romana; studi sulla viabilità storica dell'Oltregiogo"
-      }
-    ];
-
-    // =========================================================================
-    // 3. STATO DELL'APPLICAZIONE
-    // =========================================================================
-    let dataset = [...DATI_INIZIALI];
+    let dataset = [];
     let categoriaAttiva = "Tutte";
     let queryRicerca = "";
-    let sitoSelezionatoId = dataset[0]?.id || null;
-    let vistaAttiva = "detail";
+    let sitoSelezionatoId = null;
 
-    // =========================================================================
-    // 4. INIZIALIZZAZIONE MAPPA LEAFLET + MARKER CLUSTER
-    // =========================================================================
     const map = L.map("map", {
-      center: [44.28, 8.85],
+      center: [44.3727, 8.7547],
       zoom: 8,
       zoomControl: true
     });
 
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      subdomains: "abcd",
-      maxZoom: 18
+    // Fornitore cartografico OpenStreetMap
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19
     }).addTo(map);
 
     const clusterGroup = L.markerClusterGroup({
-      maxClusterRadius: 48,
+      maxClusterRadius: 42,
       spiderfyOnMaxZoom: true,
       showCoverageOnHover: false,
       iconCreateFunction: function (cluster) {
@@ -436,28 +314,92 @@
 
     const markersById = {};
 
-    // =========================================================================
-    // 5. RENDERING LEGENDA, FILTRI, MAPPA E SCHEDE
-    // =========================================================================
+    function normalizzaRighe(rows) {
+      return rows
+        .map((row, idx) => {
+          const clean = {};
+          Object.keys(row || {}).forEach(k => {
+            const nk = String(k || "").replace(/^\uFEFF/, "").trim().toLowerCase();
+            const val = row[k];
+            clean[nk] = val === null || val === undefined ? "" : String(val).trim();
+          });
+          return {
+            id: clean.id || `LIG-${String(idx + 1).padStart(3, "0")}`,
+            nome: clean.nome || "Sito senza nome",
+            sottotitolo: clean.sottotitolo || "",
+            categoria: clean.categoria || "Sito / Insediamento ligure",
+            periodo: clean.periodo || "",
+            lat: parseFloat(clean.lat.replace(",", ".")),
+            lon: parseFloat(clean.lon.replace(",", ".")),
+            affidabilita: clean.affidabilita || "",
+            sintesi: clean.sintesi || "",
+            testo_storico: clean.testo_storico || "",
+            fonti: clean.fonti || "",
+            immagine_url: clean.immagine_url || ""
+          };
+        })
+        .filter(r => !isNaN(r.lat) && !isNaN(r.lon));
+    }
+
+    function applicaDataset(righeValide, fonteLabel) {
+      dataset = righeValide;
+      categoriaAttiva = "Tutte";
+      queryRicerca = "";
+      document.getElementById("searchInput").value = "";
+      sitoSelezionatoId = dataset[0]?.id || null;
+      document.getElementById("statusMessage").textContent = `Sorgente dati: ${fonteLabel} (${dataset.length} luoghi)`;
+      aggiornaTutto();
+
+      if (dataset.length > 0) {
+        const bounds = L.latLngBounds(dataset.map(d => [d.lat, d.lon]));
+        map.fitBounds(bounds, { padding: [45, 45], maxZoom: 10 });
+      }
+    }
+
+    function caricaCsvDaUrl(url = CSV_DEFAULT_URL) {
+      fetch(`${url}?t=${Date.now()}`)
+        .then(res => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.text();
+        })
+        .then(csvText => {
+          Papa.parse(csvText, {
+            header: true,
+            skipEmptyLines: true,
+            complete: function (results) {
+              const righeValide = normalizzaRighe(results.data);
+              applicaDataset(righeValide, url);
+            }
+          });
+        })
+        .catch(() => {
+          document.getElementById("statusMessage").textContent =
+            `Apri tramite GitHub Pages/server locale oppure usa "Carica CSV locale" per selezionare ${url}.`;
+          aggiornaTutto();
+        });
+    }
+
     function renderLegenda() {
       const container = document.getElementById("mapLegend");
       const categoriePresenti = [...new Set(dataset.map(d => d.categoria))];
-      container.innerHTML = categoriePresenti.map(cat => {
-        const stile = getStileCategoria(cat);
-        return `
-          <div class="flex items-center gap-2">
-            <span class="shrink-0">${creaSvgSimbolo(stile.forma, stile.colore, 15)}</span>
-            <span class="text-ink truncate">${stile.etichetta}</span>
-          </div>
-        `;
-      }).join("");
+      container.innerHTML = categoriePresenti.length
+        ? categoriePresenti.map(cat => {
+            const stile = getStileCategoria(cat);
+            return `
+              <div class="flex items-center gap-2">
+                <span class="shrink-0">${creaSvgSimbolo(stile.forma, stile.colore, 15)}</span>
+                <span class="text-ink truncate">${stile.etichetta}</span>
+              </div>
+            `;
+          }).join("")
+        : `<div class="text-muted">Nessun dato caricato</div>`;
     }
 
     function renderFiltri() {
       const container = document.getElementById("categoryFilters");
       const categorie = ["Tutte", ...new Set(dataset.map(d => d.categoria))];
 
-      container.innerHTML = `<span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Tipologia:</span>` +
+      container.innerHTML = `<span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Categoria:</span>` +
         categorie.map(cat => {
           const isActive = cat === categoriaAttiva;
           const stile = cat === "Tutte" ? null : getStileCategoria(cat);
@@ -469,9 +411,7 @@
               type="button"
               data-cat="${cat}"
               class="filter-btn inline-flex items-center gap-1.5 px-2.5 py-1 text-xs border transition ${
-                isActive
-                  ? "bg-ink text-paper border-ink font-medium"
-                  : "bg-panel text-ink border-rule hover:border-ink"
+                isActive ? "bg-ink text-paper border-ink font-medium" : "bg-panel text-ink border-rule hover:border-ink"
               }"
             >
               ${dot}
@@ -493,12 +433,7 @@
         const matchCat = categoriaAttiva === "Tutte" || item.categoria === categoriaAttiva;
         const q = queryRicerca.trim().toLowerCase();
         const matchQuery = !q || [
-          item.nome,
-          item.sottotitolo,
-          item.categoria,
-          item.periodo,
-          item.sintesi,
-          item.testo_storico
+          item.id, item.nome, item.sottotitolo, item.categoria, item.periodo, item.sintesi, item.testo_storico, item.fonti
         ].some(field => (field || "").toLowerCase().includes(q));
         return matchCat && matchQuery;
       });
@@ -509,30 +444,23 @@
       Object.keys(markersById).forEach(k => delete markersById[k]);
 
       datiFiltrati.forEach(item => {
-        const lat = parseFloat(item.lat);
-        const lon = parseFloat(item.lon);
-        if (isNaN(lat) || isNaN(lon)) return;
-
         const stile = getStileCategoria(item.categoria);
         const isSelected = item.id === sitoSelezionatoId;
         const size = isSelected ? 26 : 20;
 
         const icon = L.divIcon({
-          html: `<div class="custom-pin" style="width:${size}px;height:${size}px;">
-                  ${creaSvgSimbolo(stile.forma, stile.colore, size)}
-                 </div>`,
+          html: `<div class="custom-pin" style="width:${size}px;height:${size}px;">${creaSvgSimbolo(stile.forma, stile.colore, size)}</div>`,
           className: "",
           iconSize: [size, size],
           iconAnchor: [size / 2, size / 2]
         });
 
-        const marker = L.marker([lat, lon], { icon });
-
+        const marker = L.marker([item.lat, item.lon], { icon });
         marker.bindPopup(`
           <div class="min-w-[190px]">
             <div class="text-[10px] font-mono uppercase tracking-wider text-neutral-500">${item.categoria}</div>
             <div class="font-serif text-base font-medium text-neutral-900 mt-0.5">${item.nome}</div>
-            <div class="text-[11px] text-neutral-600 mt-0.5">${item.sottotitolo || ""}</div>
+            ${item.sintesi ? `<div class="text-[11px] text-neutral-600 mt-0.5">${item.sintesi}</div>` : ""}
           </div>
         `);
 
@@ -562,7 +490,7 @@
       badgeId.textContent = item.id || "";
       const stile = getStileCategoria(item.categoria);
 
-      const paragrafi = (item.testo_storico || item.sintesi || "")
+      const paragrafi = (item.testo_storico || "")
         .split(/\n+/)
         .filter(p => p.trim().length > 0)
         .map(p => `<p class="mb-4 leading-relaxed text-[15px] text-ink/90">${p}</p>`)
@@ -584,31 +512,31 @@
           <div class="grid grid-cols-2 gap-3 my-5 py-3.5 border-y border-rule text-xs">
             <div>
               <div class="font-mono text-[10px] uppercase tracking-wider text-muted">Cronologia</div>
-              <div class="font-medium text-ink mt-0.5">${item.periodo || "Non specificata"}</div>
+              <div class="font-medium text-ink mt-0.5">${item.periodo || "—"}</div>
             </div>
             <div>
-              <div class="font-mono text-[10px] uppercase tracking-wider text-muted">Localizzazione</div>
-              <div class="font-medium text-ink mt-0.5">${item.affidabilita || "Verificata"}</div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-muted">Affidabilità</div>
+              <div class="font-medium text-ink mt-0.5">${item.affidabilita || "—"}</div>
             </div>
             <div class="col-span-2">
               <div class="font-mono text-[10px] uppercase tracking-wider text-muted">Coordinate</div>
-              <div class="font-mono text-[11px] text-ink mt-0.5">${Number(item.lat).toFixed(4)}° N, ${Number(item.lon).toFixed(4)}° E</div>
+              <div class="font-mono text-[11px] text-ink mt-0.5">${item.lat.toFixed(5)}° N, ${item.lon.toFixed(5)}° E</div>
             </div>
           </div>
 
-          ${item.sintesi ? `
-            <blockquote class="border-l-2 border-ink pl-3.5 py-0.5 mb-5 text-sm italic font-serif text-ink/85">
-              ${item.sintesi}
-            </blockquote>
-          ` : ""}
+          ${item.sintesi ? `<blockquote class="border-l-2 border-ink pl-3.5 py-0.5 mb-5 text-sm italic font-serif text-ink/85">${item.sintesi}</blockquote>` : ""}
 
-          <div class="prose-editorial">
-            ${paragrafi}
-          </div>
+          ${paragrafi ? `<div>${paragrafi}</div>` : `<p class="text-sm italic text-muted">Descrizione storica estesa non ancora inserita nel CSV.</p>`}
+
+          ${item.immagine_url ? `
+            <div class="mt-5">
+              <img src="${item.immagine_url}" alt="${item.nome}" class="w-full max-h-64 object-cover border border-rule" />
+            </div>
+          ` : ""}
 
           ${item.fonti ? `
             <div class="mt-6 pt-4 border-t border-rule">
-              <div class="font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Fonti &amp; Bibliografia</div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Riferimenti / Pagine</div>
               <p class="text-xs text-muted leading-relaxed">${item.fonti}</p>
             </div>
           ` : ""}
@@ -646,22 +574,17 @@
                 <span class="text-[10px] font-mono text-muted">${item.id}</span>
               </div>
               <div class="font-serif text-lg font-medium text-ink mt-0.5">${item.nome}</div>
-              <div class="text-xs text-muted mt-0.5">${item.sottotitolo || ""} · ${item.periodo || ""}</div>
+              ${item.sintesi ? `<div class="text-xs text-muted mt-0.5 line-clamp-2">${item.sintesi}</div>` : ""}
             </div>
           </button>
         `;
       }).join("");
     }
 
-    // =========================================================================
-    // 6. INTERAZIONI UI E CARICAMENTO CSV
-    // =========================================================================
     function centraSuSito(id) {
       const item = dataset.find(d => d.id === id);
       if (!item) return;
-      const lat = parseFloat(item.lat);
-      const lon = parseFloat(item.lon);
-      map.setView([lat, lon], 12, { animate: true });
+      map.setView([item.lat, item.lon], 12, { animate: true });
       const marker = markersById[id];
       if (marker) {
         clusterGroup.zoomToShowLayer(marker, () => marker.openPopup());
@@ -676,7 +599,6 @@
     }
 
     function mostraTab(tab) {
-      vistaAttiva = tab;
       const detailView = document.getElementById("detailView");
       const listView = document.getElementById("listView");
       const tabDetailBtn = document.getElementById("tabDetailBtn");
@@ -717,66 +639,36 @@
       aggiornaTutto();
     });
     document.getElementById("resetZoomBtn").addEventListener("click", () => {
-      map.setView([44.28, 8.85], 8, { animate: true });
+      if (dataset.length > 0) {
+        const bounds = L.latLngBounds(dataset.map(d => [d.lat, d.lon]));
+        map.fitBounds(bounds, { padding: [45, 45], maxZoom: 10 });
+      } else {
+        map.setView([44.3727, 8.7547], 8, { animate: true });
+      }
     });
+    document.getElementById("reloadCsvBtn").addEventListener("click", () => caricaCsvDaUrl(CSV_DEFAULT_URL));
 
     document.getElementById("csvFileInput").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
-
       Papa.parse(file, {
         header: true,
         skipEmptyLines: true,
         complete: function (results) {
-          const righeValide = results.data
-            .map((row, idx) => ({
-              id: row.id || `LIG-${String(idx + 1).padStart(3, "0")}`,
-              nome: row.nome || "Sito senza nome",
-              sottotitolo: row.sottotitolo || "",
-              categoria: row.categoria || "Altro sito",
-              periodo: row.periodo || "",
-              lat: parseFloat(String(row.lat || "").replace(",", ".")),
-              lon: parseFloat(String(row.lon || "").replace(",", ".")),
-              affidabilita: row.affidabilita || "Verificata",
-              sintesi: row.sintesi || "",
-              testo_storico: row.testo_storico || "",
-              fonti: row.fonti || ""
-            }))
-            .filter(r => !isNaN(r.lat) && !isNaN(r.lon));
-
+          const righeValide = normalizzaRighe(results.data);
           if (righeValide.length > 0) {
-            dataset = righeValide;
-            categoriaAttiva = "Tutte";
-            queryRicerca = "";
-            document.getElementById("searchInput").value = "";
-            sitoSelezionatoId = dataset[0].id;
-            aggiornaTutto();
-            const bounds = L.latLngBounds(dataset.map(d => [d.lat, d.lon]));
-            map.fitBounds(bounds, { padding: [50, 50] });
+            applicaDataset(righeValide, file.name);
           } else {
-            alert("Nessuna riga valida trovata nel CSV. Verifica che siano presenti le colonne 'nome', 'lat' e 'lon'.");
+            alert("Nessuna riga valida trovata nel CSV. Verifica che ci siano le colonne 'nome', 'lat' e 'lon'.");
           }
         }
       });
     });
 
-    document.getElementById("downloadTemplateBtn").addEventListener("click", () => {
-      const csv = Papa.unparse(dataset);
-      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "liguri_luoghi_esempio.csv";
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    setTimeout(() => {
-      map.invalidateSize();
-    }, 200);
+    setTimeout(() => map.invalidateSize(), 200);
     window.addEventListener("resize", () => map.invalidateSize());
 
-    aggiornaTutto();
+    caricaCsvDaUrl(CSV_DEFAULT_URL);
   </script>
 </body>
 </html>
