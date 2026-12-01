@@ -3,7 +3,74 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Osservatorio dei Liguri Antichi — I Liguri e Roma</title>
+  <title>Atlas — I Liguri e Roma: Geografia Storica, Storia e Tracce Genetiche</title>
+  <meta name="description" content="Atlante storico-archeologico interattivo su I Liguri e Roma: mappa OpenStreetMap senza accorpamento, approfondimento storico e sezione sulle tracce genetiche da Cavalli-Sforza e Piazza." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://bol142.github.io/Antichi-Liguri/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Atlas — I Liguri e Roma" />
+  <meta property="og:title" content="Atlas — I Liguri e Roma: Geografia Storica, Storia e Tracce Genetiche" />
+  <meta property="og:description" content="Esplora i luoghi legati ai Liguri antichi su mappa interattiva, leggi la ricostruzione storica e approfondisci le tracce genetiche dell'area ligure e nord-occidentale." />
+  <meta property="og:url" content="https://bol142.github.io/Antichi-Liguri/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Atlas — I Liguri e Roma: Geografia Storica, Storia e Tracce Genetiche" />
+  <meta name="twitter:description" content="Mappa interattiva OpenStreetMap, storia dei Liguri antichi e tracce genetiche tra Alpi, Appennino, Piemonte e Mediterraneo." />
+
+  <!-- Dati strutturati Schema.org (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://bol142.github.io/Antichi-Liguri/#website",
+        "url": "https://bol142.github.io/Antichi-Liguri/",
+        "name": "Atlas — I Liguri e Roma",
+        "description": "Atlante storico-archeologico interattivo, ricostruzione storica e analisi delle tracce genetiche sui Liguri antichi e il rapporto con il Mediterraneo e Roma.",
+        "inLanguage": "it-IT"
+      },
+      {
+        "@type": "Article",
+        "@id": "https://bol142.github.io/Antichi-Liguri/#storia-liguri",
+        "isPartOf": {
+          "@id": "https://bol142.github.io/Antichi-Liguri/#website"
+        },
+        "headline": "I Liguri: un popolo antico tra montagne, rotte e mare",
+        "description": "Sintesi storico-archeologica sui Liguri antichi dall'età del Bronzo e del Ferro alle relazioni con Etruschi, Greci, Celti e Roma.",
+        "inLanguage": "it-IT",
+        "about": [
+          "Liguri antichi",
+          "Archeologia della Liguria e del Piemonte",
+          "Genua",
+          "Età del Bronzo e del Ferro",
+          "Rapporti con Etruschi, Greci, Celti e Roma"
+        ]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://bol142.github.io/Antichi-Liguri/#tracce-genetiche",
+        "isPartOf": {
+          "@id": "https://bol142.github.io/Antichi-Liguri/#website"
+        },
+        "headline": "Tracce genetiche: continuità preromana, barriere orografiche e geografia dei geni",
+        "description": "Approfondimento sulle ricerche di Luigi Luca Cavalli-Sforza e Alberto Piazza sulla geografia genetica dell'area ligure e nord-occidentale, tra continuità preromana, affinità transalpine e deriva genetica.",
+        "inLanguage": "it-IT",
+        "about": [
+          "Geografia genetica dell'Italia",
+          "Luigi Luca Cavalli-Sforza",
+          "Alberto Piazza",
+          "Continuità genetica preromana dei Liguri",
+          "Deriva genetica e barriere alpine e appenniniche"
+        ]
+      }
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -87,103 +154,378 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <div class="bg-ink text-paper text-[11px] font-mono uppercase tracking-widest px-4 py-1.5 flex items-center justify-between">
-    <span>Atlante Storico &amp; Cartografia</span>
-    <span class="hidden sm:inline text-neutral-400">I Liguri e Roma · OpenStreetMap</span>
-  </div>
-
-  <header class="border-b border-rule bg-panel">
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-8 py-5 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-      <div>
-        <div class="text-[11px] font-mono uppercase tracking-widest text-accent mb-1">
-          Osservatorio Tematico
+  <!-- Barra superiore + Menu principale -->
+  <nav aria-label="Navigazione principale" class="bg-ink text-paper border-b border-neutral-800">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-neutral-400 hidden md:inline">
+          Atlante Storico · OpenStreetMap
+        </span>
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            id="navAtlasBtn"
+            href="#atlas"
+            aria-current="page"
+            class="px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider bg-paper text-ink font-medium transition cursor-pointer"
+          >
+            Atlas
+          </a>
+          <a
+            id="navStoriaBtn"
+            href="#la-storia"
+            class="px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider text-neutral-300 hover:text-paper border border-neutral-700 hover:border-neutral-500 transition cursor-pointer"
+          >
+            La storia
+          </a>
+          <a
+            id="navGeneticaBtn"
+            href="#tracce-genetiche"
+            class="px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider text-neutral-300 hover:text-paper border border-neutral-700 hover:border-neutral-500 transition cursor-pointer"
+          >
+            Tracce genetiche
+          </a>
         </div>
-        <h1 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-ink leading-tight">
-          I Liguri e Roma — Geografia storica e luoghi
-        </h1>
-        <p class="text-sm text-muted max-w-2xl mt-1.5 leading-relaxed">
-          Mappatura interattiva degli insediamenti liguri, dei ripostigli, dei musei archeologici e delle città etrusche, greche e celtiche in relazione con il mondo ligure.
-        </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-        <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium border border-ink bg-ink text-paper hover:bg-neutral-800 transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-          </svg>
-          <span>Carica CSV locale</span>
-          <input type="file" id="csvFileInput" accept=".csv,text/csv" class="hidden" />
-        </label>
+      <span class="text-[11px] font-mono uppercase tracking-widest text-neutral-400 truncate">
+        I Liguri e Roma
+      </span>
+    </div>
+  </nav>
 
-        <button id="reloadCsvBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium border border-rule bg-paper text-ink hover:border-ink transition">
-          <span>Ricarica CSV</span>
+  <!-- ==================== PAGINA 1: ATLAS ==================== -->
+  <div id="pageAtlas" class="flex-1 flex flex-col">
+    <header class="border-b border-rule bg-panel">
+      <div class="max-w-[1600px] mx-auto px-4 sm:px-8 py-5 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <div class="text-[11px] font-mono uppercase tracking-widest text-accent mb-1">
+            Atlas · Cartografia Storico-Archeologica
+          </div>
+          <h1 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-ink leading-tight">
+            I Liguri e Roma — Geografia storica e luoghi
+          </h1>
+          <p class="text-sm text-muted max-w-2xl mt-1.5 leading-relaxed">
+            Mappatura interattiva dei siti e insediamenti liguri, dei ripostigli, dei musei archeologici e delle città etrusche, greche e celtiche in relazione con il mondo ligure.
+          </p>
+        </div>
+      </div>
+
+      <div class="border-t border-rule bg-paper/70">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Categoria:</span>
+          </div>
+
+          <div class="flex items-center gap-3 w-full sm:w-auto">
+            <div class="relative flex-1 sm:w-64">
+              <label for="searchInput" class="sr-only">Cerca sito, museo, pagina o nota</label>
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Cerca sito, museo, pagina, nota..."
+                class="w-full bg-panel border border-rule px-3 py-1.5 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-ink"
+              />
+            </div>
+            <span id="counterBadge" class="text-xs font-mono text-muted whitespace-nowrap">
+              0 siti
+            </span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1600px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 border-x border-rule bg-panel">
+      <div class="lg:col-span-7 relative h-[52vh] lg:h-[calc(100vh-225px)] min-h-[420px] border-b lg:border-b-0 lg:border-r border-rule">
+        <div id="map" role="region" aria-label="Mappa interattiva OpenStreetMap dei luoghi liguri e mediterranei"></div>
+
+        <div class="absolute bottom-4 left-4 z-[400] bg-panel/95 backdrop-blur-sm border border-rule px-3.5 py-2.5 shadow-sm max-w-xs">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-muted mb-2">
+            Legenda simboli &amp; categorie
+          </div>
+          <div id="mapLegend" class="space-y-1.5 text-xs"></div>
+        </div>
+
+        <button id="resetZoomBtn" type="button" class="absolute top-3 right-3 z-[400] bg-panel border border-rule px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider text-ink hover:border-ink shadow-sm">
+          Vista generale
         </button>
       </div>
-    </div>
 
-    <div class="border-t border-rule bg-paper/70">
-      <div class="max-w-[1600px] mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
-          <span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Categoria:</span>
-        </div>
-
-        <div class="flex items-center gap-3 w-full sm:w-auto">
-          <div class="relative flex-1 sm:w-64">
-            <input
-              type="text"
-              id="searchInput"
-              placeholder="Cerca sito, museo, pagina, nota..."
-              class="w-full bg-panel border border-rule px-3 py-1.5 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-ink"
-            />
+      <aside aria-label="Scheda e indice dei luoghi" class="lg:col-span-5 lg:h-[calc(100vh-225px)] overflow-y-auto flex flex-col bg-panel">
+        <div class="sticky top-0 z-10 bg-panel border-b border-rule px-6 py-2.5 flex items-center justify-between">
+          <div class="flex items-center gap-4 text-xs font-mono uppercase tracking-wider">
+            <button id="tabDetailBtn" type="button" class="pb-1 border-b-2 border-ink text-ink font-medium">
+              Scheda sito
+            </button>
+            <button id="tabListBtn" type="button" class="pb-1 border-b-2 border-transparent text-muted hover:text-ink">
+              Indice luoghi (<span id="listCount">0</span>)
+            </button>
           </div>
-          <span id="counterBadge" class="text-xs font-mono text-muted whitespace-nowrap">
-            0 siti
-          </span>
+          <span id="activeIdBadge" class="text-[11px] font-mono text-muted">—</span>
         </div>
+
+        <div id="detailView" class="p-6 sm:p-8 flex-1"></div>
+        <div id="listView" class="hidden divide-y divide-rule"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- ==================== PAGINA 2: LA STORIA ==================== -->
+  <section id="pageStoria" aria-labelledby="storiaHeading" class="hidden flex-1 bg-paper">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 py-10">
+
+      <!-- Intestazione editoriale -->
+      <header class="border-b border-rule pb-7 mb-8">
+        <div class="text-[11px] font-mono uppercase tracking-widest text-accent mb-2">
+          La Storia · Quadro Storico-Archeologico
+        </div>
+        <h1 id="storiaHeading" class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-tight">
+          I Liguri: un popolo antico tra montagne, rotte e mare
+        </h1>
+        <p class="font-serif italic text-lg sm:text-xl text-muted mt-3 leading-relaxed">
+          Dall’orizzonte dell’età del Bronzo e del Ferro alle relazioni con Etruschi, Greci, Celti e Roma: uno sguardo sintetico e riorganizzato sulla civiltà ligure.
+        </p>
+        <div class="mt-4 pt-4 border-t border-rule/70 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-muted">
+          <span>Sintesi rielaborata da ArcheoMedia (A. De Pascale, <em>«Liguri. Un popolo forte e rude»</em>)</span>
+          <a
+            href="#atlas"
+            class="nav-to-atlas text-ink underline underline-offset-4 hover:text-accent cursor-pointer"
+          >
+            Esplora i luoghi sulla mappa (Atlas) &rarr;
+          </a>
+        </div>
+      </header>
+
+      <!-- Riepilogo per fasi in griglia -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+        <div class="bg-panel border border-rule p-5">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-accent mb-1">1. Bronzo &amp; Ferro</div>
+          <h2 class="font-serif text-xl font-medium text-ink mb-2">Formazione e identità</h2>
+          <p class="text-xs text-muted leading-relaxed">
+            Tra Bronzo Medio (XVI–XIV sec. a.C.) e Bronzo Recente/Finale (XIII–X sec. a.C.) si definisce un’area culturale distinta tra Piemonte meridionale, Liguria e margini appenninici, aperta a scambi a lungo raggio e metallurgia.
+          </p>
+        </div>
+        <div class="bg-panel border border-rule p-5">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-accent mb-1">2. Guerrieri &amp; Appennino</div>
+          <h2 class="font-serif text-xl font-medium text-ink mb-2">Montagne, armi e passi</h2>
+          <p class="text-xs text-muted leading-relaxed">
+            Le fonti greche e romane e i corredi funerari restituiscono l’immagine di comunità tenaci e abili nei percorsi d’altura e fluviali, dove l’economia agro-pastorale si intreccia con i traffici verso l’interno.
+          </p>
+        </div>
+        <div class="bg-panel border border-rule p-5">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-accent mb-1">3. Mare &amp; Empori</div>
+          <h2 class="font-serif text-xl font-medium text-ink mb-2">Contatti mediterranei</h2>
+          <p class="text-xs text-muted leading-relaxed">
+            Dalla fine del VI secolo a.C. Genova (<em>Genua</em>) e gli approdi costieri diventano crocevia di scambi etruschi, greci e celtici, dove prodotti locali e merci importate si incontrano in un contesto cosmopolita.
+          </p>
+        </div>
+      </div>
+
+      <!-- Corpo riorganizzato in sezioni -->
+      <div class="bg-panel border border-rule p-6 sm:p-10 space-y-9">
+
+        <article>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-muted mb-1">Sezione I · Lo spazio e il mito</div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            Una geografia più ampia della Liguria moderna
+          </h2>
+          <p class="text-[15px] text-ink/90 leading-relaxed mb-4">
+            Nell’antichità il termine <em>Liguri</em> indicava un orizzonte geografico e culturale ben più esteso rispetto all’attuale regione amministrativa. Le testimonianze archeologiche e i testi greci e romani — a partire dagli inizi del VI secolo a.C. — permettono di cogliere sia l’identità materiale di queste comunità sia l’immagine che i popoli del Mediterraneo ne elaborarono.
+          </p>
+          <p class="text-[15px] text-ink/90 leading-relaxed">
+            La tradizione greca arrivò a immaginare una «grande Liguria» proiettata lungo l’arco del Mediterraneo occidentale fino allo Stretto di Gibilterra, intrecciando il nome dei Liguri a miti come quelli di Fetonte, Cicno ed Eracle e al corso leggendario dell’Eridano, accostato di volta in volta al Rodano o al Po.
+          </p>
+        </article>
+
+        <hr class="border-rule" />
+
+        <article>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-muted mb-1">Sezione II · Le origini protostoriche</div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            Dall’età del Bronzo all’età del Ferro
+          </h2>
+          <p class="text-[15px] text-ink/90 leading-relaxed mb-4">
+            Già nell’età del Bronzo Medio (1600–1300 a.C.), tra Piemonte, Liguria, Lombardia occidentale e settori dell’Appennino emiliano (come Val Trebbia e Val di Ceno), si delineano caratteri peculiari nella produzione metallurgica e nei rapporti con aree europee occidentali. Nel Bronzo Recente e Finale (XIII–X secolo a.C.) questa fisionomia si consolida in forme proprie — come la <em>facies</em> Alba–Solero–Sant’Antonino di Perti — distinta dai tratti più tipici della cultura di Canegrate e arricchita da suggestioni transalpine legate ai Campi d’Urne.
+          </p>
+          <p class="text-[15px] text-ink/90 leading-relaxed">
+            Con il passaggio all’età del Ferro, il miglioramento delle pratiche agricole, la metallurgia e le reti di scambio per materie prime (metalli, ambra) accompagnano una crescente articolazione sociale e la comparsa di nuclei di rilievo strategico e protourbano.
+          </p>
+        </article>
+
+        <hr class="border-rule" />
+
+        <article>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-muted mb-1">Sezione III · Società, armi e territorio</div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            L’indole guerriera e le vie dell’interno
+          </h2>
+          <p class="text-[15px] text-ink/90 leading-relaxed mb-4">
+            Gli autori classici — tra cui Strabone, Tito Livio e Diodoro Siculo — insistono sulla tempra fisica, sulla resistenza agli ambienti montani e sulla propensione al combattimento e al mercenariato delle genti liguri, in un quadro territoriale dove le risorse agricole di montagna rendevano vitale la mobilità e l’integrazione con le valli e i corsi d’acqua.
+          </p>
+          <blockquote class="border-l-2 border-accent pl-4 py-1 my-4 font-serif italic text-ink/85 text-base">
+            L’armamento documentato nelle sepolture (come a Chiavari o Pietra Ligure) e inciso sulle statue-stele lunigianesi — spade/daghe ad antenne, giavellotti, scudi ed elmi — restituisce la centralità simbolica e pratica del guerriero nell’età del Ferro.
+          </blockquote>
+          <p class="text-[15px] text-ink/90 leading-relaxed">
+            Lungo le direttrici appenniniche e fluviali (come il Tanaro e l’alta Val Curone, con realtà quali Villa del Foro o il Guardamonte) transitavano manufatti e influssi culturali provenienti dalla costa e dall’Etruria, confermando il ruolo di cerniera tra versante tirrenico e aree padane.
+          </p>
+        </article>
+
+        <hr class="border-rule" />
+
+        <article>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-muted mb-1">Sezione IV · Scambi e cosmopolitismo</div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            Genova e l’incontro tra culture mediterranee
+          </h2>
+          <p class="text-[15px] text-ink/90 leading-relaxed mb-4">
+            A partire dalla fine del VI secolo a.C., sull’altura di Castello affacciata sull’insenatura naturale, prende forma l’<em>oppidum</em> di Genova (<em>Genua</em>), punto d’incontro tra rotte marittime del Tirreno settentrionale e piste verso l’entroterra. Qui convergevano prodotti locali — legati ad allevamento, boschi e apicoltura — e importazioni mediterranee: anfore vinarie, buccheri, ceramiche greche e vasellame fine.
+          </p>
+          <p class="text-[15px] text-ink/90 leading-relaxed">
+            Le iscrizioni e i graffiti su ceramica e pietra, attestati per secoli, rivelano un tessuto sociale aperto e composito, in cui elementi etruschi, presenze greche, nomi di matrice celtica e tradizioni locali convivono lungo le rotte che avrebbero presto incrociato l’espansione di Roma.
+          </p>
+        </article>
+
       </div>
     </div>
-  </header>
+  </section>
 
-  <main class="flex-1 max-w-[1600px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 border-x border-rule bg-panel">
+  <!-- ==================== PAGINA 3: TRACCE GENETICHE ==================== -->
+  <section id="pageGenetica" aria-labelledby="geneticaHeading" class="hidden flex-1 bg-paper">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 py-10">
 
-    <div class="lg:col-span-7 relative h-[52vh] lg:h-[calc(100vh-205px)] min-h-[420px] border-b lg:border-b-0 lg:border-r border-rule">
-      <div id="map"></div>
-
-      <div class="absolute bottom-4 left-4 z-[400] bg-panel/95 backdrop-blur-sm border border-rule px-3.5 py-2.5 shadow-sm max-w-xs">
-        <div class="text-[10px] font-mono uppercase tracking-widest text-muted mb-2">
-          Legenda simboli &amp; categorie
+      <!-- Intestazione editoriale -->
+      <header class="border-b border-rule pb-7 mb-8">
+        <div class="text-[11px] font-mono uppercase tracking-widest text-accent mb-2">
+          Tracce Genetiche · Geografia dei Geni e Popoli Preromani
         </div>
-        <div id="mapLegend" class="space-y-1.5 text-xs"></div>
+        <h1 id="geneticaHeading" class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-tight">
+          La memoria genetica dell’area ligure tra Alpi, Appennino e Mediterraneo
+        </h1>
+        <p class="font-serif italic text-lg sm:text-xl text-muted mt-3 leading-relaxed">
+          Dalle ricerche di Luigi Luca Cavalli-Sforza e Alberto Piazza alla lettura integrata con archeologia e linguistica: come il paesaggio e le stratificazioni antiche hanno lasciato un’impronta duratura nelle popolazioni nord-occidentali.
+        </p>
+        <div class="mt-4 pt-4 border-t border-rule/70 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-muted">
+          <span>Rielaborazione da studi sulla geografia genetica dell’Italia (L. L. Cavalli-Sforza &amp; A. Piazza, <em>Storia e geografia dei geni umani</em>)</span>
+          <a
+            href="#atlas"
+            class="nav-to-atlas text-ink underline underline-offset-4 hover:text-accent cursor-pointer"
+          >
+            Torna alla mappa interattiva (Atlas) &rarr;
+          </a>
+        </div>
+      </header>
+
+      <!-- Quadro sintetico a 3 colonne -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+        <div class="bg-panel border border-rule p-5">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-accent mb-1">Sostrato &amp; Continuità</div>
+          <h2 class="font-serif text-xl font-medium text-ink mb-2">Radici preromane</h2>
+          <p class="text-xs text-muted leading-relaxed">
+            L’analisi multivariata di numerosi marcatori genetici mostra che la geografia genetica della penisola conserva tracce profonde della distribuzione dei popoli preromani, con un profilo distinto nell’area ligure e nord-occidentale.
+          </p>
+        </div>
+        <div class="bg-panel border border-rule p-5">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-accent mb-1">Ponti &amp; Contatti</div>
+          <h2 class="font-serif text-xl font-medium text-ink mb-2">Affinità transalpine</h2>
+          <p class="text-xs text-muted leading-relaxed">
+            L’area ligure-celtica presenta affinità significative con l’Europa centrale e la Francia meridionale, esito dell’intreccio tra un sostrato antico e le successive interazioni con le genti celtiche d’oltralpe.
+          </p>
+        </div>
+        <div class="bg-panel border border-rule p-5">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-accent mb-1">Orografia &amp; Metodo</div>
+          <h2 class="font-serif text-xl font-medium text-ink mb-2">Deriva e incrocio dei dati</h2>
+          <p class="text-xs text-muted leading-relaxed">
+            Appennino ligure e Alpi Marittime hanno modulato i flussi e favorito fenomeni di deriva genetica, in forte dialogo con i confini linguistici gallo-italici e i quadri archeologici come Golasecca e i Liguri storici.
+          </p>
+        </div>
       </div>
 
-      <button id="resetZoomBtn" type="button" class="absolute top-3 right-3 z-[400] bg-panel border border-rule px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider text-ink hover:border-ink shadow-sm">
-        Vista generale
-      </button>
+      <!-- Corpo approfondito in 5 assi -->
+      <div class="bg-panel border border-rule p-6 sm:p-10 space-y-9">
+
+        <article>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-muted mb-1">Asse I · La suddivisione genetica dell’Italia</div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            Una penisola che conserva l’eco dei popoli preromani
+          </h2>
+          <p class="text-[15px] text-ink/90 leading-relaxed mb-4">
+            Negli studi sulla geografia genetica dell’Italia condotti da Luigi Luca Cavalli-Sforza e Alberto Piazza — confluiti nella sintesi fondamentale <em>Storia e geografia dei geni umani</em> — l’esame di decine di marcatori genetici classici (come gruppi sanguigni ed enzimi) elaborato tramite tecniche statistiche quali l’analisi delle componenti principali ha messo in luce una struttura spaziale non casuale.
+          </p>
+          <p class="text-[15px] text-ink/90 leading-relaxed">
+            Piuttosto che apparire come un continuum uniforme, il patrimonio genetico delle popolazioni italiane riflette tuttora, in filigrana, le grandi articolazioni etnico-culturali dell’età preromana, modellate nei secoli da migrazioni, scambi demografici, insediamenti e gradi diversi di isolamento territoriale.
+          </p>
+        </article>
+
+        <hr class="border-rule" />
+
+        <article>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-muted mb-1">Asse II · Il ruolo dei Liguri antichi</div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            Un profilo distinto oltre i confini della Liguria attuale
+          </h2>
+          <p class="text-[15px] text-ink/90 leading-relaxed mb-4">
+            All’interno di questo mosaico peninsulare, l’area riconducibile all’antica Liguria — che in fase preromana abbracciava uno spazio ben più ampio dell’odierna regione, estendendosi su gran parte del Piemonte meridionale e lungo la fascia costiera provenzale — esibisce una propria fisionomia genetica, distinguibile sia dall’area etrusco-italica dell’Italia centrale sia dai quadri del Mezzogiorno e della Magna Grecia.
+          </p>
+          <p class="text-[15px] text-ink/90 leading-relaxed">
+            Questo dato rafforza l’idea di una continuità demografica di lunga durata lungo l’arco nord-occidentale, dove comunità radicate tra costa, valli interne e pedemonte hanno mantenuto tratti riconoscibili pur partecipando alle reti di relazione dell’Italia antica e, in seguito, all’orbita romana.
+          </p>
+        </article>
+
+        <hr class="border-rule" />
+
+        <article>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-muted mb-1">Asse III · Affinità centro-europee e celtiche</div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            Il crocevia ligure-celtico tra Europa centrale e Francia meridionale
+          </h2>
+          <p class="text-[15px] text-ink/90 leading-relaxed mb-4">
+            Uno degli aspetti più rilevanti emersi dalle analisi riguarda le affinità condivise dalle popolazioni dell’Italia nord-occidentale (spesso descritte in chiave ligure-celtica) con quelle dell’Europa centrale e della Francia meridionale.
+          </p>
+          <blockquote class="border-l-2 border-accent pl-4 py-1 my-4 font-serif italic text-ink/85 text-base">
+            Tali prossimità genetiche non si spiegano con un singolo evento, ma con la sovrapposizione storica tra il sostrato antico dei Liguri — inquadrato nel dibattito storico-linguistico come realtà pre-indoeuropea o para-celtica — e le successive ondate e contatti con gruppi celtici transalpini.
+          </blockquote>
+          <p class="text-[15px] text-ink/90 leading-relaxed">
+            L’arco alpino occidentale e l’area transalpina non hanno funzionato soltanto come confine, ma anche come corridoio di mobilità, matrimoni misti e scambi che hanno contribuito a plasmare il profilo biologico e culturale dell’Italia nord-occidentale.
+          </p>
+        </article>
+
+        <hr class="border-rule" />
+
+        <article>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-muted mb-1">Asse IV · Barriere geografiche e deriva genetica</div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            Montagne, valli e isolamento relativo
+          </h2>
+          <p class="text-[15px] text-ink/90 leading-relaxed mb-4">
+            La geografia fisica ha giocato un ruolo decisivo nel modulare questi processi: la catena dell’Appennino ligure e il sistema delle Alpi Marittime, pur attraversati da passi, mulattiere e direttrici fluviali, hanno costituito una parziale barriera orografica.
+          </p>
+          <p class="text-[15px] text-ink/90 leading-relaxed">
+            In comunità insediate su rilievi, valli appartate o fasce costiere relativamente contenute, un flusso genico più lento o selettivo rispetto alle grandi pianure aperte favorisce fenomeni di <em>deriva genetica</em> (la variazione casuale delle frequenze alleliche nelle popolazioni). Questo meccanismo aiuta a comprendere perché alcune specificità locali siano rimaste percepibili rispetto alle aree contigue della Pianura Padana e della Toscana.
+          </p>
+        </article>
+
+        <hr class="border-rule" />
+
+        <article>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-muted mb-1">Asse V · L’approccio multidisciplinare</div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            Geni, lingue e archeologia a confronto
+          </h2>
+          <p class="text-[15px] text-ink/90 leading-relaxed mb-4">
+            Il valore metodologico del lavoro di Cavalli-Sforza risiede nell’aver messo in dialogo la genetica delle popolazioni con la linguistica storica e l’archeologia, evitando letture deterministiche isolate e cercando convergenze tra processi biologici e traiettorie culturali.
+          </p>
+          <p class="text-[15px] text-ink/90 leading-relaxed">
+            Nell’area ligure-piemontese, la geografia dei marcatori genetici mostra corrispondenze significative con le aree di diffusione dei dialetti gallo-italici e con i contesti archeologici legati alla cultura di Golasecca e ai Liguri storici: un intreccio che invita a leggere ogni sito della mappa non come un punto isolato, ma come parte di un paesaggio stratificato.
+          </p>
+        </article>
+
+      </div>
     </div>
-
-    <aside class="lg:col-span-5 lg:h-[calc(100vh-205px)] overflow-y-auto flex flex-col bg-panel">
-      <div class="sticky top-0 z-10 bg-panel border-b border-rule px-6 py-2.5 flex items-center justify-between">
-        <div class="flex items-center gap-4 text-xs font-mono uppercase tracking-wider">
-          <button id="tabDetailBtn" class="pb-1 border-b-2 border-ink text-ink font-medium">
-            Scheda sito
-          </button>
-          <button id="tabListBtn" class="pb-1 border-b-2 border-transparent text-muted hover:text-ink">
-            Indice luoghi (<span id="listCount">0</span>)
-          </button>
-        </div>
-        <span id="activeIdBadge" class="text-[11px] font-mono text-muted">—</span>
-      </div>
-
-      <div id="detailView" class="p-6 sm:p-8 flex-1"></div>
-      <div id="listView" class="hidden divide-y divide-rule"></div>
-    </aside>
-
-  </main>
+  </section>
 
   <footer class="border-t border-rule bg-paper py-3 px-4 sm:px-8 text-[11px] text-muted">
     <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <span id="statusMessage">Sorgente dati: contenuti_mappa_liguri.csv</span>
-      <span class="font-mono">Leaflet · OpenStreetMap · PapaParse</span>
+      <span class="font-mono">Atlas · La storia · Tracce genetiche · Leaflet · OpenStreetMap</span>
     </div>
   </footer>
 
@@ -274,6 +616,97 @@
     const markersLayer = L.layerGroup().addTo(map);
     const markersById = {};
 
+    function aggiornaSeoPerPagina(pagina) {
+      const descMeta = document.querySelector('meta[name="description"]');
+      if (pagina === "storia") {
+        document.title = "La Storia — I Liguri Antichi tra Bronzo, Ferro, Empori e Roma";
+        if (descMeta) {
+          descMeta.setAttribute("content", "Approfondimento storico sui Liguri antichi: origini nell'età del Bronzo e del Ferro, armamento, vie appenniniche, empori costieri e contatti mediterranei.");
+        }
+      } else if (pagina === "genetica") {
+        document.title = "Tracce Genetiche — Geografia dei Geni, Liguri Preromani e Cavalli-Sforza";
+        if (descMeta) {
+          descMeta.setAttribute("content", "Tracce genetiche dell'area ligure e nord-occidentale secondo Cavalli-Sforza e Piazza: continuità preromana, affinità transalpine, deriva genetica e intreccio con lingua e archeologia.");
+        }
+      } else {
+        document.title = "Atlas — I Liguri e Roma: Geografia Storica, Storia e Tracce Genetiche";
+        if (descMeta) {
+          descMeta.setAttribute("content", "Atlante storico-archeologico interattivo su I Liguri e Roma: mappa OpenStreetMap senza accorpamento, approfondimento storico e sezione sulle tracce genetiche da Cavalli-Sforza e Piazza.");
+        }
+      }
+    }
+
+    function setNavActive(targetBtn, otherBtns) {
+      targetBtn.classList.add("bg-paper", "text-ink", "font-medium");
+      targetBtn.classList.remove("text-neutral-300", "border", "border-neutral-700");
+      targetBtn.setAttribute("aria-current", "page");
+
+      otherBtns.forEach(btn => {
+        btn.classList.remove("bg-paper", "text-ink", "font-medium");
+        btn.classList.add("text-neutral-300", "border", "border-neutral-700");
+        btn.removeAttribute("aria-current");
+      });
+    }
+
+    function mostraPagina(pagina, aggiornaHash = true) {
+      const pageAtlas = document.getElementById("pageAtlas");
+      const pageStoria = document.getElementById("pageStoria");
+      const pageGenetica = document.getElementById("pageGenetica");
+
+      const navAtlasBtn = document.getElementById("navAtlasBtn");
+      const navStoriaBtn = document.getElementById("navStoriaBtn");
+      const navGeneticaBtn = document.getElementById("navGeneticaBtn");
+
+      pageAtlas.classList.add("hidden");
+      pageStoria.classList.add("hidden");
+      pageGenetica.classList.add("hidden");
+
+      if (pagina === "storia") {
+        pageStoria.classList.remove("hidden");
+        setNavActive(navStoriaBtn, [navAtlasBtn, navGeneticaBtn]);
+        aggiornaSeoPerPagina("storia");
+        if (aggiornaHash) history.replaceState(null, "", "#la-storia");
+      } else if (pagina === "genetica") {
+        pageGenetica.classList.remove("hidden");
+        setNavActive(navGeneticaBtn, [navAtlasBtn, navStoriaBtn]);
+        aggiornaSeoPerPagina("genetica");
+        if (aggiornaHash) history.replaceState(null, "", "#tracce-genetiche");
+      } else {
+        pageAtlas.classList.remove("hidden");
+        setNavActive(navAtlasBtn, [navStoriaBtn, navGeneticaBtn]);
+        aggiornaSeoPerPagina("atlas");
+        if (aggiornaHash) history.replaceState(null, "", "#atlas");
+        setTimeout(() => map.invalidateSize(), 60);
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("navAtlasBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      mostraPagina("atlas");
+    });
+    document.getElementById("navStoriaBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      mostraPagina("storia");
+    });
+    document.getElementById("navGeneticaBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      mostraPagina("genetica");
+    });
+    document.querySelectorAll(".nav-to-atlas").forEach(link => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        mostraPagina("atlas");
+      });
+    });
+
+    if (window.location.hash === "#la-storia") {
+      mostraPagina("storia", false);
+    } else if (window.location.hash === "#tracce-genetiche") {
+      mostraPagina("genetica", false);
+    }
+
     function normalizzaRighe(rows) {
       return rows
         .map((row, idx) => {
@@ -334,7 +767,7 @@
         })
         .catch(() => {
           document.getElementById("statusMessage").textContent =
-            `Apri tramite GitHub Pages/server locale oppure usa "Carica CSV locale" per selezionare ${url}.`;
+            `Impossibile caricare ${url}.`;
           aggiornaTutto();
         });
     }
@@ -611,24 +1044,6 @@
       } else {
         map.setView([44.3727, 8.7547], 8, { animate: true });
       }
-    });
-    document.getElementById("reloadCsvBtn").addEventListener("click", () => caricaCsvDaUrl(CSV_DEFAULT_URL));
-
-    document.getElementById("csvFileInput").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      Papa.parse(file, {
-        header: true,
-        skipEmptyLines: true,
-        complete: function (results) {
-          const righeValide = normalizzaRighe(results.data);
-          if (righeValide.length > 0) {
-            applicaDataset(righeValide, file.name);
-          } else {
-            alert("Nessuna riga valida trovata nel CSV. Verifica che ci siano le colonne 'nome', 'lat' e 'lon'.");
-          }
-        }
-      });
     });
 
     setTimeout(() => map.invalidateSize(), 200);
