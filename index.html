@@ -211,31 +211,60 @@
       </div>
 
       <div class="border-t border-rule bg-paper/70">
-        <div class="max-w-[1600px] mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
-            <span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Categoria:</span>
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-8 py-3 space-y-2.5">
+          <!-- Riga 1: Filtri Categoria + Ricerca + Contatore -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Categoria:</span>
+            </div>
+
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+              <div class="relative flex-1 sm:w-64">
+                <label for="searchInput" class="sr-only">Cerca sito, tribù, epoca o nota</label>
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Cerca sito, tribù, epoca, nota..."
+                  class="w-full bg-panel border border-rule px-3 py-1.5 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-ink"
+                />
+              </div>
+              <span id="counterBadge" class="text-xs font-mono text-muted whitespace-nowrap">
+                0 siti
+              </span>
+            </div>
           </div>
 
-          <div class="flex items-center gap-3 w-full sm:w-auto">
-            <div class="relative flex-1 sm:w-64">
-              <label for="searchInput" class="sr-only">Cerca sito, museo, pagina o nota</label>
-              <input
-                type="text"
-                id="searchInput"
-                placeholder="Cerca sito, museo, pagina, nota..."
-                class="w-full bg-panel border border-rule px-3 py-1.5 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-ink"
-              />
+          <!-- Riga 2: Filtro Tribù Ligure -->
+          <div class="pt-2 border-t border-rule/60 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5" id="tribeFilters">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Tribù ligure:</span>
             </div>
-            <span id="counterBadge" class="text-xs font-mono text-muted whitespace-nowrap">
-              0 siti
-            </span>
+
+            <div class="flex items-center gap-2">
+              <label for="tribeSelect" class="text-[11px] font-mono uppercase tracking-wider text-muted hidden sm:inline">
+                Dettaglio area:
+              </label>
+              <select
+                id="tribeSelect"
+                class="bg-panel border border-rule px-2.5 py-1 text-xs text-ink focus:outline-none focus:border-ink max-w-[260px]"
+              >
+                <option value="Tutte">Tutte le tribù e aree</option>
+              </select>
+              <button
+                type="button"
+                id="resetFiltersBtn"
+                class="hidden px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider border border-rule bg-panel text-accent hover:border-accent transition"
+              >
+                Azzera filtri
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </header>
 
     <main class="flex-1 max-w-[1600px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 border-x border-rule bg-panel">
-      <div class="lg:col-span-7 relative h-[52vh] lg:h-[calc(100vh-225px)] min-h-[420px] border-b lg:border-b-0 lg:border-r border-rule">
+      <div class="lg:col-span-7 relative h-[52vh] lg:h-[calc(100vh-265px)] min-h-[420px] border-b lg:border-b-0 lg:border-r border-rule">
         <div id="map" role="region" aria-label="Mappa interattiva OpenStreetMap dei luoghi liguri e mediterranei"></div>
 
         <div class="absolute bottom-4 left-4 z-[400] bg-panel/95 backdrop-blur-sm border border-rule px-3.5 py-2.5 shadow-sm max-w-xs">
@@ -250,7 +279,7 @@
         </button>
       </div>
 
-      <aside aria-label="Scheda e indice dei luoghi" class="lg:col-span-5 lg:h-[calc(100vh-225px)] overflow-y-auto flex flex-col bg-panel">
+      <aside aria-label="Scheda e indice dei luoghi" class="lg:col-span-5 lg:h-[calc(100vh-265px)] overflow-y-auto flex flex-col bg-panel">
         <div class="sticky top-0 z-10 bg-panel border-b border-rule px-6 py-2.5 flex items-center justify-between">
           <div class="flex items-center gap-4 text-xs font-mono uppercase tracking-wider">
             <button id="tabDetailBtn" type="button" class="pb-1 border-b-2 border-ink text-ink font-medium">
@@ -541,6 +570,21 @@
         forma: "cerchio",
         etichetta: "Sito / Insediamento ligure"
       },
+      "Insediamento / Abitato": {
+        colore: "#B91C1C",
+        forma: "cerchio",
+        etichetta: "Insediamento / Abitato"
+      },
+      "Necropoli / Luogo funerario": {
+        colore: "#9F1239",
+        forma: "rombo",
+        etichetta: "Necropoli / Luogo funerario"
+      },
+      "Ripostiglio / Rinvenimento": {
+        colore: "#D97706",
+        forma: "triangolo",
+        etichetta: "Ripostiglio / Rinvenimento"
+      },
       "Museo / Parco archeologico": {
         colore: "#15803D",
         forma: "quadrato",
@@ -568,6 +612,21 @@
       forma: "cerchio",
       etichetta: "Altro sito"
     };
+
+    // Principali macro-tribù liguri per i pulsanti rapidi di filtro
+    const MACRO_TRIBU_LIST = [
+      { id: "Tutte", label: "Tutte" },
+      { id: "Statielli", label: "Statielli", match: val => /statiell/i.test(val) },
+      { id: "Vagienni", label: "Vagienni (Bagienni)", match: val => /vagienn|bagienn/i.test(val) },
+      { id: "Dectunini", label: "Dectunini", match: val => /dectunin/i.test(val) },
+      { id: "Sabates", label: "Sabates", match: val => /sabat/i.test(val) },
+      { id: "Tigulli", label: "Tigulli", match: val => /tigull/i.test(val) },
+      { id: "Ingauni", label: "Ingauni", match: val => /ingaun/i.test(val) },
+      { id: "Intemelii", label: "Intemelii", match: val => /intemeli/i.test(val) },
+      { id: "Apuani", label: "Apuani", match: val => /apuan/i.test(val) },
+      { id: "Genovese", label: "Ambito genovese", match: val => /genovese/i.test(val) },
+      { id: "Tanaro", label: "Area del Tanaro", match: val => /tanaro/i.test(val) }
+    ];
 
     function getStileCategoria(categoria) {
       if (!categoria || !String(categoria).trim()) return STILE_DEFAULT;
@@ -597,11 +656,13 @@
 
     let dataset = [];
     let categoriaAttiva = "Tutte";
+    let macroTribuAttiva = "Tutte";
+    let tribuEsattaAttiva = "Tutte";
     let queryRicerca = "";
     let sitoSelezionatoId = null;
 
     const map = L.map("map", {
-      center: [44.3727, 8.7547],
+      center: [44.45, 8.45],
       zoom: 8,
       zoomControl: true
     });
@@ -716,17 +777,26 @@
             const val = row[k];
             clean[nk] = val === null || val === undefined ? "" : String(val).trim();
           });
+
+          // Supporta sia il nuovo CSV (latitudine, longitudine, fondazione, descrizione, tribu_ligure)
+          // sia eventuali varianti precedenti (lat, lon, periodo, testo_storico)
+          const rawLat = clean.latitudine || clean.lat || "";
+          const rawLon = clean.longitudine || clean.lon || "";
+          const descEstesa = clean.descrizione || clean.testo_storico || "";
+          const cronologia = clean.fondazione || clean.periodo || "";
+
           return {
             id: clean.id || `LIG-${String(idx + 1).padStart(3, "0")}`,
             nome: clean.nome || "Sito senza nome",
             sottotitolo: clean.sottotitolo || "",
             categoria: clean.categoria || "Sito / Insediamento ligure",
-            periodo: clean.periodo || "",
-            lat: parseFloat(clean.lat.replace(",", ".")),
-            lon: parseFloat(clean.lon.replace(",", ".")),
+            tribu_ligure: clean.tribu_ligure || "Non indicata nel testo",
+            periodo: cronologia,
+            lat: parseFloat(rawLat.replace(",", ".")),
+            lon: parseFloat(rawLon.replace(",", ".")),
             affidabilita: clean.affidabilita || "",
             sintesi: clean.sintesi || "",
-            testo_storico: clean.testo_storico || "",
+            testo_storico: descEstesa,
             fonti: clean.fonti || "",
             immagine_url: clean.immagine_url || ""
           };
@@ -737,10 +807,13 @@
     function applicaDataset(righeValide, fonteLabel) {
       dataset = righeValide;
       categoriaAttiva = "Tutte";
+      macroTribuAttiva = "Tutte";
+      tribuEsattaAttiva = "Tutte";
       queryRicerca = "";
       document.getElementById("searchInput").value = "";
       sitoSelezionatoId = dataset[0]?.id || null;
       document.getElementById("statusMessage").textContent = `Sorgente dati: ${fonteLabel} (${dataset.length} luoghi)`;
+      popolaSelectTribu();
       aggiornaTutto();
 
       if (dataset.length > 0) {
@@ -770,6 +843,19 @@
             `Impossibile caricare ${url}.`;
           aggiornaTutto();
         });
+    }
+
+    function popolaSelectTribu() {
+      const select = document.getElementById("tribeSelect");
+      const valoriUnici = [...new Set(dataset.map(d => d.tribu_ligure).filter(Boolean))].sort((a, b) =>
+        a.localeCompare(b, "it")
+      );
+      select.innerHTML = `<option value="Tutte">Tutte le tribù e aree (${dataset.length})</option>` +
+        valoriUnici.map(val => {
+          const count = dataset.filter(d => d.tribu_ligure === val).length;
+          return `<option value="${val.replace(/"/g, "&quot;")}">${val} (${count})</option>`;
+        }).join("");
+      select.value = tribuEsattaAttiva;
     }
 
     function renderLegenda() {
@@ -819,16 +905,74 @@
           aggiornaTutto();
         });
       });
+
+      // Pulsanti rapidi per tribù ligure
+      const tribeContainer = document.getElementById("tribeFilters");
+      tribeContainer.innerHTML = `<span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Tribù ligure:</span>` +
+        MACRO_TRIBU_LIST.map(t => {
+          const isActive = t.id === macroTribuAttiva && tribuEsattaAttiva === "Tutte";
+          const count = t.id === "Tutte"
+            ? dataset.length
+            : dataset.filter(d => t.match(d.tribu_ligure)).length;
+          if (t.id !== "Tutte" && count === 0) return "";
+          return `
+            <button
+              type="button"
+              data-tribe="${t.id}"
+              class="tribe-btn inline-flex items-center gap-1 px-2 py-0.5 text-[11px] border transition ${
+                isActive ? "bg-accent text-paper border-accent font-medium" : "bg-panel text-ink border-rule hover:border-ink"
+              }"
+            >
+              <span>${t.label}</span>
+              <span class="opacity-70 font-mono text-[10px]">(${count})</span>
+            </button>
+          `;
+        }).join("");
+
+      tribeContainer.querySelectorAll(".tribe-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          macroTribuAttiva = btn.getAttribute("data-tribe");
+          tribuEsattaAttiva = "Tutte";
+          document.getElementById("tribeSelect").value = "Tutte";
+          aggiornaTutto(true);
+        });
+      });
+
+      // Mostra pulsante "Azzera filtri" se qualche filtro è attivo
+      const hasActiveFilter = categoriaAttiva !== "Tutte" || macroTribuAttiva !== "Tutte" || tribuEsattaAttiva !== "Tutte" || queryRicerca.trim() !== "";
+      const resetBtn = document.getElementById("resetFiltersBtn");
+      if (hasActiveFilter) {
+        resetBtn.classList.remove("hidden");
+      } else {
+        resetBtn.classList.add("hidden");
+      }
     }
 
     function getDatiFiltrati() {
+      const macroObj = MACRO_TRIBU_LIST.find(t => t.id === macroTribuAttiva);
       return dataset.filter(item => {
         const matchCat = categoriaAttiva === "Tutte" || item.categoria === categoriaAttiva;
+        const matchMacroTribu =
+          macroTribuAttiva === "Tutte" || !macroObj || !macroObj.match
+            ? true
+            : macroObj.match(item.tribu_ligure);
+        const matchEsattaTribu =
+          tribuEsattaAttiva === "Tutte" || item.tribu_ligure === tribuEsattaAttiva;
+
         const q = queryRicerca.trim().toLowerCase();
         const matchQuery = !q || [
-          item.id, item.nome, item.sottotitolo, item.categoria, item.periodo, item.sintesi, item.testo_storico, item.fonti
+          item.id,
+          item.nome,
+          item.sottotitolo,
+          item.categoria,
+          item.tribu_ligure,
+          item.periodo,
+          item.sintesi,
+          item.testo_storico,
+          item.fonti
         ].some(field => (field || "").toLowerCase().includes(q));
-        return matchCat && matchQuery;
+
+        return matchCat && matchMacroTribu && matchEsattaTribu && matchQuery;
       });
     }
 
@@ -854,10 +998,11 @@
         });
 
         marker.bindPopup(`
-          <div class="min-w-[190px]">
+          <div class="min-w-[205px]">
             <div class="text-[10px] font-mono uppercase tracking-wider text-neutral-500">${item.categoria}</div>
             <div class="font-serif text-base font-medium text-neutral-900 mt-0.5">${item.nome}</div>
-            ${item.sintesi ? `<div class="text-[11px] text-neutral-600 mt-0.5">${item.sintesi}</div>` : ""}
+            ${item.tribu_ligure ? `<div class="text-[11px] font-medium text-[#9E2A2B] mt-0.5">${item.tribu_ligure}</div>` : ""}
+            ${item.periodo ? `<div class="text-[10px] font-mono text-neutral-500 mt-0.5">${item.periodo}</div>` : ""}
           </div>
         `);
 
@@ -865,7 +1010,7 @@
           sitoSelezionatoId = item.id;
           mostraTab("detail");
           renderMappa(datiFiltrati);
-          renderDettaglio();
+          renderDettaglio(datiFiltrati);
           renderElenco(datiFiltrati);
           markersById[item.id]?.openPopup();
         });
@@ -875,15 +1020,22 @@
       });
     }
 
-    function renderDettaglio() {
+    function renderDettaglio(datiFiltrati = dataset) {
       const container = document.getElementById("detailView");
       const badgeId = document.getElementById("activeIdBadge");
-      const item = dataset.find(d => d.id === sitoSelezionatoId) || dataset[0];
+      const item = datiFiltrati.find(d => d.id === sitoSelezionatoId)
+        || dataset.find(d => d.id === sitoSelezionatoId)
+        || datiFiltrati[0]
+        || dataset[0];
 
       if (!item) {
         badgeId.textContent = "—";
-        container.innerHTML = `<p class="text-sm text-muted">Nessun luogo disponibile.</p>`;
+        container.innerHTML = `<p class="text-sm text-muted">Nessun luogo disponibile per i filtri selezionati.</p>`;
         return;
+      }
+
+      if (sitoSelezionatoId !== item.id && datiFiltrati.length > 0) {
+        sitoSelezionatoId = item.id;
       }
 
       badgeId.textContent = item.id || "";
@@ -908,16 +1060,16 @@
 
           ${item.sottotitolo ? `<div class="text-sm text-muted mt-1">${item.sottotitolo}</div>` : ""}
 
-          <div class="grid grid-cols-2 gap-3 my-5 py-3.5 border-y border-rule text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-5 py-3.5 border-y border-rule text-xs">
             <div>
-              <div class="font-mono text-[10px] uppercase tracking-wider text-muted">Cronologia</div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-muted">Tribù / Ambito ligure</div>
+              <div class="font-medium text-accent mt-0.5">${item.tribu_ligure || "—"}</div>
+            </div>
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-muted">Fondazione / Cronologia</div>
               <div class="font-medium text-ink mt-0.5">${item.periodo || "—"}</div>
             </div>
-            <div>
-              <div class="font-mono text-[10px] uppercase tracking-wider text-muted">Affidabilità</div>
-              <div class="font-medium text-ink mt-0.5">${item.affidabilita || "—"}</div>
-            </div>
-            <div class="col-span-2">
+            <div class="sm:col-span-2">
               <div class="font-mono text-[10px] uppercase tracking-wider text-muted">Coordinate</div>
               <div class="font-mono text-[11px] text-ink mt-0.5">${item.lat.toFixed(5)}° N, ${item.lon.toFixed(5)}° E</div>
             </div>
@@ -925,7 +1077,7 @@
 
           ${item.sintesi ? `<blockquote class="border-l-2 border-ink pl-3.5 py-0.5 mb-5 text-sm italic font-serif text-ink/85">${item.sintesi}</blockquote>` : ""}
 
-          ${paragrafi ? `<div>${paragrafi}</div>` : `<p class="text-sm italic text-muted">Descrizione storica estesa non ancora inserita nel CSV.</p>`}
+          ${paragrafi ? `<div>${paragrafi}</div>` : `<p class="text-sm italic text-muted">Descrizione storica non presente nel CSV.</p>`}
 
           ${item.immagine_url ? `
             <div class="mt-5">
@@ -960,6 +1112,7 @@
       container.innerHTML = datiFiltrati.map(item => {
         const stile = getStileCategoria(item.categoria);
         const isSelected = item.id === sitoSelezionatoId;
+        const snippet = item.sintesi || (item.testo_storico ? item.testo_storico.slice(0, 125) + (item.testo_storico.length > 125 ? "…" : "") : "");
         return `
           <button
             type="button"
@@ -969,11 +1122,12 @@
             <span class="mt-1 shrink-0">${creaSvgSimbolo(stile.forma, stile.colore, 16)}</span>
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] font-mono uppercase tracking-wider text-muted">${item.categoria}</span>
-                <span class="text-[10px] font-mono text-muted">${item.id}</span>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-muted truncate">${item.tribu_ligure}</span>
+                <span class="text-[10px] font-mono text-muted shrink-0">${item.id}</span>
               </div>
               <div class="font-serif text-lg font-medium text-ink mt-0.5">${item.nome}</div>
-              ${item.sintesi ? `<div class="text-xs text-muted mt-0.5 line-clamp-2">${item.sintesi}</div>` : ""}
+              ${item.periodo ? `<div class="text-[11px] font-mono text-accent mt-0.5">${item.periodo}</div>` : ""}
+              ${snippet ? `<div class="text-xs text-muted mt-1 line-clamp-2">${snippet}</div>` : ""}
             </div>
           </button>
         `;
@@ -1020,15 +1174,23 @@
       }
     }
 
-    function aggiornaTutto() {
+    function aggiornaTutto(fitToFiltered = false) {
       const filtrati = getDatiFiltrati();
+      if (filtrati.length > 0 && !filtrati.some(d => d.id === sitoSelezionatoId)) {
+        sitoSelezionatoId = filtrati[0].id;
+      }
       document.getElementById("counterBadge").textContent = `${filtrati.length} ${filtrati.length === 1 ? "sito" : "siti"}`;
       document.getElementById("listCount").textContent = filtrati.length;
       renderFiltri();
       renderLegenda();
       renderMappa(filtrati);
-      renderDettaglio();
+      renderDettaglio(filtrati);
       renderElenco(filtrati);
+
+      if (fitToFiltered && filtrati.length > 0) {
+        const bounds = L.latLngBounds(filtrati.map(d => [d.lat, d.lon]));
+        map.fitBounds(bounds, { padding: [45, 45], maxZoom: 11 });
+      }
     }
 
     document.getElementById("tabDetailBtn").addEventListener("click", () => mostraTab("detail"));
@@ -1037,12 +1199,28 @@
       queryRicerca = e.target.value;
       aggiornaTutto();
     });
+    document.getElementById("tribeSelect").addEventListener("change", (e) => {
+      tribuEsattaAttiva = e.target.value;
+      macroTribuAttiva = "Tutte";
+      aggiornaTutto(true);
+    });
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      categoriaAttiva = "Tutte";
+      macroTribuAttiva = "Tutte";
+      tribuEsattaAttiva = "Tutte";
+      queryRicerca = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("tribeSelect").value = "Tutte";
+      aggiornaTutto(true);
+    });
     document.getElementById("resetZoomBtn").addEventListener("click", () => {
-      if (dataset.length > 0) {
-        const bounds = L.latLngBounds(dataset.map(d => [d.lat, d.lon]));
+      const filtrati = getDatiFiltrati();
+      const target = filtrati.length > 0 ? filtrati : dataset;
+      if (target.length > 0) {
+        const bounds = L.latLngBounds(target.map(d => [d.lat, d.lon]));
         map.fitBounds(bounds, { padding: [45, 45], maxZoom: 10 });
       } else {
-        map.setView([44.3727, 8.7547], 8, { animate: true });
+        map.setView([44.45, 8.45], 8, { animate: true });
       }
     });
 
