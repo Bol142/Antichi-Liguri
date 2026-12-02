@@ -315,6 +315,25 @@
               </button>
             </div>
           </div>
+
+          <!-- Riga 3: Filtro Periodo di Fondazione -->
+          <div class="pt-2 border-t border-rule/80 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5" id="periodFilters">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Periodo fondazione:</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <label for="periodSelect" class="text-[11px] font-mono uppercase tracking-wider text-muted hidden sm:inline">
+                Cronologia esatta:
+              </label>
+              <select
+                id="periodSelect"
+                class="bg-panel border border-rule px-2.5 py-1 text-xs text-ink focus:outline-none focus:border-ink max-w-[280px]"
+              >
+                <option value="Tutti">Tutte le fondazioni</option>
+              </select>
+            </div>
+          </div>
         </div>
       </div>
     </header>
@@ -780,12 +799,40 @@
       return `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="${colore}" stroke="${stroke}" stroke-width="${sw}"/></svg>`;
     }
 
+    const PERIOD_FILTERS_LIST = [
+      { id: "Tutti", label: "Tutti i periodi" },
+      { id: "Bronzo", label: "Bronzo / Protostorico", match: val => /bronzo|preistoric|protostoric|regia/i.test(val) },
+      { id: "Prima Ferro", label: "Prima età del Ferro", match: val => /prima età del ferro|greca arcaica/i.test(val) },
+      { id: "Media Ferro", label: "Media età del Ferro", match: val => /media età del ferro/i.test(val) },
+      { id: "Seconda Ferro", label: "Seconda età del Ferro", match: val => /seconda età del ferro/i.test(val) },
+      { id: "Preromana / Greca", label: "Preromana / Greca", match: val => /preromana|colonia greca/i.test(val) },
+      { id: "Romana", label: "Età romana", match: val => /romana|repubblicana|imperiale|125 a\.c\.|218 a\.c\./i.test(val) },
+      { id: "Moderna / Contemporanea", label: "Moderna / Contemporanea", match: val => /moderna|contemporanea|museale|istituzione/i.test(val) }
+    ];
+
     let dataset = [];
     let categoriaAttiva = "Tutte";
     let macroTribuAttiva = "Tutte";
     let tribuEsattaAttiva = "Tutte";
+    let macroPeriodoAttivo = "Tutti";
+    let periodoEsattoAttivo = "Tutti";
     let queryRicerca = "";
     let sitoSelezionatoId = null;
+
+    function resettaTuttiFiltri() {
+      categoriaAttiva = "Tutte";
+      macroTribuAttiva = "Tutte";
+      tribuEsattaAttiva = "Tutte";
+      macroPeriodoAttivo = "Tutti";
+      periodoEsattoAttivo = "Tutti";
+      queryRicerca = "";
+      const searchEl = document.getElementById("searchInput");
+      const tribeSel = document.getElementById("tribeSelect");
+      const periodSel = document.getElementById("periodSelect");
+      if (searchEl) searchEl.value = "";
+      if (tribeSel) tribeSel.value = "Tutte";
+      if (periodSel) periodSel.value = "Tutti";
+    }
 
     const PAGE_MAP = {
       atlas: { elId: "pageAtlas", hash: "#atlas", title: "Atlas — I Liguri e Roma: Geografia Storica, Tribù, Rotte e Tracce Genetiche" },
@@ -812,6 +859,12 @@
 
     function mostraPagina(pagina, aggiornaHash = true) {
       const targetKey = PAGE_MAP[pagina] ? pagina : "atlas";
+      if (targetKey !== "atlas") {
+        resettaTuttiFiltri();
+        if (dataset.length > 0) {
+          aggiornaTutto(false);
+        }
+      }
       Object.entries(PAGE_MAP).forEach(([key, cfg]) => {
         const section = document.getElementById(cfg.elId);
         if (section) {
@@ -857,33 +910,28 @@
     }
 
     function filtraDaSezione(tipoFiltro) {
-      categoriaAttiva = "Tutte";
-      macroTribuAttiva = "Tutte";
-      tribuEsattaAttiva = "Tutte";
+      resettaTuttiFiltri();
       if (tipoFiltro === "bronzo") {
-        queryRicerca = "Bronzo";
+        macroPeriodoAttivo = "Bronzo";
       } else if (tipoFiltro === "ferro") {
         queryRicerca = "Ferro";
+        document.getElementById("searchInput").value = queryRicerca;
       } else if (tipoFiltro === "romano") {
-        queryRicerca = "romana";
+        macroPeriodoAttivo = "Romana";
       }
-      document.getElementById("searchInput").value = queryRicerca;
       mostraPagina("atlas");
       aggiornaTutto(true);
     }
 
     function filtraDaTribu(macroId) {
-      categoriaAttiva = "Tutte";
-      tribuEsattaAttiva = "Tutte";
+      resettaTuttiFiltri();
       macroTribuAttiva = macroId || "Tutte";
-      queryRicerca = "";
-      document.getElementById("searchInput").value = "";
-      document.getElementById("tribeSelect").value = "Tutte";
       mostraPagina("atlas");
       aggiornaTutto(true);
     }
 
     function apriSitoInAtlas(id) {
+      resettaTuttiFiltri();
       sitoSelezionatoId = id;
       mostraPagina("atlas");
       mostraTab("detail");
@@ -927,14 +975,11 @@
 
     function applicaDataset(righeValide, fonteLabel) {
       dataset = righeValide;
-      categoriaAttiva = "Tutte";
-      macroTribuAttiva = "Tutte";
-      tribuEsattaAttiva = "Tutte";
-      queryRicerca = "";
-      document.getElementById("searchInput").value = "";
+      resettaTuttiFiltri();
       sitoSelezionatoId = dataset[0]?.id || null;
       document.getElementById("statusMessage").textContent = `Sorgente dati: ${fonteLabel} (${dataset.length} luoghi)`;
       popolaSelectTribu();
+      popolaSelectPeriodi();
       renderSezioneTribu();
       renderSezioneMusei();
       aggiornaTutto();
@@ -1118,7 +1163,44 @@
         });
       });
 
-      const hasActiveFilter = categoriaAttiva !== "Tutte" || macroTribuAttiva !== "Tutte" || tribuEsattaAttiva !== "Tutte" || queryRicerca.trim() !== "";
+      const periodContainer = document.getElementById("periodFilters");
+      periodContainer.innerHTML = `<span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Periodo fondazione:</span>` +
+        PERIOD_FILTERS_LIST.map(p => {
+          const isActive = p.id === macroPeriodoAttivo && periodoEsattoAttivo === "Tutti";
+          const count = p.id === "Tutti"
+            ? dataset.length
+            : dataset.filter(d => p.match(d.periodo)).length;
+          if (p.id !== "Tutti" && count === 0) return "";
+          return `
+            <button
+              type="button"
+              data-period="${p.id}"
+              class="period-btn inline-flex items-center gap-1 px-2 py-0.5 text-[11px] border transition ${
+                isActive ? "bg-bronze text-paper border-bronze font-medium" : "bg-panel text-ink border-rule hover:border-ink"
+              }"
+            >
+              <span>${p.label}</span>
+              <span class="opacity-75 font-mono text-[10px]">(${count})</span>
+            </button>
+          `;
+        }).join("");
+
+      periodContainer.querySelectorAll(".period-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          macroPeriodoAttivo = btn.getAttribute("data-period");
+          periodoEsattoAttivo = "Tutti";
+          document.getElementById("periodSelect").value = "Tutti";
+          aggiornaTutto(true);
+        });
+      });
+
+      const hasActiveFilter =
+        categoriaAttiva !== "Tutte" ||
+        macroTribuAttiva !== "Tutte" ||
+        tribuEsattaAttiva !== "Tutte" ||
+        macroPeriodoAttivo !== "Tutti" ||
+        periodoEsattoAttivo !== "Tutti" ||
+        queryRicerca.trim() !== "";
       const resetBtn = document.getElementById("resetFiltersBtn");
       if (hasActiveFilter) {
         resetBtn.classList.remove("hidden");
@@ -1127,8 +1209,23 @@
       }
     }
 
+    function popolaSelectPeriodi() {
+      const select = document.getElementById("periodSelect");
+      if (!select) return;
+      const valoriUnici = [...new Set(dataset.map(d => d.periodo).filter(Boolean))].sort((a, b) =>
+        a.localeCompare(b, "it")
+      );
+      select.innerHTML = `<option value="Tutti">Tutte le fondazioni (${dataset.length})</option>` +
+        valoriUnici.map(val => {
+          const count = dataset.filter(d => d.periodo === val).length;
+          return `<option value="${val.replace(/"/g, "&quot;")}">${val} (${count})</option>`;
+        }).join("");
+      select.value = periodoEsattoAttivo;
+    }
+
     function getDatiFiltrati() {
       const macroObj = MACRO_TRIBU_LIST.find(t => t.id === macroTribuAttiva);
+      const periodObj = PERIOD_FILTERS_LIST.find(p => p.id === macroPeriodoAttivo);
       return dataset.filter(item => {
         const matchCat = categoriaAttiva === "Tutte" || item.categoria === categoriaAttiva;
         const matchMacroTribu =
@@ -1137,6 +1234,12 @@
             : macroObj.match(item.tribu_ligure);
         const matchEsattaTribu =
           tribuEsattaAttiva === "Tutte" || item.tribu_ligure === tribuEsattaAttiva;
+        const matchMacroPeriodo =
+          macroPeriodoAttivo === "Tutti" || !periodObj || !periodObj.match
+            ? true
+            : periodObj.match(item.periodo);
+        const matchPeriodoEsatto =
+          periodoEsattoAttivo === "Tutti" || item.periodo === periodoEsattoAttivo;
 
         const q = queryRicerca.trim().toLowerCase();
         const matchQuery = !q || [
@@ -1151,7 +1254,7 @@
           item.fonti
         ].some(field => (field || "").toLowerCase().includes(q));
 
-        return matchCat && matchMacroTribu && matchEsattaTribu && matchQuery;
+        return matchCat && matchMacroTribu && matchEsattaTribu && matchMacroPeriodo && matchPeriodoEsatto && matchQuery;
       });
     }
 
@@ -1383,13 +1486,13 @@
       macroTribuAttiva = "Tutte";
       aggiornaTutto(true);
     });
+    document.getElementById("periodSelect").addEventListener("change", (e) => {
+      periodoEsattoAttivo = e.target.value;
+      macroPeriodoAttivo = "Tutti";
+      aggiornaTutto(true);
+    });
     document.getElementById("resetFiltersBtn").addEventListener("click", () => {
-      categoriaAttiva = "Tutte";
-      macroTribuAttiva = "Tutte";
-      tribuEsattaAttiva = "Tutte";
-      queryRicerca = "";
-      document.getElementById("searchInput").value = "";
-      document.getElementById("tribeSelect").value = "Tutte";
+      resettaTuttiFiltri();
       aggiornaTutto(true);
     });
     document.getElementById("resetZoomBtn").addEventListener("click", () => {
