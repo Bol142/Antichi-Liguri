@@ -192,52 +192,33 @@
   <!-- Barra superiore + Menu principale -->
   <nav aria-label="Navigazione principale" class="bg-[#231F1B] text-[#F6F1E7] border-b border-[#4A4136]">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-5 overflow-x-auto">
-        <span class="text-[11px] font-mono uppercase tracking-widest text-[#C7B9A0] hidden xl:inline whitespace-nowrap">
+      <div class="flex items-center gap-4 overflow-x-auto">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-[#C7B9A0] hidden 2xl:inline whitespace-nowrap">
           Regesto Cartografico · OpenStreetMap
         </span>
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <a
-            href="#atlas"
-            data-page="atlas"
-            aria-current="page"
-            class="nav-link px-3 py-1.5 text-xs font-mono uppercase tracking-wider bg-[#F6F1E7] text-[#1E1B18] font-medium transition cursor-pointer whitespace-nowrap"
-          >
+        <div class="flex items-center gap-1.5 shrink-0">
+          <a href="#atlas" data-page="atlas" aria-current="page" class="nav-link px-2.5 py-1.5 text-xs font-mono uppercase tracking-wider bg-[#F6F1E7] text-[#1E1B18] font-medium transition cursor-pointer whitespace-nowrap">
             Atlas
           </a>
-          <a
-            href="#tribu-territori"
-            data-page="tribu"
-            class="nav-link px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E6DEC8] hover:text-white border border-[#574D40] hover:border-[#A8967A] transition cursor-pointer whitespace-nowrap"
-          >
+          <a href="#tribu-territori" data-page="tribu" class="nav-link px-2.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E6DEC8] hover:text-white border border-[#574D40] hover:border-[#A8967A] transition cursor-pointer whitespace-nowrap">
             Tribù &amp; Territori
           </a>
-          <a
-            href="#cronologia"
-            data-page="cronologia"
-            class="nav-link px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E6DEC8] hover:text-white border border-[#574D40] hover:border-[#A8967A] transition cursor-pointer whitespace-nowrap"
-          >
+          <a href="#cronologia" data-page="cronologia" class="nav-link px-2.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E6DEC8] hover:text-white border border-[#574D40] hover:border-[#A8967A] transition cursor-pointer whitespace-nowrap">
             Cronologia
           </a>
-          <a
-            href="#rotte-scambi"
-            data-page="rotte"
-            class="nav-link px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E6DEC8] hover:text-white border border-[#574D40] hover:border-[#A8967A] transition cursor-pointer whitespace-nowrap"
-          >
+          <a href="#rotte-scambi" data-page="rotte" class="nav-link px-2.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E6DEC8] hover:text-white border border-[#574D40] hover:border-[#A8967A] transition cursor-pointer whitespace-nowrap">
             Rotte &amp; Scambi
           </a>
-          <a
-            href="#musei-itinerari"
-            data-page="musei"
-            class="nav-link px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E6DEC8] hover:text-white border border-[#574D40] hover:border-[#A8967A] transition cursor-pointer whitespace-nowrap"
-          >
+          <a href="#riti-cultura" data-page="riti" class="nav-link px-2.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E6DEC8] hover:text-white border border-[#574D40] hover:border-[#A8967A] transition cursor-pointer whitespace-nowrap">
+            Riti &amp; Cultura
+          </a>
+          <a href="#romanizzazione" data-page="romanizzazione" class="nav-link px-2.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E6DEC8] hover:text-white border border-[#574D40] hover:border-[#A8967A] transition cursor-pointer whitespace-nowrap">
+            Romanizzazione
+          </a>
+          <a href="#musei-itinerari" data-page="musei" class="nav-link px-2.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E6DEC8] hover:text-white border border-[#574D40] hover:border-[#A8967A] transition cursor-pointer whitespace-nowrap">
             Musei
           </a>
-          <a
-            href="#tracce-genetiche"
-            data-page="genetica"
-            class="nav-link px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E6DEC8] hover:text-white border border-[#574D40] hover:border-[#A8967A] transition cursor-pointer whitespace-nowrap"
-          >
+          <a href="#tracce-genetiche" data-page="genetica" class="nav-link px-2.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E6DEC8] hover:text-white border border-[#574D40] hover:border-[#A8967A] transition cursor-pointer whitespace-nowrap">
             Tracce genetiche
           </a>
         </div>
@@ -276,11 +257,11 @@
 
             <div class="flex items-center gap-3 w-full sm:w-auto">
               <div class="relative flex-1 sm:w-64">
-                <label for="searchInput" class="sr-only">Cerca sito, tribù, epoca o nota</label>
+                <label for="searchInput" class="sr-only">Cerca sito, popolazione, epoca o nota</label>
                 <input
                   type="text"
                   id="searchInput"
-                  placeholder="Cerca sito, tribù, epoca, nota..."
+                  placeholder="Cerca sito, popolazione, epoca, nota..."
                   class="w-full bg-panel border border-rule px-3 py-1.5 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-ink"
                 />
               </div>
@@ -290,48 +271,25 @@
             </div>
           </div>
 
-          <!-- Riga 2: Filtro Tribù Ligure -->
+          <!-- Riga 2: Filtro Popolazione (ordinato per importanza/numero di punti) -->
           <div class="pt-2 border-t border-rule/80 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-1.5" id="tribeFilters">
-              <span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Tribù ligure:</span>
+            <div class="flex flex-wrap items-center gap-1.5" id="populationFilters">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Popolazione:</span>
             </div>
 
-            <div class="flex items-center gap-2">
-              <label for="tribeSelect" class="text-[11px] font-mono uppercase tracking-wider text-muted hidden sm:inline">
-                Dettaglio area:
-              </label>
-              <select
-                id="tribeSelect"
-                class="bg-panel border border-rule px-2.5 py-1 text-xs text-ink focus:outline-none focus:border-ink max-w-[260px]"
-              >
-                <option value="Tutte">Tutte le tribù e aree</option>
-              </select>
-              <button
-                type="button"
-                id="resetFiltersBtn"
-                class="hidden px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider border border-terracotta/50 bg-panel text-terracotta hover:border-terracotta transition"
-              >
-                Azzera filtri
-              </button>
-            </div>
+            <button
+              type="button"
+              id="resetFiltersBtn"
+              class="hidden px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider border border-terracotta/50 bg-panel text-terracotta hover:border-terracotta transition"
+            >
+              Azzera filtri
+            </button>
           </div>
 
           <!-- Riga 3: Filtro Periodo di Fondazione -->
           <div class="pt-2 border-t border-rule/80 flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-1.5" id="periodFilters">
               <span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Periodo fondazione:</span>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <label for="periodSelect" class="text-[11px] font-mono uppercase tracking-wider text-muted hidden sm:inline">
-                Cronologia esatta:
-              </label>
-              <select
-                id="periodSelect"
-                class="bg-panel border border-rule px-2.5 py-1 text-xs text-ink focus:outline-none focus:border-ink max-w-[280px]"
-              >
-                <option value="Tutti">Tutte le fondazioni</option>
-              </select>
             </div>
           </div>
         </div>
@@ -341,12 +299,6 @@
     <main class="flex-1 max-w-[1600px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 border-x border-rule bg-panel">
       <div class="lg:col-span-7 relative h-[52vh] lg:h-[calc(100vh-265px)] min-h-[420px] border-b lg:border-b-0 lg:border-r border-rule">
         <div id="map" role="region" aria-label="Mappa interattiva OpenStreetMap dei luoghi liguri e mediterranei"></div>
-
-        <div class="absolute bottom-4 left-4 z-[400] bg-panel/95 backdrop-blur-sm border border-rule px-3.5 py-2.5 shadow-sm max-w-xs">
-          <div class="text-[10px] font-mono uppercase tracking-widest text-muted mb-2">
-            Legenda simboli &amp; categorie
-          </div>
-          <div id="mapLegend" class="space-y-1.5 text-xs"></div>
         </div>
 
         <button id="resetZoomBtn" type="button" class="absolute top-3 right-3 z-[400] bg-panel border border-rule px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider text-ink hover:border-ink shadow-sm">
@@ -538,6 +490,130 @@
     </div>
   </section>
 
+  <!-- ==================== PAGINA: RITI & CULTURA ==================== -->
+  <section id="pageRiti" aria-labelledby="ritiHeading" class="hidden flex-1 bg-paper">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 py-10">
+      <header class="border-b border-rule pb-7 mb-8">
+        <div class="text-[11px] font-mono uppercase tracking-widest text-terracotta mb-2">
+          Tavola · Pratiche Funerarie, Sacralità e Cultura Simbolica
+        </div>
+        <h2 id="ritiHeading" class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-tight">
+          Riti, necropoli e cultura simbolica nel mondo ligure
+        </h2>
+        <p class="font-serif italic text-lg sm:text-xl text-muted mt-3 leading-relaxed">
+          Dalle incinerazioni a pozzetto alle stele scolpite, dai corredi con armi o ornamenti alle offerte rituali: come si manifestavano identità e memoria nelle comunità preromane.
+        </p>
+      </header>
+
+      <div class="space-y-6">
+        <article class="historical-card p-6 sm:p-8">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-terracotta mb-1">Rituale Funerario · Incinerazione e Pozzetti</div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            Le necropoli a cremazione: Chiavari, Montabone, Casal Cermelli e Centallo
+          </h2>
+          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
+            Nel mondo ligure tra età del Bronzo/Ferro e fase tardo-preromanica prevale il rito dell’incinerazione, spesso in pozzetti scavati nel terreno o protetti da ciottoli, lastre o laterizi, talvolta raggruppati in nuclei familiari o sotto piccoli tumuli e recinti.
+          </p>
+          <p class="text-[14px] text-muted leading-relaxed">
+            A <em>Montabone</em>, <em>Casal Cermelli</em>, <em>Centallo</em>, <em>Rocca Grimalda</em> e <em>Narzole</em> i corredi affiancano vasi cinerari, ciotole-coperchio, fibule, borchie/placche a otto, boccali potori e oggetti di prestigio o di uso quotidiano, mostrando la tenuta di tradizioni rituali locali anche in piena fase di contatto con Roma.
+          </p>
+        </article>
+
+        <hr class="historical-rule" />
+
+        <article class="historical-card p-6 sm:p-8">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-bronze mb-1">Monumentalità &amp; Segnacoli</div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            Statue-stele, ciottoli iscritti e identità del territorio
+          </h2>
+          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
+            Lungo i crinali, i fiumi e le aree di confine tra Liguria, Lunigiana e Piemonte compaiono monumenti e segnacoli — dalle statue-stele lunigianesi alle stele preromane come quella di <em>Centallo</em> o al ciottolo con iscrizione etrusca di <em>Busca</em> — che legano la memoria collettiva allo spazio vissuto.
+          </p>
+          <p class="text-[14px] text-muted leading-relaxed">
+            L’adozione o l’adattamento di grafie, motivi decorativi e formule onomastiche documenta una cultura aperta agli scambi ma capace di rielaborare i modelli in chiave locale.
+          </p>
+        </article>
+
+        <hr class="historical-rule" />
+
+        <article class="historical-card p-6 sm:p-8">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-maritime mb-1">Banchetto, Offerte &amp; Quotidiano</div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            Bevande fermentate, vasellame potorio e pratiche sociali
+          </h2>
+          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
+            I contesti funerari e abitativi restituiscono coppe, boccali con tracce di impeciatura resinosa, scodelle e vasi legati al consumo di bevande e alle offerte alimentari, insieme a resti di cereali, legumi e ghiande.
+          </p>
+          <p class="text-[14px] text-muted leading-relaxed">
+            Questi indicatori permettono di ricostruire non solo le tecniche artigianali e agricole, ma anche i codici di ospitalità, status e appartenenza comunitaria.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGINA: ROMANIZZAZIONE ==================== -->
+  <section id="pageRomanizzazione" aria-labelledby="romanizzazioneHeading" class="hidden flex-1 bg-paper">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 py-10">
+      <header class="border-b border-rule pb-7 mb-8">
+        <div class="text-[11px] font-mono uppercase tracking-widest text-maritime mb-2">
+          Tavola · Guerre Liguri, Vie Consolari e Trasformazione del Territorio
+        </div>
+        <h2 id="romanizzazioneHeading" class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-tight">
+          L’incontro con Roma e i processi di romanizzazione
+        </h2>
+        <p class="font-serif italic text-lg sm:text-xl text-muted mt-3 leading-relaxed">
+          Dal conflitto militare e dalle <em>deditiones</em> alla costruzione delle grandi strade consolari, alle centuriazioni e alla graduale integrazione delle comunità liguri.
+        </p>
+      </header>
+
+      <div class="space-y-6">
+        <article class="historical-card p-6 sm:p-8">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-terracotta mb-1">III – II secolo a.C. · Conflitti e Alleanze</div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            Le guerre liguri, le alleanze costiere e i mutamenti geopolitici
+          </h2>
+          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
+            Tra III e II secolo a.C. l’espansione romana nel Mediterraneo occidentale e nella Pianura Padana incrocia profondamente le comunità liguri: alcune realtà costiere o portuali, come <em>Genova</em>, stringono alleanze con Roma, mentre altre tribù — come <em>Apuani</em>, <em>Statielli</em> e <em>Sabates</em> — affrontano scontri durissimi, sconfitte militari e deportazioni.
+          </p>
+          <p class="text-[14px] text-muted leading-relaxed">
+            L’equilibrio tra costa, valli interne e pianura cambia radicalmente, ridefinendo rotte, gerarchie insediative e rapporti con i vicini Celti e con Cartagine.
+          </p>
+        </article>
+
+        <hr class="historical-rule" />
+
+        <article class="historical-card p-6 sm:p-8">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-maritime mb-1">Infrastrutture · Strade e Nuovi Poli</div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            Via Postumia, via Fulvia, via Aemilia Scauri e centri romani
+          </h2>
+          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
+            L’apertura delle grandi direttrici viarie romane — tra cui la <em>via Postumia</em>, la <em>via Fulvia</em> e la <em>via Aemilia Scauri</em> — ridisegna i collegamenti tra Tirreno, Appennino e bacino padano.
+          </p>
+          <p class="text-[14px] text-muted leading-relaxed">
+            Nuovi poli o centri riorganizzati come <em>Dertona</em> (Tortona), <em>Libarna</em>, <em>Aquae Statiellae</em> (Acqui Terme), <em>Forum Fulvii</em> e <em>Pollentia</em> (Pollenzo) divengono perni amministrativi, stradali ed economici affiancati dalla centuriazione agraria.
+          </p>
+        </article>
+
+        <hr class="historical-rule" />
+
+        <article class="historical-card p-6 sm:p-8">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-bronze mb-1">Continuità &amp; Integrazione · Ville e Campagne</div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            Una romanizzazione articolata tra continuità locale e nuove forme rurali
+          </h2>
+          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
+            L’archeologia mostra che la romanizzazione non fu uniforme né istantanea: in molte aree collinari e vallive (dal Cuneese all’Alessandrino e all’Acquese) persistono per generazioni tradizioni ceramiche, rituali e forme abitative locali accanto a ville, fattorie e produzioni romane.
+          </p>
+          <p class="text-[14px] text-muted leading-relaxed">
+            Con il progressivo estendersi del diritto latino e della cittadinanza romana, l’antico mosaico ligure confluisce in un assetto provinciale e imperiale senza perdere del tutto la propria fisionomia geografica e culturale.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== PAGINA 5: MUSEI & ITINERARI ==================== -->
   <section id="pageMusei" aria-labelledby="museiHeading" class="hidden flex-1 bg-paper">
     <div class="max-w-6xl mx-auto px-4 sm:px-8 py-10">
@@ -705,140 +781,83 @@
   <script>
     const CSV_DEFAULT_URL = "contenuti_mappa_liguri.csv";
 
-    const STILE_PER_CATEGORIA = {
-      "Sito / Insediamento ligure": {
-        colore: "#8F3D2E",
-        forma: "cerchio",
-        etichetta: "Sito / Insediamento ligure"
-      },
-      "Insediamento / Abitato": {
-        colore: "#8F3D2E",
-        forma: "cerchio",
-        etichetta: "Insediamento / Abitato"
-      },
-      "Necropoli / Luogo funerario": {
-        colore: "#7A2828",
-        forma: "rombo",
-        etichetta: "Necropoli / Luogo funerario"
-      },
-      "Ripostiglio / Rinvenimento": {
-        colore: "#8C6223",
-        forma: "triangolo",
-        etichetta: "Ripostiglio / Rinvenimento"
-      },
-      "Museo / Parco archeologico": {
-        colore: "#2F664A",
-        forma: "quadrato",
-        etichetta: "Museo / Parco archeologico"
-      },
-      "Emporio / Città etrusca": {
-        colore: "#6A3B7A",
-        forma: "rombo",
-        etichetta: "Emporio / Città etrusca"
-      },
-      "Colonia greca / marsigliese": {
-        colore: "#284B63",
-        forma: "triangolo",
-        etichetta: "Colonia greca / marsigliese"
-      },
-      "Città celtica": {
-        colore: "#8A5A2B",
-        forma: "croce",
-        etichetta: "Città celtica"
-      },
-      "Altro / Centro romano": {
-        colore: "#4F5D6B",
-        forma: "quadrato",
-        etichetta: "Altro / Centro romano"
-      }
-    };
+    const POPOLAZIONI_NON_LIGURI = new Set(["Celti", "Etruschi", "Greci", "Romani"]);
 
-    const STILE_DEFAULT = {
-      colore: "#5E564C",
-      forma: "cerchio",
-      etichetta: "Altro sito"
-    };
-
-    const MACRO_TRIBU_LIST = [
-      { id: "Tutte", label: "Tutte", desc: "Tutte le località del dataset indipendentemente dalla tribù o dall'inquadramento." },
-      { id: "Statielli", label: "Statielli", match: val => /statiell/i.test(val), desc: "Area tra Bormida, Belbo, Orba e alto Monferrato/Alessandrino, con centri come Aquae Statiellae, Villa del Foro e Montabone." },
-      { id: "Vagienni", label: "Vagienni (Bagienni)", match: val => /vagienn|bagienn/i.test(val), desc: "Piemonte sud-occidentale e valli cuneesi (area di Bene Vagienna, Cuneo, Fossano, Mondovì, Centallo, Narzole)." },
-      { id: "Dectunini", label: "Dectunini", match: val => /dectunin/i.test(val), desc: "Asse della Scrivia e dell'Appennino ligure-piemontese, con poli strategici come Tortona (*Derketon), Libarna e le valli limitrofe." },
-      { id: "Sabates", label: "Sabates", match: val => /sabat/i.test(val), desc: "Savonese, Vado Ligure, Albisola, Finale e passaggi verso la Val Bormida lungo la costa e l'entroterra immediato." },
-      { id: "Tigulli", label: "Tigulli", match: val => /tigull/i.test(val), desc: "Levante ligure e retroterra costiero tra Golfo Paradiso, Tigullio e valle (Chiavari, Rapallo, Camogli, Zoagli, Loto)." },
-      { id: "Ingauni", label: "Ingauni", match: val => /ingaun/i.test(val), desc: "Ponente ligure incentrato sull'area di Albenga (Albium Ingaunum) e sulle valli collegate." },
-      { id: "Intemelii", label: "Intemelii", match: val => /intemeli/i.test(val), desc: "Estremo Ponente ligure con fulcro su Ventimiglia (Albintimilium) e l'alta valle del Roia/Nervia." },
-      { id: "Apuani", label: "Apuani", match: val => /apuan/i.test(val), desc: "Settore tra estremo Levante ligure, foce del Magra e Lunigiana (Pontremoli, Ameglia), al confine con l'Etruria." },
-      { id: "Genovese", label: "Ambito genovese", match: val => /genovese/i.test(val), desc: "Genova (Genua) e retroterra costiero/vallivo (Polcevera, Valbrevenna, Savignone), crocevia marittimo e transappenninico." },
-      { id: "Tanaro", label: "Area del Tanaro", match: val => /tanaro/i.test(val), desc: "Fascia fluviale del Tanaro tra Astigiano, Albese e Pollenzo, asse di collegamento interno e di romanizzazione." }
-    ];
-
-    function getStileCategoria(categoria) {
-      if (!categoria || !String(categoria).trim()) return STILE_DEFAULT;
-      const key = Object.keys(STILE_PER_CATEGORIA).find(
-        k => k.toLowerCase() === String(categoria).trim().toLowerCase()
-      );
-      return key ? STILE_PER_CATEGORIA[key] : { ...STILE_DEFAULT, etichetta: String(categoria).trim() };
+    function getColorePopolazione(pop) {
+      const p = String(pop || "").trim();
+      if (p === "Celti") return "#D4A017";
+      if (p === "Etruschi") return "#6A3B7A";
+      if (p === "Greci") return "#284B63";
+      if (p === "Romani") return "#4F5D6B";
+      return "#9E2A2B";
     }
 
-    function creaSvgSimbolo(forma, colore, size = 18) {
+    function getSimboloCategoria(cat) {
+      const c = String(cat || "").trim().toLowerCase();
+      if (c === "deposito") return "triangolo";
+      if (c === "museo") return "casetta";
+      return "pallino";
+    }
+
+    function creaSvgCategoria(categoria, colore, size = 20) {
+      const forma = getSimboloCategoria(categoria);
       const stroke = "#FCF9F2";
       const sw = 1.8;
-      if (forma === "rombo") {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><polygon points="12,2 22,12 12,22 2,12" fill="${colore}" stroke="${stroke}" stroke-width="${sw}"/></svg>`;
-      }
       if (forma === "triangolo") {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><polygon points="12,3 22,20 2,20" fill="${colore}" stroke="${stroke}" stroke-width="${sw}"/></svg>`;
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,3 22,20 2,20" fill="${colore}" stroke="${stroke}" stroke-width="${sw}"/></svg>`;
       }
-      if (forma === "quadrato") {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="${colore}" stroke="${stroke}" stroke-width="${sw}"/></svg>`;
+      if (forma === "casetta") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,3 22,11 19,11 19,21 5,21 5,11 2,11" fill="${colore}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/></svg>`;
       }
-      if (forma === "croce") {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="${colore}" stroke="${stroke}" stroke-width="${sw}"/><path d="M12 7v10M7 12h10" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/></svg>`;
-      }
-      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="${colore}" stroke="${stroke}" stroke-width="${sw}"/></svg>`;
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="${colore}" stroke="${stroke}" stroke-width="${sw}"/></svg>`;
     }
 
     const PERIOD_FILTERS_LIST = [
       { id: "Tutti", label: "Tutti i periodi" },
-      { id: "Bronzo", label: "Bronzo / Protostorico", match: val => /bronzo|preistoric|protostoric|regia/i.test(val) },
-      { id: "Prima Ferro", label: "Prima età del Ferro", match: val => /prima età del ferro|greca arcaica/i.test(val) },
-      { id: "Media Ferro", label: "Media età del Ferro", match: val => /media età del ferro/i.test(val) },
-      { id: "Seconda Ferro", label: "Seconda età del Ferro", match: val => /seconda età del ferro/i.test(val) },
-      { id: "Preromana / Greca", label: "Preromana / Greca", match: val => /preromana|colonia greca/i.test(val) },
-      { id: "Romana", label: "Età romana", match: val => /romana|repubblicana|imperiale|125 a\.c\.|218 a\.c\./i.test(val) },
-      { id: "Moderna / Contemporanea", label: "Moderna / Contemporanea", match: val => /moderna|contemporanea|museale|istituzione/i.test(val) }
+      { id: "Età del Bronzo", label: "Età del Bronzo", match: val => /età del bronzo/i.test(val) },
+      { id: "Età del Ferro", label: "Età del Ferro", match: val => /età del ferro/i.test(val) },
+      { id: "Età preromana", label: "Età preromana", match: val => /età preromana/i.test(val) }
     ];
+
+    const TRIBU_DESC = {
+      "Statielli": "Area tra Bormida, Belbo, Orba, alto Monferrato e Alessandrino, con centri come Aquae Statiellae, Villa del Foro e Montabone.",
+      "Vagienni (Bagienni)": "Piemonte sud-occidentale, valli cuneesi e fascia del Tanaro/Pollenzo/Alba (area di Bene Vagienna, Cuneo, Fossano, Mondovì, Centallo).",
+      "Sabates": "Savonese, Vado Ligure, Albisola, Finale e passaggi verso la Val Bormida lungo la costa e l'entroterra immediato.",
+      "Tigulli": "Levante ligure e retroterra costiero tra Golfo Paradiso, Tigullio e valle (Chiavari, Rapallo, Camogli, Zoagli, Loto).",
+      "Dectunini": "Asse della Scrivia e dell'Appennino ligure-piemontese, con poli strategici come Tortona, Libarna e le valli limitrofe.",
+      "Etruschi": "Poli ed empori dell'orizzonte etrusco e tirrenico/padano in relazione con i traffici e i confini del mondo ligure.",
+      "Genuati": "Genova (Genua) e il suo comprensorio costiero e vallivo (Polcevera, Valbrevenna, Savignone), crocevia marittimo e appenninico.",
+      "Celti": "Comunità celtiche padane e dell'area golasecchiana in contatto e scambio con il mondo ligure.",
+      "Greci": "Colonie greche e massaliote del Mediterraneo occidentale e del Tirreno coinvolte nelle rotte marittime e commerciali.",
+      "Apuani": "Settore tra estremo Levante ligure, foce del Magra e Lunigiana, al confine tra mondo ligure ed etrusco.",
+      "Ingauni": "Ponente ligure incentrato sull'area di Albenga (Albium Ingaunum) e sulle valli collegate.",
+      "Intemelii": "Estremo Ponente ligure con fulcro su Ventimiglia (Albintimilium) e l'alta valle del Roia/Nervia.",
+      "Romani": "Roma, potenza egemone che avvia i conflitti con i Liguri, la viabilità consolare e la progressiva romanizzazione."
+    };
 
     let dataset = [];
     let categoriaAttiva = "Tutte";
-    let macroTribuAttiva = "Tutte";
-    let tribuEsattaAttiva = "Tutte";
-    let macroPeriodoAttivo = "Tutti";
-    let periodoEsattoAttivo = "Tutti";
+    let popolazioneAttiva = "Tutte";
+    let periodoAttivo = "Tutti";
     let queryRicerca = "";
     let sitoSelezionatoId = null;
 
     function resettaTuttiFiltri() {
       categoriaAttiva = "Tutte";
-      macroTribuAttiva = "Tutte";
-      tribuEsattaAttiva = "Tutte";
-      macroPeriodoAttivo = "Tutti";
-      periodoEsattoAttivo = "Tutti";
+      popolazioneAttiva = "Tutte";
+      periodoAttivo = "Tutti";
       queryRicerca = "";
       const searchEl = document.getElementById("searchInput");
-      const tribeSel = document.getElementById("tribeSelect");
-      const periodSel = document.getElementById("periodSelect");
       if (searchEl) searchEl.value = "";
-      if (tribeSel) tribeSel.value = "Tutte";
-      if (periodSel) periodSel.value = "Tutti";
     }
 
     const PAGE_MAP = {
-      atlas: { elId: "pageAtlas", hash: "#atlas", title: "Atlas — I Liguri e Roma: Geografia Storica, Tribù, Rotte e Tracce Genetiche" },
+      atlas: { elId: "pageAtlas", hash: "#atlas", title: "Atlas — I Liguri e Roma: Geografia Storica, Popolazioni, Rotte e Tracce Genetiche" },
       tribu: { elId: "pageTribu", hash: "#tribu-territori", title: "Tribù & Territori — Genti Liguri e Geografia Storica" },
-      cronologia: { elId: "pageCronologia", hash: "#cronologia", title: "Cronologia — Dal Bronzo all'Età Romana nel Mondo Ligure" },
+      cronologia: { elId: "pageCronologia", hash: "#cronologia", title: "Cronologia — Dal Bronzo, al Ferro e all'Età Preromana" },
       rotte: { elId: "pageRotte", hash: "#rotte-scambi", title: "Rotte & Scambi — Vie d'Acqua, Passi e Cultura Materiale" },
+      riti: { elId: "pageRiti", hash: "#riti-cultura", title: "Riti & Cultura — Necropoli, Stele e Cultura Simbolica" },
+      romanizzazione: { elId: "pageRomanizzazione", hash: "#romanizzazione", title: "Romanizzazione — Conflitti, Strade Consolari e Trasformazioni" },
       musei: { elId: "pageMusei", hash: "#musei-itinerari", title: "Musei & Itinerari — Collezioni e Parchi Archeologici" },
       genetica: { elId: "pageGenetica", hash: "#tracce-genetiche", title: "Tracce Genetiche — Geografia dei Geni e Liguri Preromani" }
     };
@@ -912,20 +931,19 @@
     function filtraDaSezione(tipoFiltro) {
       resettaTuttiFiltri();
       if (tipoFiltro === "bronzo") {
-        macroPeriodoAttivo = "Bronzo";
+        periodoAttivo = "Età del Bronzo";
       } else if (tipoFiltro === "ferro") {
-        queryRicerca = "Ferro";
-        document.getElementById("searchInput").value = queryRicerca;
-      } else if (tipoFiltro === "romano") {
-        macroPeriodoAttivo = "Romana";
+        periodoAttivo = "Età del Ferro";
+      } else if (tipoFiltro === "preromana") {
+        periodoAttivo = "Età preromana";
       }
       mostraPagina("atlas");
       aggiornaTutto(true);
     }
 
-    function filtraDaTribu(macroId) {
+    function filtraDaPopolazione(popName) {
       resettaTuttiFiltri();
-      macroTribuAttiva = macroId || "Tutte";
+      popolazioneAttiva = popName || "Tutte";
       mostraPagina("atlas");
       aggiornaTutto(true);
     }
@@ -953,21 +971,18 @@
           const rawLon = clean.longitudine || clean.lon || "";
           const descEstesa = clean.descrizione || clean.testo_storico || "";
           const cronologia = clean.fondazione || clean.periodo || "";
+          const pop = clean.popolazione || clean.tribu_ligure || "Statielli";
 
           return {
             id: clean.id || `LIG-${String(idx + 1).padStart(3, "0")}`,
             nome: clean.nome || "Sito senza nome",
-            sottotitolo: clean.sottotitolo || "",
-            categoria: clean.categoria || "Sito / Insediamento ligure",
-            tribu_ligure: clean.tribu_ligure || "Non indicata nel testo",
+            categoria: clean.categoria || "Insediamento",
+            popolazione: pop,
             periodo: cronologia,
             lat: parseFloat(rawLat.replace(",", ".")),
             lon: parseFloat(rawLon.replace(",", ".")),
-            affidabilita: clean.affidabilita || "",
-            sintesi: clean.sintesi || "",
             testo_storico: descEstesa,
-            fonti: clean.fonti || "",
-            immagine_url: clean.immagine_url || ""
+            fonti: clean.fonti || ""
           };
         })
         .filter(r => !isNaN(r.lat) && !isNaN(r.lon));
@@ -978,8 +993,6 @@
       resettaTuttiFiltri();
       sitoSelezionatoId = dataset[0]?.id || null;
       document.getElementById("statusMessage").textContent = `Sorgente dati: ${fonteLabel} (${dataset.length} luoghi)`;
-      popolaSelectTribu();
-      popolaSelectPeriodi();
       renderSezioneTribu();
       renderSezioneMusei();
       aggiornaTutto();
@@ -1013,104 +1026,94 @@
         });
     }
 
+    function getPopolazioniOrdinate() {
+      const counts = {};
+      dataset.forEach(d => {
+        const p = d.popolazione || "Statielli";
+        counts[p] = (counts[p] || 0) + 1;
+      });
+      return Object.entries(counts)
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "it"))
+        .map(([name, count]) => ({ name, count }));
+    }
+
     function renderSezioneTribu() {
       const grid = document.getElementById("tribuCardsGrid");
       if (!grid) return;
-      const cards = MACRO_TRIBU_LIST.filter(m => m.id !== "Tutte").map(m => {
-        const matches = dataset.filter(d => m.match(d.tribu_ligure));
+      const pops = getPopolazioniOrdinate();
+      grid.innerHTML = pops.map(p => {
+        const matches = dataset.filter(d => d.popolazione === p.name);
         const sampleNames = matches.slice(0, 4).map(x => x.nome).join(", ");
+        const colore = getColorePopolazione(p.name);
+        const desc = TRIBU_DESC[p.name] || "Gruppo censito nel regesto storico-archeologico.";
         return `
           <article class="historical-card p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-[10px] font-mono uppercase tracking-widest text-terracotta">Ambito etnico-territoriale</span>
-                <span class="text-xs font-mono text-muted">${matches.length} ${matches.length === 1 ? "luogo" : "luoghi"}</span>
+                <span class="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest" style="color:${colore}">
+                  <span class="inline-block w-2 h-2 rounded-full" style="background:${colore}"></span>
+                  ${POPOLAZIONI_NON_LIGURI.has(p.name) ? "Popolazione esterna / in contatto" : "Tribù ligure"}
+                </span>
+                <span class="text-xs font-mono text-muted">${p.count} ${p.count === 1 ? "luogo" : "luoghi"}</span>
               </div>
-              <h2 class="font-serif text-2xl font-medium text-ink mb-2">${m.label}</h2>
-              <p class="text-sm text-ink/90 leading-relaxed mb-3">${m.desc}</p>
+              <h2 class="font-serif text-2xl font-medium text-ink mb-2">${p.name}</h2>
+              <p class="text-sm text-ink/90 leading-relaxed mb-3">${desc}</p>
               ${sampleNames ? `<p class="text-xs text-muted leading-relaxed"><strong class="font-mono uppercase text-[10px] tracking-wider">Luoghi nel regesto:</strong> ${sampleNames}${matches.length > 4 ? "…" : ""}</p>` : ""}
             </div>
             <div class="mt-5 pt-3 border-t border-rule">
-              <button type="button" onclick="filtraDaTribu('${m.id}')" class="text-xs font-mono uppercase tracking-wider text-terracotta hover:text-ink transition">
-                Vedi su mappa (${matches.length}) &rarr;
+              <button type="button" onclick="filtraDaPopolazione('${p.name.replace(/'/g, "\\'")}')" class="text-xs font-mono uppercase tracking-wider text-terracotta hover:text-ink transition">
+                Vedi su mappa (${p.count}) &rarr;
               </button>
             </div>
           </article>
         `;
-      });
-      grid.innerHTML = cards.join("");
+      }).join("");
     }
 
     function renderSezioneMusei() {
       const grid = document.getElementById("museiCardsGrid");
       if (!grid) return;
-      const musei = dataset.filter(d => /museo|parco archeologico/i.test(d.categoria));
+      const musei = dataset.filter(d => d.categoria === "Museo");
       if (musei.length === 0) {
         grid.innerHTML = `<div class="historical-card p-6 text-sm text-muted">Nessun museo censito nel dataset.</div>`;
         return;
       }
-      grid.innerHTML = musei.map(m => `
-        <article class="historical-card p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[10px] font-mono uppercase tracking-widest text-[#2F664A]">Polo culturale / archeologico</span>
-              <span class="text-[10px] font-mono text-muted">${m.id}</span>
-            </div>
-            <h2 class="font-serif text-xl font-medium text-ink mb-1.5">${m.nome}</h2>
-            <div class="text-xs font-mono text-terracotta mb-2">${m.tribu_ligure}</div>
-            ${m.periodo ? `<div class="text-xs text-muted mb-3">Cronologia / Fase: ${m.periodo}</div>` : ""}
-            <p class="text-xs text-ink/85 leading-relaxed line-clamp-4">${m.testo_storico || "Scheda museale del dataset."}</p>
-          </div>
-          <div class="mt-5 pt-3 border-t border-rule flex items-center justify-between">
-            <span class="text-[11px] font-mono text-muted">${m.lat.toFixed(4)}° N, ${m.lon.toFixed(4)}° E</span>
-            <button type="button" onclick="apriSitoInAtlas('${m.id}')" class="text-xs font-mono uppercase tracking-wider text-terracotta hover:text-ink transition">
-              Scheda &amp; mappa &rarr;
-            </button>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function popolaSelectTribu() {
-      const select = document.getElementById("tribeSelect");
-      const valoriUnici = [...new Set(dataset.map(d => d.tribu_ligure).filter(Boolean))].sort((a, b) =>
-        a.localeCompare(b, "it")
-      );
-      select.innerHTML = `<option value="Tutte">Tutte le tribù e aree (${dataset.length})</option>` +
-        valoriUnici.map(val => {
-          const count = dataset.filter(d => d.tribu_ligure === val).length;
-          return `<option value="${val.replace(/"/g, "&quot;")}">${val} (${count})</option>`;
-        }).join("");
-      select.value = tribuEsattaAttiva;
-    }
-
-    function renderLegenda() {
-      const container = document.getElementById("mapLegend");
-      const categoriePresenti = [...new Set(dataset.map(d => d.categoria))];
-      container.innerHTML = categoriePresenti.length
-        ? categoriePresenti.map(cat => {
-            const stile = getStileCategoria(cat);
-            return `
-              <div class="flex items-center gap-2">
-                <span class="shrink-0">${creaSvgSimbolo(stile.forma, stile.colore, 15)}</span>
-                <span class="text-ink truncate">${stile.etichetta}</span>
+      grid.innerHTML = musei.map(m => {
+        const colore = getColorePopolazione(m.popolazione);
+        return `
+          <article class="historical-card p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[10px] font-mono uppercase tracking-widest text-[#2F664A]">Museo</span>
+                <span class="text-[10px] font-mono text-muted">${m.id}</span>
               </div>
-            `;
-          }).join("")
-        : `<div class="text-muted">Nessun dato caricato</div>`;
+              <h2 class="font-serif text-xl font-medium text-ink mb-1.5">${m.nome}</h2>
+              <div class="text-xs font-mono mb-2" style="color:${colore}">${m.popolazione}</div>
+              ${m.periodo ? `<div class="text-xs text-muted mb-3">Fondazione / Collezioni: ${m.periodo}</div>` : ""}
+              <p class="text-xs text-ink/85 leading-relaxed line-clamp-4">${m.testo_storico || "Scheda museale del dataset."}</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-rule flex items-center justify-between">
+              <span class="text-[11px] font-mono text-muted">${m.lat.toFixed(4)}° N, ${m.lon.toFixed(4)}° E</span>
+              <button type="button" onclick="apriSitoInAtlas('${m.id}')" class="text-xs font-mono uppercase tracking-wider text-terracotta hover:text-ink transition">
+                Scheda &amp; mappa &rarr;
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
     function renderFiltri() {
-      const container = document.getElementById("categoryFilters");
-      const categorie = ["Tutte", ...new Set(dataset.map(d => d.categoria))];
+      const catContainer = document.getElementById("categoryFilters");
+      const categorie = ["Tutte", "Insediamento", "Deposito", "Museo"];
+      const activePopColor = popolazioneAttiva !== "Tutte" ? getColorePopolazione(popolazioneAttiva) : "#1E1B18";
 
-      container.innerHTML = `<span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Categoria:</span>` +
+      catContainer.innerHTML = `<span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Categoria:</span>` +
         categorie.map(cat => {
           const isActive = cat === categoriaAttiva;
-          const stile = cat === "Tutte" ? null : getStileCategoria(cat);
-          const dot = stile
-            ? `<span class="inline-block w-2 h-2 rounded-full" style="background:${stile.colore}"></span>`
-            : "";
+          const symbol = cat === "Tutte"
+            ? ""
+            : `<span class="inline-flex shrink-0">${creaSvgCategoria(cat, isActive ? "#F6F1E7" : activePopColor, 13)}</span>`;
           return `
             <button
               type="button"
@@ -1119,46 +1122,52 @@
                 isActive ? "bg-ink text-paper border-ink font-medium" : "bg-panel text-ink border-rule hover:border-ink"
               }"
             >
-              ${dot}
+              ${symbol}
               <span>${cat}</span>
             </button>
           `;
         }).join("");
 
-      container.querySelectorAll(".filter-btn").forEach(btn => {
+      catContainer.querySelectorAll(".filter-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           categoriaAttiva = btn.getAttribute("data-cat");
           aggiornaTutto();
         });
       });
 
-      const tribeContainer = document.getElementById("tribeFilters");
-      tribeContainer.innerHTML = `<span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Tribù ligure:</span>` +
-        MACRO_TRIBU_LIST.map(t => {
-          const isActive = t.id === macroTribuAttiva && tribuEsattaAttiva === "Tutte";
-          const count = t.id === "Tutte"
-            ? dataset.length
-            : dataset.filter(d => t.match(d.tribu_ligure)).length;
-          if (t.id !== "Tutte" && count === 0) return "";
+      const popContainer = document.getElementById("populationFilters");
+      const popsOrdinate = getPopolazioniOrdinate();
+      const allPopButtons = [
+        { name: "Tutte", count: dataset.length },
+        ...popsOrdinate
+      ];
+
+      popContainer.innerHTML = `<span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Popolazione:</span>` +
+        allPopButtons.map(p => {
+          const isActive = p.name === popolazioneAttiva;
+          const col = p.name === "Tutte" ? "#1E1B18" : getColorePopolazione(p.name);
+          const dot = p.name === "Tutte"
+            ? ""
+            : `<span class="inline-block w-2 h-2 rounded-full shrink-0" style="background:${isActive ? "#FCF9F2" : col}"></span>`;
           return `
             <button
               type="button"
-              data-tribe="${t.id}"
-              class="tribe-btn inline-flex items-center gap-1 px-2 py-0.5 text-[11px] border transition ${
-                isActive ? "bg-terracotta text-paper border-terracotta font-medium" : "bg-panel text-ink border-rule hover:border-ink"
+              data-pop="${p.name.replace(/"/g, "&quot;")}"
+              class="pop-btn inline-flex items-center gap-1.5 px-2 py-0.5 text-[11px] border transition ${
+                isActive ? "text-paper font-medium" : "bg-panel text-ink border-rule hover:border-ink"
               }"
+              style="${isActive ? `background:${col};border-color:${col};` : ""}"
             >
-              <span>${t.label}</span>
-              <span class="opacity-75 font-mono text-[10px]">(${count})</span>
+              ${dot}
+              <span>${p.name}</span>
+              <span class="opacity-80 font-mono text-[10px]">(${p.count})</span>
             </button>
           `;
         }).join("");
 
-      tribeContainer.querySelectorAll(".tribe-btn").forEach(btn => {
+      popContainer.querySelectorAll(".pop-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          macroTribuAttiva = btn.getAttribute("data-tribe");
-          tribuEsattaAttiva = "Tutte";
-          document.getElementById("tribeSelect").value = "Tutte";
+          popolazioneAttiva = btn.getAttribute("data-pop");
           aggiornaTutto(true);
         });
       });
@@ -1166,40 +1175,35 @@
       const periodContainer = document.getElementById("periodFilters");
       periodContainer.innerHTML = `<span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Periodo fondazione:</span>` +
         PERIOD_FILTERS_LIST.map(p => {
-          const isActive = p.id === macroPeriodoAttivo && periodoEsattoAttivo === "Tutti";
+          const isActive = p.id === periodoAttivo;
           const count = p.id === "Tutti"
             ? dataset.length
             : dataset.filter(d => p.match(d.periodo)).length;
-          if (p.id !== "Tutti" && count === 0) return "";
           return `
             <button
               type="button"
               data-period="${p.id}"
-              class="period-btn inline-flex items-center gap-1 px-2 py-0.5 text-[11px] border transition ${
+              class="period-btn inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] border transition ${
                 isActive ? "bg-bronze text-paper border-bronze font-medium" : "bg-panel text-ink border-rule hover:border-ink"
               }"
             >
               <span>${p.label}</span>
-              <span class="opacity-75 font-mono text-[10px]">(${count})</span>
+              <span class="opacity-80 font-mono text-[10px]">(${count})</span>
             </button>
           `;
         }).join("");
 
       periodContainer.querySelectorAll(".period-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          macroPeriodoAttivo = btn.getAttribute("data-period");
-          periodoEsattoAttivo = "Tutti";
-          document.getElementById("periodSelect").value = "Tutti";
+          periodoAttivo = btn.getAttribute("data-period");
           aggiornaTutto(true);
         });
       });
 
       const hasActiveFilter =
         categoriaAttiva !== "Tutte" ||
-        macroTribuAttiva !== "Tutte" ||
-        tribuEsattaAttiva !== "Tutte" ||
-        macroPeriodoAttivo !== "Tutti" ||
-        periodoEsattoAttivo !== "Tutti" ||
+        popolazioneAttiva !== "Tutte" ||
+        periodoAttivo !== "Tutti" ||
         queryRicerca.trim() !== "";
       const resetBtn = document.getElementById("resetFiltersBtn");
       if (hasActiveFilter) {
@@ -1209,52 +1213,28 @@
       }
     }
 
-    function popolaSelectPeriodi() {
-      const select = document.getElementById("periodSelect");
-      if (!select) return;
-      const valoriUnici = [...new Set(dataset.map(d => d.periodo).filter(Boolean))].sort((a, b) =>
-        a.localeCompare(b, "it")
-      );
-      select.innerHTML = `<option value="Tutti">Tutte le fondazioni (${dataset.length})</option>` +
-        valoriUnici.map(val => {
-          const count = dataset.filter(d => d.periodo === val).length;
-          return `<option value="${val.replace(/"/g, "&quot;")}">${val} (${count})</option>`;
-        }).join("");
-      select.value = periodoEsattoAttivo;
-    }
-
     function getDatiFiltrati() {
-      const macroObj = MACRO_TRIBU_LIST.find(t => t.id === macroTribuAttiva);
-      const periodObj = PERIOD_FILTERS_LIST.find(p => p.id === macroPeriodoAttivo);
+      const periodObj = PERIOD_FILTERS_LIST.find(p => p.id === periodoAttivo);
       return dataset.filter(item => {
         const matchCat = categoriaAttiva === "Tutte" || item.categoria === categoriaAttiva;
-        const matchMacroTribu =
-          macroTribuAttiva === "Tutte" || !macroObj || !macroObj.match
-            ? true
-            : macroObj.match(item.tribu_ligure);
-        const matchEsattaTribu =
-          tribuEsattaAttiva === "Tutte" || item.tribu_ligure === tribuEsattaAttiva;
-        const matchMacroPeriodo =
-          macroPeriodoAttivo === "Tutti" || !periodObj || !periodObj.match
+        const matchPop = popolazioneAttiva === "Tutte" || item.popolazione === popolazioneAttiva;
+        const matchPeriodo =
+          periodoAttivo === "Tutti" || !periodObj || !periodObj.match
             ? true
             : periodObj.match(item.periodo);
-        const matchPeriodoEsatto =
-          periodoEsattoAttivo === "Tutti" || item.periodo === periodoEsattoAttivo;
 
         const q = queryRicerca.trim().toLowerCase();
         const matchQuery = !q || [
           item.id,
           item.nome,
-          item.sottotitolo,
           item.categoria,
-          item.tribu_ligure,
+          item.popolazione,
           item.periodo,
-          item.sintesi,
           item.testo_storico,
           item.fonti
         ].some(field => (field || "").toLowerCase().includes(q));
 
-        return matchCat && matchMacroTribu && matchEsattaTribu && matchMacroPeriodo && matchPeriodoEsatto && matchQuery;
+        return matchCat && matchPop && matchPeriodo && matchQuery;
       });
     }
 
@@ -1263,12 +1243,12 @@
       Object.keys(markersById).forEach(k => delete markersById[k]);
 
       datiFiltrati.forEach(item => {
-        const stile = getStileCategoria(item.categoria);
+        const colore = getColorePopolazione(item.popolazione);
         const isSelected = item.id === sitoSelezionatoId;
-        const size = isSelected ? 24 : 18;
+        const size = isSelected ? 26 : 20;
 
         const icon = L.divIcon({
-          html: `<div class="custom-pin" style="width:${size}px;height:${size}px;">${creaSvgSimbolo(stile.forma, stile.colore, size)}</div>`,
+          html: `<div class="custom-pin" style="width:${size}px;height:${size}px;">${creaSvgCategoria(item.categoria, colore, size)}</div>`,
           className: "",
           iconSize: [size, size],
           iconAnchor: [size / 2, size / 2]
@@ -1283,7 +1263,7 @@
           <div class="min-w-[205px]">
             <div class="text-[10px] font-mono uppercase tracking-wider text-muted">${item.categoria}</div>
             <div class="font-serif text-base font-medium text-ink mt-0.5">${item.nome}</div>
-            ${item.tribu_ligure ? `<div class="text-[11px] font-medium text-terracotta mt-0.5">${item.tribu_ligure}</div>` : ""}
+            <div class="text-[11px] font-medium mt-0.5" style="color:${colore}">${item.popolazione}</div>
             ${item.periodo ? `<div class="text-[10px] font-mono text-muted mt-0.5">${item.periodo}</div>` : ""}
           </div>
         `);
@@ -1321,7 +1301,7 @@
       }
 
       badgeId.textContent = item.id || "";
-      const stile = getStileCategoria(item.categoria);
+      const colore = getColorePopolazione(item.popolazione);
 
       const paragrafi = (item.testo_storico || "")
         .split(/\n+/)
@@ -1331,8 +1311,8 @@
 
       container.innerHTML = `
         <article>
-          <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider mb-2" style="color:${stile.colore}">
-            ${creaSvgSimbolo(stile.forma, stile.colore, 14)}
+          <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider mb-2" style="color:${colore}">
+            ${creaSvgCategoria(item.categoria, colore, 15)}
             <span>${item.categoria}</span>
           </div>
 
@@ -1340,15 +1320,13 @@
             ${item.nome}
           </h2>
 
-          ${item.sottotitolo ? `<div class="text-sm text-muted mt-1">${item.sottotitolo}</div>` : ""}
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-5 py-3.5 border-y border-rule text-xs">
             <div>
-              <div class="font-mono text-[10px] uppercase tracking-wider text-muted">Tribù / Ambito ligure</div>
-              <div class="font-medium text-terracotta mt-0.5">${item.tribu_ligure || "—"}</div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-muted">Popolazione</div>
+              <div class="font-medium mt-0.5" style="color:${colore}">${item.popolazione || "—"}</div>
             </div>
             <div>
-              <div class="font-mono text-[10px] uppercase tracking-wider text-muted">Fondazione / Cronologia</div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-muted">Fondazione</div>
               <div class="font-medium text-ink mt-0.5">${item.periodo || "—"}</div>
             </div>
             <div class="sm:col-span-2">
@@ -1357,15 +1335,7 @@
             </div>
           </div>
 
-          ${item.sintesi ? `<blockquote class="border-l-2 border-terracotta pl-3.5 py-0.5 mb-5 text-sm italic font-serif text-ink/85">${item.sintesi}</blockquote>` : ""}
-
           ${paragrafi ? `<div>${paragrafi}</div>` : `<p class="text-sm italic text-muted">Descrizione storica non presente nel CSV.</p>`}
-
-          ${item.immagine_url ? `
-            <div class="mt-5">
-              <img src="${item.immagine_url}" alt="${item.nome}" class="w-full max-h-64 object-cover border border-rule" />
-            </div>
-          ` : ""}
 
           ${item.fonti ? `
             <div class="mt-6 pt-4 border-t border-rule">
@@ -1392,23 +1362,25 @@
       }
 
       container.innerHTML = datiFiltrati.map(item => {
-        const stile = getStileCategoria(item.categoria);
+        const colore = getColorePopolazione(item.popolazione);
         const isSelected = item.id === sitoSelezionatoId;
-        const snippet = item.sintesi || (item.testo_storico ? item.testo_storico.slice(0, 125) + (item.testo_storico.length > 125 ? "…" : "") : "");
+        const snippet = item.testo_storico
+          ? item.testo_storico.slice(0, 125) + (item.testo_storico.length > 125 ? "…" : "")
+          : "";
         return `
           <button
             type="button"
             onclick="selezionaDaElenco('${item.id}')"
             class="w-full text-left p-5 hover:bg-parchment/60 transition flex items-start gap-3 ${isSelected ? "bg-parchment/70" : ""}"
           >
-            <span class="mt-1 shrink-0">${creaSvgSimbolo(stile.forma, stile.colore, 16)}</span>
+            <span class="mt-1 shrink-0">${creaSvgCategoria(item.categoria, colore, 17)}</span>
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] font-mono uppercase tracking-wider text-muted truncate">${item.tribu_ligure}</span>
+                <span class="text-[10px] font-mono uppercase tracking-wider font-medium truncate" style="color:${colore}">${item.popolazione}</span>
                 <span class="text-[10px] font-mono text-muted shrink-0">${item.id}</span>
               </div>
               <div class="font-serif text-lg font-medium text-ink mt-0.5">${item.nome}</div>
-              ${item.periodo ? `<div class="text-[11px] font-mono text-terracotta mt-0.5">${item.periodo}</div>` : ""}
+              ${item.periodo ? `<div class="text-[11px] font-mono text-muted mt-0.5">${item.periodo}</div>` : ""}
               ${snippet ? `<div class="text-xs text-muted mt-1 line-clamp-2">${snippet}</div>` : ""}
             </div>
           </button>
@@ -1464,7 +1436,6 @@
       document.getElementById("counterBadge").textContent = `${filtrati.length} ${filtrati.length === 1 ? "sito" : "siti"}`;
       document.getElementById("listCount").textContent = filtrati.length;
       renderFiltri();
-      renderLegenda();
       renderMappa(filtrati);
       renderDettaglio(filtrati);
       renderElenco(filtrati);
@@ -1480,16 +1451,6 @@
     document.getElementById("searchInput").addEventListener("input", (e) => {
       queryRicerca = e.target.value;
       aggiornaTutto();
-    });
-    document.getElementById("tribeSelect").addEventListener("change", (e) => {
-      tribuEsattaAttiva = e.target.value;
-      macroTribuAttiva = "Tutte";
-      aggiornaTutto(true);
-    });
-    document.getElementById("periodSelect").addEventListener("change", (e) => {
-      periodoEsattoAttivo = e.target.value;
-      macroPeriodoAttivo = "Tutti";
-      aggiornaTutto(true);
     });
     document.getElementById("resetFiltersBtn").addEventListener("click", () => {
       resettaTuttiFiltri();
