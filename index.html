@@ -299,7 +299,6 @@
     <main class="flex-1 max-w-[1600px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 border-x border-rule bg-panel">
       <div class="lg:col-span-7 relative h-[52vh] lg:h-[calc(100vh-265px)] min-h-[420px] border-b lg:border-b-0 lg:border-r border-rule">
         <div id="map" role="region" aria-label="Mappa interattiva OpenStreetMap dei luoghi liguri e mediterranei"></div>
-        </div>
 
         <button id="resetZoomBtn" type="button" class="absolute top-3 right-3 z-[400] bg-panel border border-rule px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider text-ink hover:border-ink shadow-sm">
           Vista generale
@@ -788,7 +787,7 @@
       if (p === "Celti") return "#D4A017";
       if (p === "Etruschi") return "#6A3B7A";
       if (p === "Greci") return "#284B63";
-      if (p === "Romani") return "#4F5D6B";
+      if (p === "Romani") return "#2E6F40";
       return "#9E2A2B";
     }
 
@@ -820,18 +819,18 @@
     ];
 
     const TRIBU_DESC = {
-      "Statielli": "Area tra Bormida, Belbo, Orba, alto Monferrato e Alessandrino, con centri come Aquae Statiellae, Villa del Foro e Montabone.",
-      "Vagienni (Bagienni)": "Piemonte sud-occidentale, valli cuneesi e fascia del Tanaro/Pollenzo/Alba (area di Bene Vagienna, Cuneo, Fossano, Mondovì, Centallo).",
-      "Sabates": "Savonese, Vado Ligure, Albisola, Finale e passaggi verso la Val Bormida lungo la costa e l'entroterra immediato.",
-      "Tigulli": "Levante ligure e retroterra costiero tra Golfo Paradiso, Tigullio e valle (Chiavari, Rapallo, Camogli, Zoagli, Loto).",
-      "Dectunini": "Asse della Scrivia e dell'Appennino ligure-piemontese, con poli strategici come Tortona, Libarna e le valli limitrofe.",
+      "Liguri Statielli": "Area tra Bormida, Belbo, Orba, alto Monferrato e Alessandrino, con centri come Aquae Statiellae, Villa del Foro e Montabone.",
+      "Liguri Vagienni": "Piemonte sud-occidentale, valli cuneesi e fascia del Tanaro/Pollenzo/Alba (area di Bene Vagienna, Cuneo, Fossano, Mondovì, Centallo).",
+      "Liguri Sabates": "Savonese, Vado Ligure, Albisola, Finale e passaggi verso la Val Bormida lungo la costa e l'entroterra immediato.",
+      "Liguri Tigulli": "Levante ligure e retroterra costiero tra Golfo Paradiso, Tigullio e valle (Chiavari, Rapallo, Camogli, Zoagli, Loto).",
+      "Liguri Dectunini": "Asse della Scrivia e dell'Appennino ligure-piemontese, con poli strategici come Tortona, Libarna e le valli limitrofe.",
+      "Liguri Genuati": "Genova (Genua) e il suo comprensorio costiero e vallivo (Polcevera, Valbrevenna, Savignone), crocevia marittimo e appenninico.",
+      "Liguri Apuani": "Settore tra estremo Levante ligure, foce del Magra e Lunigiana, al confine tra mondo ligure ed etrusco.",
+      "Liguri Ingauni": "Ponente ligure incentrato sull'area di Albenga (Albium Ingaunum) e sulle valli collegate.",
+      "Liguri Intemelii": "Estremo Ponente ligure con fulcro su Ventimiglia (Albintimilium) e l'alta valle del Roia/Nervia.",
       "Etruschi": "Poli ed empori dell'orizzonte etrusco e tirrenico/padano in relazione con i traffici e i confini del mondo ligure.",
-      "Genuati": "Genova (Genua) e il suo comprensorio costiero e vallivo (Polcevera, Valbrevenna, Savignone), crocevia marittimo e appenninico.",
       "Celti": "Comunità celtiche padane e dell'area golasecchiana in contatto e scambio con il mondo ligure.",
       "Greci": "Colonie greche e massaliote del Mediterraneo occidentale e del Tirreno coinvolte nelle rotte marittime e commerciali.",
-      "Apuani": "Settore tra estremo Levante ligure, foce del Magra e Lunigiana, al confine tra mondo ligure ed etrusco.",
-      "Ingauni": "Ponente ligure incentrato sull'area di Albenga (Albium Ingaunum) e sulle valli collegate.",
-      "Intemelii": "Estremo Ponente ligure con fulcro su Ventimiglia (Albintimilium) e l'alta valle del Roia/Nervia.",
       "Romani": "Roma, potenza egemone che avvia i conflitti con i Liguri, la viabilità consolare e la progressiva romanizzazione."
     };
 
@@ -971,7 +970,7 @@
           const rawLon = clean.longitudine || clean.lon || "";
           const descEstesa = clean.descrizione || clean.testo_storico || "";
           const cronologia = clean.fondazione || clean.periodo || "";
-          const pop = clean.popolazione || clean.tribu_ligure || "Statielli";
+          const pop = clean.popolazione || clean.tribu_ligure || "Liguri Statielli";
 
           return {
             id: clean.id || `LIG-${String(idx + 1).padStart(3, "0")}`,
@@ -1026,14 +1025,26 @@
         });
     }
 
+    const ORDINE_NON_LIGURI = ["Etruschi", "Celti", "Greci", "Romani"];
+
     function getPopolazioniOrdinate() {
       const counts = {};
       dataset.forEach(d => {
-        const p = d.popolazione || "Statielli";
+        const p = d.popolazione || "Liguri Statielli";
         counts[p] = (counts[p] || 0) + 1;
       });
       return Object.entries(counts)
-        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "it"))
+        .sort((a, b) => {
+          const aNonLig = POPOLAZIONI_NON_LIGURI.has(a[0]);
+          const bNonLig = POPOLAZIONI_NON_LIGURI.has(b[0]);
+          if (aNonLig !== bNonLig) return aNonLig ? 1 : -1;
+          if (aNonLig && bNonLig) {
+            const ia = ORDINE_NON_LIGURI.indexOf(a[0]);
+            const ib = ORDINE_NON_LIGURI.indexOf(b[0]);
+            if (ia !== -1 && ib !== -1) return ia - ib;
+          }
+          return b[1] - a[1] || a[0].localeCompare(b[0], "it");
+        })
         .map(([name, count]) => ({ name, count }));
     }
 
@@ -1270,6 +1281,7 @@
 
         marker.on("click", () => {
           sitoSelezionatoId = item.id;
+          mostraPagina("atlas", false);
           mostraTab("detail");
           renderMappa(datiFiltrati);
           renderDettaglio(datiFiltrati);
