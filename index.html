@@ -332,20 +332,38 @@
           Tavola II · Genti Liguri, Corridoi Fluviali e Confini
         </div>
         <h2 id="tribuHeading" class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-tight">
-          Tribù liguri e geografia dei territori
+          Tribù e Territori dei Liguri
         </h2>
         <p class="font-serif italic text-lg sm:text-xl text-muted mt-3 leading-relaxed">
-          Dal Ponente costiero alle alte valli cuneesi e monferrine fino ai passi appenninici: come si articolava il mosaico etnico-territoriale ligure nel dataset.
+          Dal Ponente costiero alle alte valli cuneesi e monferrine fino ai passi appenninici: l’articolazione etnico-territoriale del mondo ligure preromano.
         </p>
-        <div class="mt-4 pt-4 border-t border-rule/70 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-muted">
-          <span>Classificazione derivata dai 99 record censiti e dal quadro storico-archeologico</span>
-          <a href="#atlas" data-page="atlas" class="nav-link text-terracotta underline underline-offset-4 hover:text-ink cursor-pointer">
+
+        <div class="historical-card p-5 sm:p-6 mt-6">
+          <p class="dropcap text-[15px] text-ink/90 leading-relaxed">
+            Il mondo ligure preromano non costituiva un’entità politica unitaria, ma un mosaico di popolazioni articolate per sub-aree geografiche, privo di centri urbani veri e propri (con l’eccezione dell’emporio costiero di <em>Genua</em>) e organizzato per villaggi e insediamenti d’altura (<em>castella vicosque</em>) collegati da percorsi di crinale e vie fluviali.
+          </p>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-rule/70 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" id="tribuFilterBar">
+            <button type="button" data-tribu-filter="all" class="tribu-filter-btn px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider bg-ink text-paper border border-ink font-medium transition">
+              Tutte le schede
+            </button>
+            <button type="button" data-tribu-filter="liguri" class="tribu-filter-btn px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider bg-panel text-ink border border-rule hover:border-ink transition">
+              Tribù Liguri (11)
+            </button>
+            <button type="button" data-tribu-filter="esterne" class="tribu-filter-btn px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider bg-panel text-ink border border-rule hover:border-ink transition">
+              Popoli in contatto
+            </button>
+          </div>
+
+          <a href="#atlas" data-page="atlas" class="nav-link text-xs font-mono text-terracotta underline underline-offset-4 hover:text-ink cursor-pointer">
             Apri la mappa completa (Atlas) &rarr;
           </a>
         </div>
       </header>
 
-      <div id="tribuCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="tribuCardsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
     </div>
   </section>
 
@@ -924,21 +942,138 @@
       { id: "Età preromana", label: "Età preromana", match: val => /età preromana/i.test(val) }
     ];
 
-    const TRIBU_DESC = {
-      "Statielli": "Area tra Bormida, Belbo, Orba, alto Monferrato e Alessandrino, con centri come Aquae Statiellae, Villa del Foro e Montabone.",
-      "Vagienni (Bagienni)": "Piemonte sud-occidentale, valli cuneesi e fascia del Tanaro/Pollenzo/Alba (area di Bene Vagienna, Cuneo, Fossano, Mondovì, Centallo).",
-      "Sabates": "Savonese, Vado Ligure, Albisola, Finale e passaggi verso la Val Bormida lungo la costa e l'entroterra immediato.",
-      "Tigulli": "Levante ligure e retroterra costiero tra Golfo Paradiso, Tigullio e valle (Chiavari, Rapallo, Camogli, Zoagli, Loto).",
-      "Dectunini": "Asse della Scrivia e dell'Appennino ligure-piemontese, con poli strategici come Tortona, Libarna e le valli limitrofe.",
-      "Etruschi": "Poli ed empori dell'orizzonte etrusco e tirrenico/padano in relazione con i traffici e i confini del mondo ligure.",
-      "Genuati": "Genova (Genua) e il suo comprensorio costiero e vallivo (Polcevera, Valbrevenna, Savignone), crocevia marittimo e appenninico.",
-      "Celti": "Comunità celtiche padane e dell'area golasecchiana in contatto e scambio con il mondo ligure.",
+    const TRIBU_SCHEDE_LIGURI = [
+      {
+        num: "01",
+        nome: "Statielli",
+        csvNames: ["Statielli"],
+        areaTag: "Piemonte sud-orientale · Acquese e Monferrato",
+        territorio: "Occupavano il Piemonte sud-orientale, nell'area compresa tra il corso del fiume Tanaro a nord, lo spartiacque tra i torrenti Bormida e Belbo a ovest, il crinale appenninico a sud e lo spartiacque tra Scrivia e Orba a est (corrispondente all'Acquese, al Monferrato meridionale e a parte dell'Alessandrino e dell'Astigiano). Il loro principale centro fortificato (oppidum) citato dalle fonti era Carystum (non ancora localizzato con certezza, ma situato nell'area acquese).",
+        caratteri: "Il loro stesso nome (legato alla radice indoeuropea stare) rivendicava la condizione di popolazione stanziale e autoctona rispetto ai gruppi celtici giunti successivamente. Sul piano del costume, si distinguevano per una parure metallica in bronzo composta da placche di cintura a forma di "otto" abbinate a bottoni conici e a scudetto, e per l'uso funerario di scodelle-coperchio decorate internamente con motivi a raggiera in sostanza resinosa. A differenza dei Bagienni, manifestarono una forte opposizione a Roma durante la seconda guerra punica (schierandosi con Cartagine), subendo nel 173 a.C. la dura repressione del console Marco Popillio Lenate e la parziale deportazione oltre il Po.",
+        influenze: "Grazie al controllo delle valli di Bormida e Orba e dell'asse del Tanaro (con scali come Villa del Foro), funsero da snodo commerciale tra la costa tirrenica e la Pianura Padana. Assorbirono forti influenze etrusche (ceramica etrusco-corinzia, iscrizioni, gioco dei dadi) e successivamente insubri/celtiche (ceramica dipinta, fibule di schema medio La Tène, perline di vetro) e mediterranee (ceramica a vernice nera, kalathoi iberici detti sombreros de copa, anelli con castone).",
+        economia: "Basata sull'allevamento (bovini di piccola taglia nei pascoli in quota, ovicaprini e suini) e su una policoltura cerealicola (orzo, miglio, farro, frumento, segale) integrata da leguminose (lenticchia, favino, cece), raccolta di frutti spontanei e prodotti da forno. A queste attività si affiancavano la lavorazione della lana e dei tessuti (tintura con erbe locali come la robbia), lo sfruttamento forestale, il commercio di miele, pelli, legname e schiavi verso i porti costieri (come Savona) e l'attività di mercenariato."
+      },
+      {
+        num: "02",
+        nome: "Bagienni (Vagienni)",
+        csvNames: ["Vagienni (Bagienni)", "Bagienni", "Vagienni"],
+        areaTag: "Piemonte sud-occidentale · Cuneese",
+        territorio: "Stanziati nel Piemonte sud-occidentale, nell'area delimitata a est dal torrente Belbo e a nord dal corso del Po, corrispondente all'attuale provincia di Cuneo (con importanti siti quali Fossano, Montaldo di Mondovì, Breolungi, Narzole, Centallo e Valdieri).",
+        caratteri: "Il loro nome è un endoetnico legato alla radice indoeuropea *bhagos ("faggio", albero sacro). Si differenziavano dagli Statielli per un maggiore conservatorismo culturale e insediativo: il loro territorio, più appartato rispetto alle grandi direttrici commerciali verso la Pianura Padana, mantenne a lungo modelli tradizionali sparsi sulle alture (sparsi per saxa) e sviluppò produzioni vascolari autonome, come i caratteristici boccali da vino con presa a faccia umana stilizzata, impermeabilizzati e aromatizzati internamente con resina (pece nemeturica). Sul piano politico si distinsero per la fedeltà a Roma, combattendo al fianco dei Romani nella battaglia di Canne (216 a.C.).",
+        influenze: "Pur mostrando in età arcaica contatti transalpini (valli del Rodano e del Reno) e puntuali aperture al mondo etrusco tramite la via del Tanaro (documentate dalla stele iscritta di Busca del VI secolo a.C. e da quella di Mombasiglio del IV secolo a.C.), mantennero una forte autonomia rispetto alla cultura golasecchiana e celtica, rielaborando localmente i modelli esterni. Strinsero inoltre legami diretti con la costa dell'estremo Ponente (Intemelii).",
+        economia: "Incentrata sullo sfruttamento delle risorse silvo-pastorali e minerarie (estrazione di rame e forse oro nelle vallate alpine del Cuneese fin dall'età del Bronzo), sull'agricoltura (cereali, tra cui la segale, e ortive) e sul reclutamento di mercenari da inviare verso gli scali della Liguria costiera."
+      },
+      {
+        num: "03",
+        nome: "Bagienni Montani (o Ligures Montani)",
+        csvNames: ["Bagienni Montani", "Ligures Montani"],
+        searchFallback: "Valdieri",
+        areaTag: "Vallate alpine interne · Alpi Marittime e Liguri",
+        territorio: "Occupavano le fasce montane e le vallate alpine interne del Cuneese e delle Alpi Marittime/Liguri, enucleandosi territorialmente dal più ampio comprensorio bagienno.",
+        caratteri: "Si differenziavano dai Bagienni di pianura e collina per un assetto socio-economico più legato all'ambiente alpino e per un diverso orientamento politico: mentre i Bagienni restarono alleati di Roma, i Montani proseguirono le incursioni e le razzie contro i Liguri Ingauni della costa anche dopo la seconda guerra punica (attorno al 201 a.C.), subendo per questo durissime campagne militari e deportazioni da parte dei Romani agli inizi del II secolo a.C. (179 a.C.).",
+        influenze: "Fortemente legati ai circuiti transalpini e alle tradizioni guerriere alpine (come attestato dalle incisioni rupestri di danze armate e dall'armamento di tipo celtiberico/italico).",
+        economia: "Economia silvo-pastorale d'alta quota, sfruttamento boschivo (faggio, quercia, acero), attività mercenaria e razzie; in età tardo-repubblicana i loro fondi montani furono interessati da sperimentazioni agricole (come quelle condotte dagli agronomi etruschi Saserna)."
+      },
+      {
+        num: "04",
+        nome: "Dectunini",
+        csvNames: ["Dectunini"],
+        areaTag: "Tortonese e alta Valle Scrivia",
+        territorio: "Stanziati nel Tortonese e nell'alta Valle Scrivia (tra la sponda destra dello Scrivia, le colline tortonesi e la fascia di pianura verso il Po), con baricentro nell'abitato d'altura di Tortona (Dertona, dal celtico *derco- "luogo in vista/altura") e nell'avamposto di Serravalle Scrivia (Libarna).",
+        caratteri: "Dertona rappresenta l'unico vero centro preromano della Liguria interna ad assumere precocemente i caratteri di un oppidum strutturato, sviluppandosi senza interruzioni anche durante le invasioni galliche. Sul piano della cultura materiale e del costume, i Dectunini si distinguevano per le brocche biconiche in impasto a becco aperto e per le grandi fibule in lamina di bronzo ad arco foliato decorato ("tipo tortonese"). Politicamente gravitarono nell'orbita di Genua, mantenendo l'alleanza con Roma.",
+        influenze: "Essendo posti lungo la principale direttrice commerciale che collegava Genova a Milano (Mediolanum), subirono una duplice e intensa influenza: da un lato quella etrusco-genuate, dall'altro quella golasecchiana e insubre (visibile nella metallurgia e nella derivazione delle brocche a becco dalle Schnabelkannen etrusche rielaborate in ambito celtico).",
+        economia: "Basata sul controllo strategico e sul pedaggio dei transiti commerciali a lunga distanza tra il Tirreno e la Pianura Padana, affiancati dall'agricoltura nella fascia pedecollinare e pianeggiante e da un artigianato metallurgico locale specializzato (come dimostra la produzione delle originali Maskenfibeln di Libarna)."
+      },
+      {
+        num: "05",
+        nome: "Genuates",
+        csvNames: ["Genuati", "Genuates"],
+        areaTag: "Golfo di Genova ed entroterra appenninico",
+        territorio: "Insediati nel golfo di Genova e nell'immediato entroterra appenninico (val Polcevera, val Bisagno, alta valle Scrivia e Valbrevenna).",
+        caratteri: "Genua costituiva l'unico centro della Liguria preromana a sviluppare una vera vocazione urbana ed emporica, superando il modello tradizionale dei castellari d'altura (che comunque continuavano a presidiare l'entroterra). Stipularono un trattato paritario (foedus aequum) con Roma attorno al 240 a.C., restandole fedeli durante la seconda guerra punica (tanto da subire la distruzione della città da parte del cartaginese Magone nel 205 a.C.).",
+        influenze: "Fin dall'VIII-VII secolo a.C. il sito fu fortemente plasmato dalla componente esogena etrusca (in particolare dall'Etruria marittima come Caere e Populonia), che ne fece un emporio internazionale aperto ai traffici tirrenici, greco-massalioti, italici e iberici, pur mantenendo una base onomastica e identitaria celto-ligure.",
+        economia: "Economia mercantile e marittima: Genua fungeva da porto principale di smistamento delle merci mediterranee (vino, ceramica fine, unguenti) verso l'entroterra padano e di esportazione delle materie prime (metalli, legname, prodotti pastorali) provenienti dall'interno. Nell'entroterra (come documentato dalla Tavola di Polcevera) vigeva un'economia di piccola proprietà agricola integrata dall'uso comunitario di pascoli e boschi (compascua)."
+      },
+      {
+        num: "06",
+        nome: "Sabates",
+        csvNames: ["Sabates"],
+        areaTag: "Comprensorio del Savonese e Val Bormida",
+        territorio: "Occupavano il comprensorio del Savonese, incardinato sull'approdo costiero di Vada Sabatia (Vado Ligure) e Savo (Savona), con una fitta rete di castellari retrocostieri e d'entroterra (come Bergeggi, Sant'Antonino di Perti, Monte Trabocchetto) collegati alla Val Bormida.",
+        caratteri: "Mantenevano una forte continuità con l'assetto insediativo d'altura dell'età del Bronzo, integrando gli scali costieri con i villaggi arroccati dell'interno. A differenza di Genova, i Sabates gravitarono nella sfera d'influenza cartaginese, alleandosi con Magone durante la seconda guerra punica contro Roma e Genova.",
+        influenze: "Forti contatti con i Cartaginesi (attestati dai rinvenimenti di monete puniche e sarde e dal reclutamento di mercenari) e con i gruppi liguri dell'entroterra (Statielli) attraverso la Val Bormida.",
+        economia: "Attività marittime e portuali (reclutamento di mercenari, mercato degli schiavi), produzione del sale lungo la piana costiera di Vado Ligure, agricoltura di sussistenza basata su cereali resistenti (orzo, miglio, panico) e raccolta di risorse boschive (come le ghiande per l'alimentazione umana documentate a Bergeggi), oltre al transito di metalli lungo la Bormida."
+      },
+      {
+        num: "07",
+        nome: "Ingauni",
+        csvNames: ["Ingauni"],
+        areaTag: "Liguria di Ponente · Piana di Albenga",
+        territorio: "Stanziati nella Liguria di Ponente, con centro principale nella piana costiera di Albenga (Albingaunum) e negli insediamenti d'altura circostanti.",
+        caratteri: "Popolazione costiera dotata di una spiccata proiezione marittima; dopo aver inizialmente parteggiato per Cartagine, nel 201 a.C. negoziarono un vantaggioso trattato di alleanza (foedus) con Roma per proteggere i propri territori dalle razzie dei Bagienni Montani.",
+        influenze: "Esposizione ai traffici tirrenici, cartaginesi e massalioti lungo la rotta costiera verso la Gallia.",
+        economia: "Commercio marittimo, navigazione, reclutamento di mercenari e sfruttamento agricolo della piana costiera albenganese."
+      },
+      {
+        num: "08",
+        nome: "Intemelii",
+        csvNames: ["Intemelii"],
+        areaTag: "Estremo Ponente ligure · Ventimiglia",
+        territorio: "Occupavano l'estremo Ponente ligure, incardinato sul centro costiero di Ventimiglia (Albintimilium) e su una serie di abitati d'altura retrocostieri tra Sanremo e Bordighera.",
+        caratteri: "Si definirono chiaramente come entità territoriale autonoma a partire dal IV secolo a.C., distinguendosi per i legami preferenziali instaurati con le comunità interne del Cuneese (Bagienni).",
+        influenze: "Forte pressione dell'espansione marittima greco-massaliota (colonie di Antipolis e Nikaia) e tradizionale inserimento nei circuiti cartaginesi.",
+        economia: "Attività portuali e mercantili, pesca e sfruttamento delle risorse costiere, raccolta e imbarco di truppe mercenarie provenienti dall'entroterra alpino e cuneese."
+      },
+      {
+        num: "09",
+        nome: "Tigulli",
+        csvNames: ["Tigulli"],
+        areaTag: "Golfo del Tigullio e Appennino orientale",
+        territorio: "Insediati nel comprensorio del golfo del Tigullio (Liguria centro-orientale), tra la fascia costiera (Chiavari, Rapallo, Zoagli) e i rilievi appenninici retrostanti (castellari di Uscio, Camogli, Case Cordona).",
+        caratteri: "Già tra il Bronzo finale e la prima età del Ferro diedero vita a un precoce esperimento di aggregazione comunitaria nella piana di Chiavari (documentato da una grande necropoli pianificata per gruppi parentelari), che tuttavia non sfociò in una vera urbanizzazione, portando dal V secolo a.C. al ritorno al tradizionale sistema dei castellari d'altura collegati dai crinali.",
+        influenze: "Aperti fin dall'età arcaica agli scambi tirrenici ed etruschi lungo la rotta verso Genova, mantennero però una forte caratterizzazione identitaria nei rituali funerari e nella cultura materiale locale (ceramica a impasto con inclusi di gabbro).",
+        economia: "Economia integrata tra costa ed entroterra: agricoltura e produzione di sale nella piana costiera di Chiavari, associate ad attività silvo-pastorali, taglio del legname (carpino nero, maggiociondolo, quercia) e lavorazione della ceramica nei castellari collinari."
+      },
+      {
+        num: "10",
+        nome: "Apuani",
+        csvNames: ["Apuani"],
+        areaTag: "Estremo Levante ligure · Lunigiana e Alpi Apuane",
+        territorio: "Stanziati nell'estremo Levante ligure e nella Toscana nord-occidentale (Lunigiana, Garfagnana, Versilia e Alpi Apuane), con lo scalo fluviale di Ameglia alla foce del fiume Magra.",
+        caratteri: "Gruppo caratterizzato da una forte bellicosità e coesione militare, protagonista di una prolungata espansione verso l'Etruria nord-occidentale e di una strenua resistenza contro Roma tra la seconda metà del III e gli inizi del II secolo a.C. (culminata nella loro sconfitta e deportazione di massa nel Sannio).",
+        influenze: "Collocati lungo il confine mobile tra mondo ligure ed etrusco, assimilarono precocemente modelli culturali e alfabetici dall'Etruria tirrenica (come testimoniano le statue-stele della Lunigiana con onomastica celto-ligure etruschizzata).",
+        economia: "Economia montana e pastorale sulle Alpi Apuane, affiancata dal controllo strategico dello scalo fluviale del Magra (navigabile fino ad Aulla) e delle vie transappenniniche (verso le valli del Taro e dell'Enza) per il transito di merci e materie prime tra Tirreno e Pianura Padana."
+      },
+      {
+        num: "11",
+        nome: "Altre tribù dell'area appenninica padana (Veleiates, Ilvates, Celines, Anares/Anamares)",
+        csvNames: ["Veleiates", "Ilvates", "Celines", "Anares", "Anamares"],
+        searchFallback: "Guardamonte",
+        areaTag: "Versante settentrionale appenninico · Oltrepò e Piacentino",
+        territorio: "Popolavano il versante settentrionale dell'Appennino tra l'Oltrepò pavese e il Piacentino (lungo le valli di Staffora, Tidone e Trebbia): i Veleiates erano collocati presumibilmente sulla sponda destra del Trebbia, gli Ilvates nell'area appenninica limitrofa, i Celines forse intorno a Casteggio (Clastidium) e gli Anares/Anamares nella fascia cispadana prossima al Po.",
+        caratteri: "Abitavano un territorio articolato su un sistema di castellari d'altura (come Guardamonte, Zavattarello, Pianello Val Tidone) che conobbero fasi alterne di abbandono e rioccupazione tra l'età del Bronzo e la media età del Ferro.",
+        influenze: "Costituivano un'area di cerniera fortemente proiettata verso la Pianura Padana, con marcate influenze della cultura celtica di Golasecca e degli Insubri (visibili nelle tipologie metallurgiche e negli ornamenti come le borchie in bronzo del Piacentino).",
+        economia: "Economia silvo-pastorale d'altura integrata dagli scambi commerciali a lunga distanza lungo gli assi fluviali Trebbia-Po e lungo la direttrice del Passo Cento Croci (valle del Vara-Magra verso l'Emilia occidentale)."
+      }
+    ];
+
+    const POPOLAZIONI_ESTERNE_DESC = {
+      "Etruschi": "Poli ed empori dell'orizzonte etrusco e tirrenico/padano in relazione con i traffici, la scrittura e i confini del mondo ligure.",
+      "Celti": "Comunità celtiche padane e dell'area golasecchiana in contatto, scambio e osmosi culturale con il mondo ligure interno.",
       "Greci": "Colonie greche e massaliote del Mediterraneo occidentale e del Tirreno coinvolte nelle rotte marittime e commerciali.",
-      "Apuani": "Settore tra estremo Levante ligure, foce del Magra e Lunigiana, al confine tra mondo ligure ed etrusco.",
-      "Ingauni": "Ponente ligure incentrato sull'area di Albenga (Albium Ingaunum) e sulle valli collegate.",
-      "Intemelii": "Estremo Ponente ligure con fulcro su Ventimiglia (Albintimilium) e l'alta valle del Roia/Nervia.",
-      "Romani": "Roma, potenza egemone che avvia i conflitti con i Liguri, la viabilità consolare e la progressiva romanizzazione."
+      "Romani": "Roma, potenza egemone che avvia i conflitti con i Liguri, i trattati di alleanza (foedera), la viabilità consolare e la progressiva romanizzazione."
     };
+
+    let filtroSchedeTribu = "all";
+
+    function filtraDaRicerca(term) {
+      resettaTuttiFiltri();
+      queryRicerca = term || "";
+      const searchEl = document.getElementById("searchInput");
+      if (searchEl) searchEl.value = queryRicerca;
+      mostraPagina("atlas");
+      aggiornaTutto(true);
+    }
 
     let dataset = [];
     let categoriaAttiva = "Tutte";
@@ -1145,25 +1280,81 @@
     function renderSezioneTribu() {
       const grid = document.getElementById("tribuCardsGrid");
       if (!grid) return;
-      const pops = getPopolazioniOrdinate();
-      grid.innerHTML = pops.map(p => {
-        const matches = dataset.filter(d => d.popolazione === p.name);
-        const sampleNames = matches.slice(0, 4).map(x => x.nome).join(", ");
-        const colore = getColorePopolazione(p.name);
-        const desc = TRIBU_DESC[p.name] || "Gruppo censito nel regesto storico-archeologico.";
+
+      const liguriCards = TRIBU_SCHEDE_LIGURI.map(t => {
+        const matches = dataset.filter(d => t.csvNames.includes(d.popolazione));
+        const sampleNames = matches.slice(0, 5).map(x => x.nome).join(", ");
+        const colore = "#9E2A2B";
+        const primaryCsv = matches.length > 0 ? matches[0].popolazione : null;
+
+        let actionBtn = "";
+        if (primaryCsv) {
+          actionBtn = `<button type="button" onclick="filtraDaPopolazione('${primaryCsv.replace(/'/g, "\\'")}')" class="text-xs font-mono uppercase tracking-wider text-terracotta hover:text-ink transition">Vedi luoghi su mappa (${matches.length}) &rarr;</button>`;
+        } else if (t.searchFallback) {
+          actionBtn = `<button type="button" onclick="filtraDaRicerca('${t.searchFallback.replace(/'/g, "\\'")}')" class="text-xs font-mono uppercase tracking-wider text-terracotta hover:text-ink transition">Cerca siti correlati (${t.searchFallback}) &rarr;</button>`;
+        }
+
         return `
-          <article class="historical-card p-6 flex flex-col justify-between">
+          <article class="historical-card p-6 sm:p-7 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest" style="color:${colore}">
                   <span class="inline-block w-2 h-2 rounded-full" style="background:${colore}"></span>
-                  ${POPOLAZIONI_NON_LIGURI.has(p.name) ? "Popolazione esterna / in contatto" : "Tribù ligure"}
+                  Tribù Ligure · N. ${t.num}
+                </span>
+                <span class="text-[11px] font-mono text-muted text-right">${t.areaTag}</span>
+              </div>
+
+              <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-4 pb-2.5 border-b border-rule/80">
+                ${t.nome}
+              </h3>
+
+              <dl class="space-y-3 text-sm text-ink/90 leading-relaxed">
+                <div>
+                  <dt class="text-[10px] font-mono uppercase tracking-widest text-bronze font-medium mb-0.5">Territorio</dt>
+                  <dd>${t.territorio}</dd>
+                </div>
+                <div>
+                  <dt class="text-[10px] font-mono uppercase tracking-widest text-terracotta font-medium mb-0.5">Caratteri distintivi</dt>
+                  <dd>${t.caratteri}</dd>
+                </div>
+                <div>
+                  <dt class="text-[10px] font-mono uppercase tracking-widest text-maritime font-medium mb-0.5">Influenze</dt>
+                  <dd>${t.influenze}</dd>
+                </div>
+                <div>
+                  <dt class="text-[10px] font-mono uppercase tracking-widest text-muted font-medium mb-0.5">Economia</dt>
+                  <dd>${t.economia}</dd>
+                </div>
+              </dl>
+
+              ${sampleNames ? `<p class="mt-4 pt-3 border-t border-rule/60 text-xs text-muted leading-relaxed"><strong class="font-mono uppercase text-[10px] tracking-wider text-ink">Siti nel regesto (${matches.length}):</strong> ${sampleNames}${matches.length > 5 ? "…" : ""}</p>` : ""}
+            </div>
+
+            ${actionBtn ? `<div class="mt-5 pt-3 border-t border-rule flex items-center justify-between">${actionBtn}</div>` : ""}
+          </article>
+        `;
+      });
+
+      const pops = getPopolazioniOrdinate().filter(p => POPOLAZIONI_NON_LIGURI.has(p.name));
+      const esterneCards = pops.map(p => {
+        const matches = dataset.filter(d => d.popolazione === p.name);
+        const sampleNames = matches.slice(0, 5).map(x => x.nome).join(", ");
+        const colore = getColorePopolazione(p.name);
+        const desc = POPOLAZIONI_ESTERNE_DESC[p.name] || "Popolazione esterna censita nel regesto storico-archeologico.";
+        return `
+          <article class="historical-card p-6 sm:p-7 flex flex-col justify-between bg-parchment/45">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest" style="color:${colore}">
+                  <span class="inline-block w-2 h-2 rounded-full" style="background:${colore}"></span>
+                  Popolazione esterna / in contatto
                 </span>
                 <span class="text-xs font-mono text-muted">${p.count} ${p.count === 1 ? "luogo" : "luoghi"}</span>
               </div>
-              <h2 class="font-serif text-2xl font-medium text-ink mb-2">${p.name}</h2>
+              <h3 class="font-serif text-2xl font-medium text-ink mb-2">${p.name}</h3>
               <p class="text-sm text-ink/90 leading-relaxed mb-3">${desc}</p>
-              ${sampleNames ? `<p class="text-xs text-muted leading-relaxed"><strong class="font-mono uppercase text-[10px] tracking-wider">Luoghi nel regesto:</strong> ${sampleNames}${matches.length > 4 ? "…" : ""}</p>` : ""}
+              ${sampleNames ? `<p class="text-xs text-muted leading-relaxed"><strong class="font-mono uppercase text-[10px] tracking-wider text-ink">Luoghi nel regesto:</strong> ${sampleNames}${matches.length > 5 ? "…" : ""}</p>` : ""}
             </div>
             <div class="mt-5 pt-3 border-t border-rule">
               <button type="button" onclick="filtraDaPopolazione('${p.name.replace(/'/g, "\\'")}')" class="text-xs font-mono uppercase tracking-wider text-terracotta hover:text-ink transition">
@@ -1172,7 +1363,29 @@
             </div>
           </article>
         `;
-      }).join("");
+      });
+
+      let cardsToRender = [];
+      if (filtroSchedeTribu === "liguri") {
+        cardsToRender = liguriCards;
+      } else if (filtroSchedeTribu === "esterne") {
+        cardsToRender = esterneCards;
+      } else {
+        cardsToRender = [...liguriCards, ...esterneCards];
+      }
+
+      grid.innerHTML = cardsToRender.join("");
+
+      document.querySelectorAll(".tribu-filter-btn").forEach(btn => {
+        const isCurrent = btn.getAttribute("data-tribu-filter") === filtroSchedeTribu;
+        if (isCurrent) {
+          btn.classList.add("bg-ink", "text-paper", "border-ink", "font-medium");
+          btn.classList.remove("bg-panel", "text-ink", "border-rule");
+        } else {
+          btn.classList.remove("bg-ink", "text-paper", "border-ink", "font-medium");
+          btn.classList.add("bg-panel", "text-ink", "border-rule");
+        }
+      });
     }
 
     function renderSezioneMusei() {
@@ -1574,6 +1787,13 @@
 
     setTimeout(() => map.invalidateSize(), 200);
     window.addEventListener("resize", () => map.invalidateSize());
+
+    document.getElementById("tribuFilterBar")?.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tribu-filter-btn");
+      if (!btn) return;
+      filtroSchedeTribu = btn.getAttribute("data-tribu-filter") || "all";
+      renderSezioneTribu();
+    });
 
     caricaCsvDaUrl(CSV_DEFAULT_URL);
   </script>
