@@ -408,8 +408,8 @@
         <article class="historical-card p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="text-[11px] font-mono uppercase tracking-widest text-maritime">Fase III · IV – I secolo a.C. e Età Romana</span>
-            <button type="button" onclick="filtraDaSezione('romano')" class="text-xs font-mono text-terracotta underline underline-offset-4 hover:text-ink">
-              Filtra fase romana su mappa &rarr;
+            <button type="button" onclick="filtraDaSezione('preromana')" class="text-xs font-mono text-terracotta underline underline-offset-4 hover:text-ink">
+              Filtra fase preromana su mappa &rarr;
             </button>
           </div>
           <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
@@ -419,7 +419,7 @@
             Tra IV e II secolo a.C. i rapporti con i Celti padani, i conflitti e i trattati con Roma e l’apertura delle grandi arterie viarie trasformano profondamente l’assetto politico e insediativo dell’area.
           </p>
           <p class="text-[14px] text-muted leading-relaxed">
-            Centri come <em>Aquae Statiellae</em>, <em>Dertona</em>, <em>Libarna</em>, <em>Pollentia</em> e le aree funerarie tardo-prerommiane (come <em>Montabone</em>, <em>Casal Cermelli</em> o <em>Centallo</em>) testimoniano il passaggio da comunità indigene autonome a un tessuto urbano e rurale integrato nel mondo romano.
+            Centri come <em>Aquae Statiellae</em>, <em>Dertona</em>, <em>Libarna</em>, <em>Pollentia</em> e le aree funerarie tardo-preromane (come <em>Montabone</em>, <em>Casal Cermelli</em> o <em>Centallo</em>) testimoniano il passaggio da comunità indigene autonome a un tessuto urbano e rurale integrato nel mondo romano.
           </p>
         </article>
       </div>
@@ -428,63 +428,159 @@
 
   <!-- ==================== PAGINA 4: ROTTE & SCAMBI ==================== -->
   <section id="pageRotte" aria-labelledby="rotteHeading" class="hidden flex-1 bg-paper">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 py-10">
       <header class="border-b border-rule pb-7 mb-8">
         <div class="text-[11px] font-mono uppercase tracking-widest text-maritime mb-2">
-          Tavola IV · Vie d’Acqua, Passi Appenninici e Circolazione di Beni
+          Tavola IV · Vie d’Acqua, Valichi Appenninici e Scambi nel Mediterraneo
         </div>
         <h2 id="rotteHeading" class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-tight">
-          Rotte, scambi e cultura materiale
+          Rotte, scambi e alleanze: i Liguri tra Etruschi, Celti, Greci e Cartaginesi
         </h2>
         <p class="font-serif italic text-lg sm:text-xl text-muted mt-3 leading-relaxed">
-          Le montagne e i fiumi non isolarono il mondo ligure: funsero da corridoi per metalli, anfore, ceramiche, monete, saperi artigianali e produzioni agricole.
+          Dall’emporio di Genova alle vie fluviali di Scrivia, Tanaro e Bormida, fino ai rapporti con Golasecca e Milano, alle tensioni con i Greci e al mercenariato al servizio di Cartagine.
         </p>
+        <div class="mt-4 pt-4 border-t border-rule/70 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-muted">
+          <span>Sintesi storico-archeologica tratta da <em>I Liguri e Roma. Un popolo tra archeologia e storia</em></span>
+          <a href="#atlas" data-page="atlas" class="nav-link text-terracotta underline underline-offset-4 hover:text-ink cursor-pointer">
+            Esplora i siti sulla mappa (Atlas) &rarr;
+          </a>
+        </div>
       </header>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="historical-card p-6 sm:p-7">
-          <div class="text-[10px] font-mono uppercase tracking-widest text-maritime mb-1">Asse Tirrenico &amp; Costiero</div>
-          <h2 class="font-serif text-2xl font-medium text-ink mb-2.5">Approdi marittimi e poli mediterranei</h2>
-          <p class="text-sm text-ink/90 leading-relaxed mb-3">
-            Lungo la costa tirrenica e il Golfo del Leone si intrecciano approdi liguri (come Genova, Savona, Vado, Albenga, Ventimiglia) e centri del Mediterraneo antico (Marsiglia, Nizza, Antibes, Cerveteri, Siracusa, Roma).
-          </p>
-          <p class="text-xs text-muted leading-relaxed">
-            Attraverso il mare circolavano vino, ceramiche fini, oggetti di ornamento e influenze culturali, mentre dall’entroterra affluivano legname, pece, miele, bestiame e metalli.
-          </p>
+      <!-- Mappa sinottica delle popolazioni e delle vie fluviali -->
+      <figure class="historical-card p-4 sm:p-6 mb-10">
+        <div class="overflow-hidden border border-rule bg-[#E8DFC8]">
+          <img
+            src="Cartina Popolazioni.jfif"
+            alt="Cartina storica delle popolazioni preromane e delle vie fluviali tra Liguri, Celti, Etruschi e Greci"
+            class="w-full max-h-[620px] object-contain mx-auto block"
+          />
         </div>
+        <figcaption class="mt-3 pt-3 border-t border-rule/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-muted">
+          <span class="font-serif italic text-sm text-ink/90">
+            Geografia dei contatti: l’arco ligure (in rosso) tra l’emporio di <strong>Genua</strong>, i bacini di <strong>Tanaro</strong>, <strong>Bormida</strong> e <strong>Scrivia</strong>, l’area celtica di <strong>Golasecca</strong> e <strong>Milano</strong>, l’<strong>Etruria</strong> e le colonie greche di <strong>Nikaia</strong> e <strong>Antipolis</strong>.
+          </span>
+          <span class="font-mono text-[10px] uppercase tracking-wider shrink-0">Tavola Sinottica</span>
+        </figcaption>
+      </figure>
 
-        <div class="historical-card p-6 sm:p-7">
-          <div class="text-[10px] font-mono uppercase tracking-widest text-terracotta mb-1">Asse Fluviale &amp; Transappenninico</div>
-          <h2 class="font-serif text-2xl font-medium text-ink mb-2.5">Tanaro, Scrivia, Bormida e passi verso la Padana</h2>
-          <p class="text-sm text-ink/90 leading-relaxed mb-3">
-            Le valli di Scrivia, Bormida, Belbo, Orba e il corso del Tanaro collegano l’area ligure con l’Alessandrino, l’Astigiano, il Cuneese e la Pianura Padana, con snodi cruciali come <em>Villa del Foro</em> e <em>Tortona</em>.
-          </p>
-          <p class="text-xs text-muted leading-relaxed">
-            Lungo questi corridoi si incontrano importazioni etrusche e padane, monete (come le dracme padane), manufatti metallici e tradizioni funerarie.
-          </p>
-        </div>
+      <!-- Capitoli approfonditi -->
+      <div class="historical-card p-6 sm:p-10 space-y-9">
 
-        <div class="historical-card p-6 sm:p-7">
-          <div class="text-[10px] font-mono uppercase tracking-widest text-bronze mb-1">Metallurgia &amp; Corredi</div>
-          <h2 class="font-serif text-2xl font-medium text-ink mb-2.5">Armi, fibule, ornamenti e rituali</h2>
-          <p class="text-sm text-ink/90 leading-relaxed mb-3">
-            Dai ripostigli dell’età del Bronzo alle necropoli dell’età del Ferro (come Chiavari, Montabone, Libarna, Casal Cermelli o Centallo), i reperti restituiscono un’elevata perizia nella lavorazione del bronzo e del ferro.
+        <!-- Capitolo 1 -->
+        <article>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-maritime mb-1">
+            Capitolo I · Empori Marittimi, Valichi e Vie dei Metalli
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            L’emporio etrusco di Genova, le arterie fluviali e il commercio dei metalli
+          </h2>
+          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-4">
+            Nel sistema degli scambi preromani dell’Italia nord-occidentale, il territorio ligure funge da cerniera strategica tra il Mediterraneo e la Pianura Padana. A partire dalla fine del VII e dagli inizi del VI secolo a.C., la componente etrusca attiva l’emporio marittimo di <strong>Genua</strong> (dal celto-ligure <em>genaua</em>, «imboccatura», presso l’ansa del Bisagno), gestito da grandi famiglie etrusche più come scalo mercantile che come colonia vera e propria.
           </p>
-          <p class="text-xs text-muted leading-relaxed">
-            Fibule, placche a otto, borchie, armi, vasi potori e iscrizioni/stele raccontano identità sociali, pratiche conviviali e trasformazioni culturali tra fase preromana e romana.
+          <p class="text-[15px] text-ink/90 leading-relaxed mb-4">
+            Dall’emporio genuate — e parallelamente dalla via più orientale della foce del <strong>Magra</strong> (navigabile fino ad Aulla per poi valicare verso le valli del Taro e dell’Enza) — le merci mediterranee (ceramica etrusco-corinzia, balsamari e vasetti per unguenti, coppe ioniche, bucchero ceretano e anfore vinarie) risalgono i valichi appenninici incanalandosi lungo le grandi direttrici fluviali:
           </p>
-        </div>
+          <ul class="space-y-2.5 my-4 pl-5 border-l-2 border-maritime text-[14px] text-ink/90 leading-relaxed">
+            <li>
+              <strong>La via della Scrivia:</strong> presidiata dall’avamposto arroccato di <em>Serravalle Scrivia</em> e dall’<em>oppidum</em> di <em>Tortona</em> (<em>Dertona</em>, polo dei Liguri Dectunini), che costituisce la testa di ponte più diretta tra il mare e la pianura verso Milano.
+            </li>
+            <li>
+              <strong>Il bacino di Tanaro, Belbo e Bormida:</strong> il corso del <em>Tanaro</em> rappresenta fin dall’età del Bronzo e della prima età del Ferro il corridoio principale verso il Piemonte meridionale e il Cuneese. Alla confluenza tra Tanaro, Belbo e Bormida sorge <em>Villa del Foro</em>, scalo fluviale stagionale (<em>gateway</em>) attivo dalla metà del VI alla metà del V secolo a.C., dove le comunità liguri (Statielli) mediano i traffici offrendo lana, derrate agricole, legname, pece e manodopera in cambio di beni di prestigio.
+            </li>
+          </ul>
+          <p class="text-[15px] text-ink/90 leading-relaxed">
+            In senso inverso, lungo queste stesse aste fluviali — in particolare lungo la <strong>via del Tanaro</strong> e della <strong>Bormida</strong> (come attestano i grandi ripostigli metallurgici di <em>Chiusa di Pesio</em> e <em>Cairo Montenotte</em>) — scendevano verso i centri etruschi (prima verso <em>Felsina</em>/Bologna tra IX e VIII secolo a.C., poi verso gli empori tirrenici come <em>Caere</em> e <em>Populonia</em>) le <strong>materie prime minerarie delle Alpi occidentali</strong>: soprattutto il rame (estratto nelle vallate del Cuneese, del Torinese e nelle Alpi Marittime, come a Saint-Véran) e l’oro della falda piemontese.
+          </p>
+        </article>
 
-        <div class="historical-card p-6 sm:p-7">
-          <div class="text-[10px] font-mono uppercase tracking-widest text-terracotta mb-1">Economia Rurale &amp; Risorse</div>
-          <h2 class="font-serif text-2xl font-medium text-ink mb-2.5">Colture, artigianato e paesaggio</h2>
-          <p class="text-sm text-ink/90 leading-relaxed mb-3">
-            I dati archeobotanici e le strutture produttive scavate — come nel caso emblematico di <em>Villa del Foro</em> — documentano lavorazioni artigianali e un’agricoltura attenta a cereali (orzo, frumenti, farri, segale), legumi e risorse locali.
+        <hr class="historical-rule" />
+
+        <!-- Capitolo 2 -->
+        <article>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-bronze mb-1">
+            Capitolo II · Il Mondo Celtico
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            L’influenza culturale di Golasecca e l’ascesa di Milano
+          </h2>
+          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-4">
+            A nord del Po, le rotte commerciali provenienti dalla costa ligure e dall’Etruria incontrano il mondo celtico stanziale della <strong>Cultura di Golasecca</strong> (insediata tra Ticino, Verbano e Lombardia occidentale, con centri-portale come <em>Castelletto Ticino</em> e <em>Golasecca</em>), affine ai Liguri per lingua e per il comune retaggio dell’età del Bronzo.
           </p>
-          <p class="text-xs text-muted leading-relaxed">
-            La varietà di ambienti — montani, collinari, fluviali e costieri — ha spinto le comunità a combinare risorse complementari lungo tutto l’anno.
+          <p class="text-[15px] text-ink/90 leading-relaxed mb-4">
+            I Liguri dell’Oltrepò pavese, del Piacentino e del Tortonese gravitano fortemente verso la metallurgia e i modelli culturali golasecchiani, come dimostrano le tipologie dei bronzi, gli ornamenti e i rituali funerari. Allo stesso tempo, i centri golasecchiani importano vino e vasellame etrusco sia attraverso l’Etruria padana sia risalendo le vie d’acqua liguri.
           </p>
-        </div>
+          <p class="text-[15px] text-ink/90 leading-relaxed">
+            Intorno alla metà del V secolo a.C., la concomitanza tra un peggioramento climatico (piene e alluvioni lungo il Ticino e il Tanaro che mandano in crisi gli scali di pianura come <em>Castelletto Ticino</em> e <em>Villa del Foro</em>) e i primi movimenti di gruppi celtici transalpini determina un profondo riassetto territoriale. Si afferma così il polo protourbano di <strong>Mediolanum</strong> (Milano), centro degli <strong>Insubri</strong>, che diviene il nuovo terminale settentrionale dell’asse commerciale proveniente da Genova attraverso la Valle Scrivia e Tortona. Anche dopo le grandi invasioni galliche del IV secolo a.C., gli scambi tra gli Insubri di Milano e i Liguri interni restano vivaci, come attesta la circolazione di ceramica dipinta prodotta nelle officine milanesi fino ad <em>Acqui Terme</em> (territorio degli Statielli) lungo la direttrice verso Savona.
+          </p>
+        </article>
+
+        <hr class="historical-rule" />
+
+        <!-- Capitolo 3 -->
+        <article>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-[#6A3B7A] mb-1">
+            Capitolo III · L’Influenza Etrusca
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            Acculturazione delle élite, scrittura e modelli militari etruschi
+          </h2>
+          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-4">
+            Oltre ad animare lo scalo di Genova, gli Etruschi esercitano un’influenza duratura — culturale, sociale e militare — che plasma le aristocrazie liguri e ne modella i segni di distinzione. Fin dall’VIII secolo a.C., i capi liguri dell’interno ricevono dalle élite etrusche doni cerimoniali di prestigio (<em>keimelia</em>), come lo straordinario <strong>elmo crestato villanoviano</strong> deposto nel Tanaro presso Asti o il coltello bolognese della Grotta del Bandito di Roaschia.
+          </p>
+          <p class="text-[15px] text-ink/90 leading-relaxed mb-4">
+            Tra VI e V secolo a.C., lungo le vie di transito appenniniche e fino al Cuneese, si diffondono l’<strong>alfabeto etrusco</strong>, l’<strong>onomastica bimembre etruschizzata</strong> (attestata sulle stele funerarie di <em>Busca</em>, <em>Mombasiglio</em>, <em>Passo Cento Croci</em> e nella Lunigiana a <em>Bigliolo</em> e <em>Filetto</em>) e persino pratiche conviviali e ludiche tipicamente etrusche, come il <strong>gioco dei dadi</strong> (documentato a <em>Villa del Foro</em> e <em>Castello di Annone</em>).
+          </p>
+          <p class="text-[15px] text-ink/90 leading-relaxed">
+            Sul piano bellico, i modelli etruschi orientano l’armamento difensivo delle aristocrazie guerriere liguri: ne è prova la diffusione dell’<strong>elmo in bronzo a calotta fusa</strong> di derivazione etrusca (tipo Cuneo, precursore dell’elmo «a berretto di fantino» raffigurato anche sulla stele di Lerici), simbolo di comando e di prestigio militare condiviso tra mondo tirrenico, padano e ligure.
+          </p>
+        </article>
+
+        <hr class="historical-rule" />
+
+        <!-- Capitolo 4 (Scorporato e dedicato ai Greci) -->
+        <article>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-maritime mb-1">
+            Capitolo IV · I Greci nel Mediterraneo Occidentale
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            Massalia, Siracusa e la strategia anti-etrusca dietro le invasioni celtiche
+          </h2>
+          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-4">
+            A partire dal VI secolo a.C., l’ingresso e il consolidamento dei <strong>Greci</strong> nel Mediterraneo nord-occidentale — guidati dalla colonia focese di <strong>Massalia</strong> (Marsiglia) e successivamente dalla potenza siceliota di <strong>Siracusa</strong> — trasformano radicalmente gli equilibri geopolitici e commerciali lungo le coste liguri e tirreniche.
+          </p>
+          <p class="text-[15px] text-ink/90 leading-relaxed mb-4">
+            In costante rivalità con Etruschi e Cartaginesi per il controllo delle rotte marittime, i Greci affrontano la coalizione etrusco-punica già nella battaglia del Mare Sardo (540 a.C.) e infliggono agli Etruschi una dura sconfitta navale a Cuma (474 a.C.), seguita dalle incursioni siracusane fino all’isola d’Elba. Lungo la riviera ligure occidentale, Marsiglia contrasta i Liguri costieri (Salluvi, Ossibi, Deciati) e fonda gli avamposti fortificati di <strong>Antipolis</strong> (Antibes) e <strong>Nikaia</strong> (Nizza) per assicurarsi scali sicuri verso l’Italia.
+          </p>
+          <p class="text-[15px] text-ink/90 leading-relaxed">
+            Per scardinare definitivamente l’egemonia dell’Etruria Padana e del sistema commerciale etrusco-tirrenico, la diplomazia e gli interessi greci — in particolare di Siracusa e Massalia — favoriscono e indirizzano all’inizio del IV secolo a.C. la <strong>discesa militare dei Galli</strong> (Boi, Senoni, Lingoni) nella Pianura Padana. Questa manovra geopolitica rompe i vecchi circuiti commerciali etruschi, isola parzialmente Genova dal suo retroterra padano e spinge molte comunità liguri dell’interno ad abbandonare i siti di pianura per arroccarsi sui rilievi (<em>castellari</em>).
+          </p>
+        </article>
+
+        <hr class="historical-rule" />
+
+        <!-- Capitolo 5 (Ampliato: Mercenariato presso i Fenici/Cartaginesi e Armamento celtico) -->
+        <article>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-terracotta mb-1">
+            Capitolo V · Guerre Mediterranee e Cultura Militare
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            I Liguri mercenari dei Fenici (Cartagine) e l’armamento di tipo celtico
+          </h2>
+          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-4">
+            La crisi dei traffici etruschi nel IV secolo a.C. e le continue guerre nel Mediterraneo aprono ai guerrieri liguri le porte del <strong>mercenariato internazionale</strong>, in particolare al servizio dei <strong>Fenici d’Occidente (Cartagine)</strong>, storici alleati degli Etruschi in funzione anti-greca e in seguito avversari di Roma nelle guerre puniche.
+          </p>
+          <p class="text-[15px] text-ink/90 leading-relaxed mb-4">
+            Come attestano le fonti antiche (da Erodoto e Diodoro Siculo fino a Polibio e Livio), contingenti di mercenari liguri vengono reclutati già a partire dal V secolo a.C. — per esempio nella grande spedizione cartaginese di Amilcare in Sicilia culminata nella battaglia di Imera (480 a.C.) — e poi sistematicamente nelle guerre siceliote contro Siracusa e nei conflitti punici, imbarcandosi dagli scali della Liguria di Ponente, primo fra tutti <strong>Savona</strong> (<em>Savo</em>), che mantenne a lungo stretti legami con Cartagine fino alla seconda guerra punica. In cambio del servizio militare, rientravano nelle valli liguri e piemontesi stipendi in moneta punica e massaliota, vasellame pregiato e nuove tecniche di combattimento.
+          </p>
+          <blockquote class="border-l-2 border-terracotta pl-4 py-1 my-4 font-serif italic text-ink/85 text-base">
+            Sui campi di battaglia del Mediterraneo — fianco a fianco con mercenari celti e iberici — e nei continui contatti con le genti galliche dell’Italia settentrionale, i guerrieri liguri svilupparono un armamento e uno stile di combattimento fortemente affini a quelli celtici.
+          </blockquote>
+          <p class="text-[15px] text-ink/90 leading-relaxed">
+            I corredi funerari delle necropoli liguri della seconda età del Ferro (come <em>Montabone</em>, <em>Casal Cermelli</em>, <em>Genova</em>, <em>Ameglia</em> e <em>Cenisola</em>) mostrano infatti una panoplia di chiara matrice celtica (<em>La Tène</em>) e celtiberica: <strong>lunghe spade in ferro</strong> con foderi metallici e sospensione a catenella (o spade corte ad antenne atrofizzate), <strong>punte di lancia e giavellotti</strong> in ferro, <strong>scudi ovali in legno</strong> rinforzati da umboni metallici bivalvi o a farfalla di tipo lateniano, ed <strong>elmi in ferro o bronzo</strong> a calotta con paragnatidi anatomiche. Proprio questa estrema somiglianza negli armamenti e nelle insegne portò spesso gli autori greci e romani a confondere o accostare Liguri e Celti nella definizione etno-militare di <em>Celtoliguri</em>.
+          </p>
+        </article>
+
       </div>
     </div>
   </section>
@@ -511,7 +607,7 @@
             Le necropoli a cremazione: Chiavari, Montabone, Casal Cermelli e Centallo
           </h2>
           <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            Nel mondo ligure tra età del Bronzo/Ferro e fase tardo-preromanica prevale il rito dell’incinerazione, spesso in pozzetti scavati nel terreno o protetti da ciottoli, lastre o laterizi, talvolta raggruppati in nuclei familiari o sotto piccoli tumuli e recinti.
+            Nel mondo ligure tra età del Bronzo/Ferro e fase tardo-preromana prevale il rito dell’incinerazione, spesso in pozzetti scavati nel terreno o protetti da ciottoli, lastre o laterizi, talvolta raggruppati in nuclei familiari o sotto piccoli tumuli e recinti.
           </p>
           <p class="text-[14px] text-muted leading-relaxed">
             A <em>Montabone</em>, <em>Casal Cermelli</em>, <em>Centallo</em>, <em>Rocca Grimalda</em> e <em>Narzole</em> i corredi affiancano vasi cinerari, ciotole-coperchio, fibule, borchie/placche a otto, boccali potori e oggetti di prestigio o di uso quotidiano, mostrando la tenuta di tradizioni rituali locali anche in piena fase di contatto con Roma.
@@ -556,210 +652,212 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-8 py-10">
       <header class="border-b border-rule pb-7 mb-8">
         <div class="text-[11px] font-mono uppercase tracking-widest text-maritime mb-2">
-          Tavola · Guerre Liguri, Vie Consolari e Trasformazione del Territorio
+          Tavola · Conflitti, Alleanze Puniche, Deportazioni e Romanizzazione
         </div>
         <h2 id="romanizzazioneHeading" class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-tight">
-          L’incontro con Roma e i processi di romanizzazione
+          L’incontro con Roma: guerre liguri, Annibale e romanizzazione
         </h2>
         <p class="font-serif italic text-lg sm:text-xl text-muted mt-3 leading-relaxed">
-          Dal conflitto militare e dalle <em>deditiones</em> alla costruzione delle grandi strade consolari, alle centuriazioni e alla graduale integrazione delle comunità liguri.
-        </p>
-      </header>
-
-      <div class="space-y-6">
-        <article class="historical-card p-6 sm:p-8">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-terracotta mb-1">III – II secolo a.C. · Conflitti e Alleanze</div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Le guerre liguri, le alleanze costiere e i mutamenti geopolitici
-          </h2>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            Tra III e II secolo a.C. l’espansione romana nel Mediterraneo occidentale e nella Pianura Padana incrocia profondamente le comunità liguri: alcune realtà costiere o portuali, come <em>Genova</em>, stringono alleanze con Roma, mentre altre tribù — come <em>Apuani</em>, <em>Statielli</em> e <em>Sabates</em> — affrontano scontri durissimi, sconfitte militari e deportazioni.
-          </p>
-          <p class="text-[14px] text-muted leading-relaxed">
-            L’equilibrio tra costa, valli interne e pianura cambia radicalmente, ridefinendo rotte, gerarchie insediative e rapporti con i vicini Celti e con Cartagine.
-          </p>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <article class="historical-card p-6 sm:p-8">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-maritime mb-1">Infrastrutture · Strade e Nuovi Poli</div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Via Postumia, via Fulvia, via Aemilia Scauri e centri romani
-          </h2>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            L’apertura delle grandi direttrici viarie romane — tra cui la <em>via Postumia</em>, la <em>via Fulvia</em> e la <em>via Aemilia Scauri</em> — ridisegna i collegamenti tra Tirreno, Appennino e bacino padano.
-          </p>
-          <p class="text-[14px] text-muted leading-relaxed">
-            Nuovi poli o centri riorganizzati come <em>Dertona</em> (Tortona), <em>Libarna</em>, <em>Aquae Statiellae</em> (Acqui Terme), <em>Forum Fulvii</em> e <em>Pollentia</em> (Pollenzo) divengono perni amministrativi, stradali ed economici affiancati dalla centuriazione agraria.
-          </p>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <article class="historical-card p-6 sm:p-8">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-bronze mb-1">Continuità &amp; Integrazione · Ville e Campagne</div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Una romanizzazione articolata tra continuità locale e nuove forme rurali
-          </h2>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            L’archeologia mostra che la romanizzazione non fu uniforme né istantanea: in molte aree collinari e vallive (dal Cuneese all’Alessandrino e all’Acquese) persistono per generazioni tradizioni ceramiche, rituali e forme abitative locali accanto a ville, fattorie e produzioni romane.
-          </p>
-          <p class="text-[14px] text-muted leading-relaxed">
-            Con il progressivo estendersi del diritto latino e della cittadinanza romana, l’antico mosaico ligure confluisce in un assetto provinciale e imperiale senza perdere del tutto la propria fisionomia geografica e culturale.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== PAGINA 5: MUSEI & ITINERARI ==================== -->
-  <section id="pageMusei" aria-labelledby="museiHeading" class="hidden flex-1 bg-paper">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-10">
-      <header class="border-b border-rule pb-7 mb-8">
-        <div class="text-[11px] font-mono uppercase tracking-widest text-terracotta mb-2">
-          Tavola V · Collezioni, Parchi e Luoghi della Memoria
-        </div>
-        <h2 id="museiHeading" class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-tight">
-          Musei e itinerari di visita
-        </h2>
-        <p class="font-serif italic text-lg sm:text-xl text-muted mt-3 leading-relaxed">
-          I 9 poli classificati come <em>Museo / Parco archeologico</em> nel dataset: dove osservare reperti, collezioni, stele e contesti legati ai Liguri e al territorio.
-        </p>
-      </header>
-
-      <div id="museiCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-    </div>
-  </section>
-
-  <!-- ==================== PAGINA 6: TRACCE GENETICHE ==================== -->
-  <section id="pageGenetica" aria-labelledby="geneticaHeading" class="hidden flex-1 bg-paper">
-    <div class="max-w-5xl mx-auto px-4 sm:px-8 py-10">
-
-      <!-- Intestazione editoriale -->
-      <header class="border-b border-rule pb-7 mb-8">
-        <div class="text-[11px] font-mono uppercase tracking-widest text-terracotta mb-2">
-          Tavola VI · Geografia dei Geni e Popoli Preromani
-        </div>
-        <h2 id="geneticaHeading" class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-tight">
-          La memoria genetica dell’area ligure tra Alpi, Appennino e Mediterraneo
-        </h2>
-        <p class="font-serif italic text-lg sm:text-xl text-muted mt-3 leading-relaxed">
-          Dalle ricerche di Luigi Luca Cavalli-Sforza e Alberto Piazza alla lettura integrata con archeologia e linguistica: come il paesaggio e le stratificazioni antiche hanno lasciato un’impronta duratura nelle popolazioni nord-occidentali.
+          Oltre ottant’anni di guerre aspre tra montagne e valichi, le fratture diplomatiche durante la discesa di Annibale, la deportazione di massa degli Apuani nel Sannio/Abruzzo e il ritratto dei Liguri nelle fonti latine.
         </p>
         <div class="mt-4 pt-4 border-t border-rule/70 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-muted">
-          <span>Rielaborazione da studi sulla geografia genetica dell’Italia (L. L. Cavalli-Sforza &amp; A. Piazza, <em>Storia e geografia dei geni umani</em>)</span>
-          <a
-            href="#atlas"
-            data-page="atlas"
-            class="nav-link text-terracotta underline underline-offset-4 hover:text-ink cursor-pointer"
-          >
-            Torna alla mappa interattiva (Atlas) &rarr;
+          <span>Sintesi storica e storiografica da <em>I Liguri e Roma. Un popolo tra archeologia e storia</em></span>
+          <a href="#atlas" data-page="atlas" class="nav-link text-terracotta underline underline-offset-4 hover:text-ink cursor-pointer">
+            Esplora i centri sulla mappa (Atlas) &rarr;
           </a>
         </div>
       </header>
 
-      <!-- Quadro sintetico a 3 colonne -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
-        <div class="historical-card p-5">
-          <div class="text-[10px] font-mono uppercase tracking-widest text-terracotta mb-1">Sostrato &amp; Continuità</div>
-          <h2 class="font-serif text-xl font-medium text-ink mb-2">Radici preromane</h2>
-          <p class="text-xs text-muted leading-relaxed">
-            L’analisi multivariata di numerosi marcatori genetici mostra che la geografia genetica della penisola conserva tracce profonde della distribuzione dei popoli preromani, con un profilo distinto nell’area ligure e nord-occidentale.
-          </p>
+      <!-- Cartina muta dell'Italia con località citate -->
+      <figure class="historical-card p-4 sm:p-6 mb-10">
+        <div class="overflow-hidden border border-rule bg-[#E8DFC8]">
+          <img
+            src="image_generation_content/15109665503877540695"
+            onerror="this.onerror=null; this.src='cartina_romanizzazione.jpg';"
+            alt="Cartina muta d'Italia con le principali località delle guerre romano-liguri, dell'arrivo di Annibale e della deportazione degli Apuani"
+            class="w-full max-h-[640px] object-contain mx-auto block"
+          />
         </div>
-        <div class="historical-card p-5">
-          <div class="text-[10px] font-mono uppercase tracking-widest text-maritime mb-1">Ponti &amp; Contatti</div>
-          <h2 class="font-serif text-xl font-medium text-ink mb-2">Affinità transalpine</h2>
-          <p class="text-xs text-muted leading-relaxed">
-            L’area ligure-celtica presenta affinità significative con l’Europa centrale e la Francia meridionale, esito dell’intreccio tra un sostrato antico e le successive interazioni con le genti celtiche d’oltralpe.
-          </p>
-        </div>
-        <div class="historical-card p-5">
-          <div class="text-[10px] font-mono uppercase tracking-widest text-bronze mb-1">Orografia &amp; Metodo</div>
-          <h2 class="font-serif text-xl font-medium text-ink mb-2">Deriva e incrocio dei dati</h2>
-          <p class="text-xs text-muted leading-relaxed">
-            Appennino ligure e Alpi Marittime hanno modulato i flussi e favorito fenomeni di deriva genetica, in forte dialogo con i confini linguistici gallo-italici e i quadri archeologici come Golasecca e i Liguri storici.
-          </p>
-        </div>
-      </div>
+        <figcaption class="mt-3 pt-3 border-t border-rule/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-muted">
+          <span class="font-serif italic text-sm text-ink/90">
+            Geografia del conflitto e della deportazione: i teatri di guerra nel Nord-Ovest (<strong>Genua</strong>, <strong>Savo</strong>, <strong>Dertona</strong>, <strong>Clastidium</strong>, <strong>Aquae Statiellae</strong>, <strong>Carystum</strong>, <strong>Alba Pompeia</strong>, <strong>Hasta</strong>, <strong>Pollentia</strong>, <strong>Luna</strong>, <strong>Pisa</strong>, <strong>Mutina</strong>, <strong>Placentia</strong>, <strong>Cremona</strong>) e l’area di deportazione nell’<strong>Ager Taurasinus / Beneventum</strong> (Sannio/Abruzzo).
+          </span>
+          <span class="font-mono text-[10px] uppercase tracking-wider shrink-0">Cartina Sinottica</span>
+        </figcaption>
+      </figure>
 
-      <!-- Corpo approfondito in 5 assi -->
       <div class="historical-card p-6 sm:p-10 space-y-9">
 
+        <!-- Capitolo 1: Principali guerre e battaglie -->
         <article>
-          <div class="text-[11px] font-mono uppercase tracking-wider text-muted mb-1">Asse I · La suddivisione genetica dell’Italia</div>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-terracotta mb-1">
+            Capitolo I · 238 – 125 a.C. · Ottant’anni di Conflitti
+          </div>
           <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Una penisola che conserva l’eco dei popoli preromani
+            Le principali guerre e battaglie tra Romani e Liguri
           </h2>
           <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-4">
-            Negli studi sulla geografia genetica dell’Italia condotti da Luigi Luca Cavalli-Sforza e Alberto Piazza — confluiti nella sintesi fondamentale <em>Storia e geografia dei geni umani</em> — l’esame di decine di marcatori genetici classici (come gruppi sanguigni ed enzimi) elaborato tramite tecniche statistiche quali l’analisi delle componenti principali ha messo in luce una struttura spaziale non casuale.
+            A differenza delle grandi battaglie campali combattute contro le monarchie ellenistiche o Cartagine, la sottomissione della Liguria fu per Roma una logorante guerra di logoramento, fatta di imboscate nei boschi, assedi a castellari d’altura e ripetute spedizioni consolari lungo l’arco appenninico e alpino:
+          </p>
+          <ul class="space-y-3 my-4 pl-5 border-l-2 border-terracotta text-[14px] text-ink/90 leading-relaxed">
+            <li>
+              <strong>Le prime campagne e i primi trionfi (238–233 a.C.):</strong> dopo aver consolidato il controllo sul Tirreno settentrionale, Roma avvia le prime spedizioni sistematiche contro i Liguri con il console <em>Tiberio Sempronio Gracco</em> (238 a.C.), seguite dalle campagne di <em>Publio Cornelio Lentulo Caudino</em> (236 a.C., primo trionfo <em>de Liguribus</em>), <em>Quinto Fabio Massimo</em> (233 a.C.) e <em>Marco Emilio Lepido</em> (232 a.C.).
+            </li>
+            <li>
+              <strong>La distruzione di Genua e la ripresa dopo Zama (205–193 a.C.):</strong> durante la seconda guerra punica, nel 205 a.C., il generale cartaginese <em>Magone Barca</em> sbarca in Liguria e rade al suolo <em>Genua</em>, alleata di Roma. Sconfitta Cartagine, i Liguri <em>Apuani</em> e <em>Friniates</em> passano all’offensiva attaccando ripetutamente <em>Pisa</em> (assediata tra il 195 e il 193 a.C.) e le colonie padane di <em>Placentia</em> (Piacenza), <em>Cremona</em> e <em>Mutina</em> (Modena), saccheggiata dagli Apuani nel 177 a.C.
+            </li>
+            <li>
+              <strong>La disfatta romana al <em>Saltus Marcius</em> (186 a.C.):</strong> impegnato nell’Appennino tosco-emiliano contro gli Apuani, il console <em>Quinto Marcio Filippo</em> cade in una micidiale imboscata in una gola boscosa, perdendo migliaia di legionari e le insegne militari; da quell’episodio il passo prese il nome tristemente celebre di <em>Saltus Marcius</em>.
+            </li>
+            <li>
+              <strong>La vittoria di Lucio Emilio Paolo sugli Ingauni (181 a.C.):</strong> nel Ponente ligure, gli <em>Ingauni</em> (guidati dal capo <em>Epulo</em> e forti di una temibile flotta corsara) assediano l’accampamento del proconsole <em>Lucio Emilio Paolo</em>. Con una sortita improvvisa, Emilio Paolo sbaraglia i Liguri (15.000 uccisi e oltre 2.500 prigionieri), conquistando la resa di <em>Albium Ingaunum</em> (Albenga) e il sequestro delle navi pirata.
+            </li>
+            <li>
+              <strong>La battaglia di <em>Carystum</em> e la resa degli Statielli (173–172 a.C.):</strong> nel Piemonte meridionale, il console <em>Marco Popilio Lenate</em> attacca senza provocazione i <em>Liguri Statielli</em> presso l’<em>oppidum</em> di <em>Carystum</em> (nell’Acquese). Nonostante l’eroica resistenza della cavalleria e della fanteria ligure (10.000 caduti), gli Statielli si arrendono per <em>deditio</em> confidando nella clemenza romana; Popilio Lenate, invece, rade al suolo la città e vende la popolazione come schiava, suscitando l’indignazione dello stesso Senato romano che ordinò la restituzione della libertà e dei beni ai superstiti.
+            </li>
+            <li>
+              <strong>Le campagne transalpine e alpine (155–125 a.C.):</strong> dopo la sottomissione definitiva degli Apuani ed Eleates da parte di <em>Marco Claudio Marcello</em> (155 a.C.), Roma interviene oltre il Varo in difesa della colonia greca di Marsiglia: nel 154 a.C. il console <em>Quinto Opimio</em> sconfigge i Liguri <em>Oxybii</em> e <em>Deciates</em> presso <em>Antipolis</em> e <em>Nikaia</em>, mentre nel 125–123 a.C. <em>Marco Fulvio Flacco</em> e <em>Gaio Sestio Calvino</em> sottomettono i <em>Salluvi</em> e i Liguri delle Alpi Marittime.
+            </li>
+          </ul>
+        </article>
+
+        <hr class="historical-rule" />
+
+        <!-- Capitolo 2: Spaccato delle alleanze all'arrivo di Annibale -->
+        <article>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-maritime mb-1">
+            Capitolo II · 218 – 203 a.C. · La Seconda Guerra Punica
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            Lo spaccato delle alleanze all’arrivo di Annibale
+          </h2>
+          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-4">
+            Quando nel 218 a.C. <strong>Annibale Barca</strong> varca le Alpi e irrompe nella Pianura Padana, il mondo ligure non reagisce come un blocco compatto: le antiche rivalità tribali, gli interessi marittimi e il timore dell’espansione romana spaccano il territorio in due fronti opposti.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-5">
+            <div class="border border-terracotta/40 bg-paper/80 p-5">
+              <div class="text-[10px] font-mono uppercase tracking-widest text-terracotta mb-1">Fronte Filo-Cartaginese</div>
+              <h3 class="font-serif text-xl font-medium text-ink mb-2">Le tribù anti-romane e il supporto a Cartagine</h3>
+              <p class="text-xs text-ink/90 leading-relaxed mb-2.5">
+                Gran parte delle tribù interne e del Ponente (tra cui <strong>Ingauni</strong>, <strong>Intemelii</strong>, <strong>Sabates</strong> e gruppi dell’Oltrepò) vede in Annibale il liberatore dalla pressione romana. Già nell’autunno del 218 a.C., presso <em>Clastidium</em> (Casteggio) e lungo il Tanaro, i Liguri catturano due questori romani (<em>Gaio Fulvio</em> e <em>Lucio Lucrezio</em>) insieme a tribuni militari, consegnandoli ad Annibale come pegno di alleanza.
+              </p>
+              <p class="text-xs text-muted leading-relaxed">
+                Reparti scelti di fanteria leggera e frombolieri liguri combattono nelle armate puniche alla <strong>Trebbia</strong> (218 a.C.), al <strong>Trasimeno</strong> (217 a.C.), a <strong>Canne</strong> (216 a.C.) e al <strong>Metauro</strong> accanto ad Asdrubale (207 a.C.). Nel 205 a.C., <strong>Savona (<em>Savo</em>)</strong> diventa la base navale e logistica di Magone Barca, dove questi custodisce il bottino e recluta migliaia di Liguri e Galli prima della battaglia decisiva nell’agro degli Insubri (203 a.C.).
+              </p>
+            </div>
+
+            <div class="border border-maritime/40 bg-paper/80 p-5">
+              <div class="text-[10px] font-mono uppercase tracking-widest text-maritime mb-1">Fronte Filo-Romano</div>
+              <h3 class="font-serif text-xl font-medium text-ink mb-2">Genua, i Taurini e le realtà fedeli a Roma</h3>
+              <p class="text-xs text-ink/90 leading-relaxed mb-2.5">
+                Sul versante opposto, <strong>Genova (<em>Genua</em>)</strong> mantiene una fedeltà incrollabile a Roma: il suo porto è lo scalo essenziale attraverso cui <em>Publio Cornelio Scipione</em> rientra dalla Gallia in Italia nel 218 a.C. per affrontare Annibale sul Ticino. Proprio per questa lealtà commerciale e strategica, Genua viene assalita e distrutta da Magone nel 205 a.C., ma già nel 203 a.C. il Senato invia il propretore <em>Spurio Lucrezio</em> per ricostruirla a spese di Roma.
+              </p>
+              <p class="text-xs text-muted leading-relaxed">
+                Anche nell’alta pianura padana i <strong>Taurini</strong> (popolazione celto-ligure dell’area torinese, in conflitto con gli Insubri alleati dei Cartaginesi) rifiutano l’alleanza con Annibale appena disceso dalle Alpi: per piegarli, il condottiero punico assedia ed espugna in tre giorni la loro capitale (<em>Taurasia</em>), passandone a fil di spada i difensori.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <hr class="historical-rule" />
+
+        <!-- Capitolo 3: La deportazione degli Apuani nel Sannio / Abruzzo -->
+        <article>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-bronze mb-1">
+            Capitolo III · 180 a.C. · Sradicamento e Geopolitica
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            La deportazione di massa degli Apuani nel Sannio / Abruzzo
+          </h2>
+          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-4">
+            Di fronte all’impossibilità di pacificare stabilmente i <strong>Liguri Apuani</strong> — arroccati sulle Alpi Apuane e nell’Appennino lunigianese, da dove minacciavano costantemente Pisa, Bologna e le comunicazioni tra Tirreno e Pianura Padana — nel <strong>180 a.C.</strong> Roma ricorse a una misura radicale e senza precedenti su scala italica: la <strong>deportazione forzata dell’intera popolazione</strong>.
+          </p>
+          <p class="text-[15px] text-ink/90 leading-relaxed mb-4">
+            I proconsoli <strong>Publio Cornelio Cetego</strong> e <strong>Marco Bebio Tamfilo</strong> circondarono di sorpresa i villaggi apuani prima che potessero organizzare la resistenza sui monti e ne ottennero la resa. Come narra Tito Livio (XL, 38), <strong>40.000 uomini liberi con le loro donne e i loro figli</strong> furono sradicati dalle proprie montagne e trasferiti a spese dello Stato romano nell’Italia centro-meridionale, nell’<strong><em>Ager Taurasinus</em></strong> (tra il Sannio e le aree interne appenniniche verso l’Abruzzo e il Beneventano, nei pressi di <em>Beneventum</em> e <em>Circello</em>), un territorio demaniale rimasto spopolato fin dalle guerre sannitiche e annibaliche.
           </p>
           <p class="text-[15px] text-ink/90 leading-relaxed">
-            Piuttosto che apparire come un continuum uniforme, il patrimonio genetico delle popolazioni italiane riflette tuttora, in filigrana, le grandi articolazioni etnico-culturali dell’età preromana, modellate nei secoli da migrazioni, scambi demografici, insediamenti e gradi diversi di isolamento territoriale.
+            Pochi mesi dopo, il console <strong>Quinto Fulvio Flacco</strong> deportò nello stesso comprensorio altri <strong>7.000 Apuani</strong> ribelli. Il Senato stanziò <strong>150.000 sesterzi d’argento</strong> per fornire ai deportati attrezzi agricoli, sementi e bestiame affinché ricostruissero i loro villaggi. Nel nuovo insediamento appenninico centro-meridionale essi conservarono per secoli la propria identità etnica e il nome dei magistrati che li avevano trasferiti, organizzandosi nelle comunità dei <strong><em>Ligures Baebiani</em></strong> e dei <strong><em>Ligures Corneliani</em></strong>, celebrate ancora in età imperiale dalla celebre <em>Tabula alimentaria</em> traianea.
           </p>
         </article>
 
         <hr class="historical-rule" />
 
+        <!-- Capitolo 4: I Liguri nelle fonti romane -->
         <article>
-          <div class="text-[11px] font-mono uppercase tracking-wider text-muted mb-1">Asse II · Il ruolo dei Liguri antichi</div>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-terracotta mb-1">
+            Capitolo IV · Storiografia ed Epica Latina
+          </div>
           <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Un profilo distinto oltre i confini della Liguria attuale
+            I Liguri nello sguardo delle fonti romane: durezza, fatica e astuzia
           </h2>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-4">
-            All’interno di questo mosaico peninsulare, l’area riconducibile all’antica Liguria — che in fase preromana abbracciava uno spazio ben più ampio dell’odierna regione, estendendosi su gran parte del Piemonte meridionale e lungo la fascia costiera provenzale — esibisce una propria fisionomia genetica, distinguibile sia dall’area etrusco-italica dell’Italia centrale sia dai quadri del Mezzogiorno e della Magna Grecia.
+          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-5">
+            La letteratura latina e greco-romana ha costruito attorno ai Liguri un ritratto ambivalente ma potentissimo: da un lato l’ammirazione per un popolo indomito, temprato da una terra aspra e montuosa; dall’altro il pregiudizio verso un nemico sfuggente, maestro nell’imboscata e ritenuto ingannevole. Ecco alcuni tra i passi più emblematici:
           </p>
-          <p class="text-[15px] text-ink/90 leading-relaxed">
-            Questo dato rafforza l’idea di una continuità demografica di lunga durata lungo l’arco nord-occidentale, dove comunità radicate tra costa, valli interne e pedemonte hanno mantenuto tratti riconoscibili pur partecipando alle reti di relazione dell’Italia antica e, in seguito, all’orbita romana.
-          </p>
+
+          <div class="space-y-5">
+            <blockquote class="border-l-2 border-terracotta bg-paper/75 p-4 sm:p-5">
+              <p class="font-serif italic text-ink text-base sm:text-lg leading-relaxed mb-2">
+                «Is hostis velut natus ad continendam per intervalla magnorum bellorum Romanis militarem disciplinam erat, nec alia provincia militem magis ad virtutem acuebat. Nam Asia […] ditiorem quam fortiorem exercitum faciebat; in Liguribus omnia erant, quae militem excitarent: loca montana et aspera, quae et ipsis capere labor erat et ex praeoccupatis deicere hostem; itinera ardua, angusta, infesta insidiis; hostis levis et velox et repentinus, qui nullum usquam tempus, nullum locum quietum aut securum esse sineret.»
+              </p>
+              <p class="text-xs text-ink/90 leading-relaxed mb-2">
+                <em>«Quel nemico sembrava nato apposta per mantenere viva nei Romani la disciplina militare negli intervalli tra le grandi guerre, e nessuna altra provincia temprava maggiormente il soldato al valore. Infatti l’Asia […] rendeva l’esercito più ricco che forte; tra i Liguri invece c’era tutto ciò che tiene desto il soldato: luoghi montuosi e aspri, che già era fatica occupare e ancor più strappare al nemico che li presidiava; sentieri ripidi, angusti, infestati da imboscate; un nemico agile, veloce e fulmineo, che non lasciava alcun momento né alcun luogo tranquillo o sicuro.»</em>
+              </p>
+              <footer class="text-[11px] font-mono uppercase tracking-wider text-terracotta">
+                — Tito Livio, <em>Ab Urbe condita</em>, XXXIX, 1, 2–6
+              </footer>
+            </blockquote>
+
+            <blockquote class="border-l-2 border-bronze bg-paper/75 p-4 sm:p-5">
+              <p class="font-serif italic text-ink text-base sm:text-lg leading-relaxed mb-2">
+                «Haec genus acre virum, Marsos pubemque Sabellam / adsuetumque malo Ligurem Volscosque verutos / extulit…»
+              </p>
+              <p class="text-xs text-ink/90 leading-relaxed mb-2">
+                <em>«Questa terra [l’Italia] generò una stirpe fiera di uomini: i Marsi e la gioventù sabella, il Ligure avvezzo alle aspre fatiche e i Volsci armati di spiedo…»</em>
+              </p>
+              <footer class="text-[11px] font-mono uppercase tracking-wider text-bronze">
+                — Publio Virgilio Marone, <em>Georgiche</em>, II, 167–169 (cfr. anche <em>Eneide</em>, XI, 700–717 sull’astuzia di Auno ligure)
+              </footer>
+            </blockquote>
+
+            <blockquote class="border-l-2 border-maritime bg-paper/75 p-4 sm:p-5">
+              <p class="font-serif italic text-ink text-base sm:text-lg leading-relaxed mb-2">
+                «I Liguri abitano una terra sassosa e del tutto sterile, e conducono una vita penosa e infelice per le fatiche e gli stenti continui… Avendo i campi coperti d’alberi, alcuni passano tutto il giorno a tagliare legna con pesanti scuri; altri, dovendo coltivare la terra, non fanno che spezzare pietre, poiché per l’eccessiva asprezza del suolo non si può sollevare alcuna zolla senza sassi. Eppure, pur lottando contro tante avversità, grazie alla continua fatica vincono la natura.»
+              </p>
+              <footer class="text-[11px] font-mono uppercase tracking-wider text-maritime">
+                — Diodoro Siculo, <em>Bibliotheca historica</em>, V, 39, 1–3 (dalle <em>Storie</em> di Posidonio)
+              </footer>
+            </blockquote>
+
+            <blockquote class="border-l-2 border-ink bg-paper/75 p-4 sm:p-5">
+              <p class="font-serif italic text-ink text-base sm:text-lg leading-relaxed mb-2">
+                «Sed ipsi unde oriundi sunt exacta memoria, inliterati mendacesque sunt et vera minus meminere.»
+              </p>
+              <p class="text-xs text-ink/90 leading-relaxed mb-2">
+                <em>«Ma essi stessi, perduta la memoria di dove abbiano avuto origine, sono privi di scrittura e mendaci, e poco ricordano il vero.»</em>
+              </p>
+              <footer class="text-[11px] font-mono uppercase tracking-wider text-muted">
+                — Marco Porcio Catone il Censore, <em>Origines</em>, fr. 31–32 Peter (apud Servio, <em>Ad Aeneidem</em>, XI, 700 e 715)
+              </footer>
+            </blockquote>
+          </div>
         </article>
 
         <hr class="historical-rule" />
 
+        <!-- Capitolo 5: Infrastrutture, colonie e integrazione -->
         <article>
-          <div class="text-[11px] font-mono uppercase tracking-wider text-muted mb-1">Asse III · Affinità centro-europee e celtiche</div>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-maritime mb-1">
+            Capitolo V · Strade Consolari, Colonie e Cittadinanza
+          </div>
           <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Il crocevia ligure-celtico tra Europa centrale e Francia meridionale
+            La rete viaria romana e l’integrazione nella <em>Regio IX Liguria</em>
           </h2>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-4">
-            Uno degli aspetti più rilevanti emersi dalle analisi riguarda le affinità condivise dalle popolazioni dell’Italia nord-occidentale (spesso descritte in chiave ligure-celtica) con quelle dell’Europa centrale e della Francia meridionale.
+          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
+            Con la fine delle operazioni militari, Roma ridisegna l’assetto territoriale mediante grandi arterie consolari: la <strong><em>Via Postumia</em></strong> (148 a.C., da <em>Genua</em> a <em>Dertona</em>, <em>Placentia</em> e <em>Aquileia</em>), la <strong><em>Via Fulvia</em></strong> (da <em>Dertona</em> verso <em>Forum Fulvii</em>, <em>Hasta</em> e <em>Pollentia</em>), la <strong><em>Via Aemilia Scauri</em></strong> (109 a.C., lungo la costa tirrenica e attraverso l’Appennino fino ad <em>Aquae Statiellae</em> e <em>Dertona</em>) e infine la <strong><em>Via Iulia Augusta</em></strong> (13–12 a.C.).
           </p>
-          <blockquote class="border-l-2 border-terracotta pl-4 py-1 my-4 font-serif italic text-ink/85 text-base">
-            Tali prossimità genetiche non si spiegano con un singolo evento, ma con la sovrapposizione storica tra il sostrato antico dei Liguri — inquadrato nel dibattito storico-linguistico come realtà pre-indoeuropea o para-celtica — e le successive ondate e contatti con gruppi celtici transalpini.
-          </blockquote>
-          <p class="text-[15px] text-ink/90 leading-relaxed">
-            L’arco alpino occidentale e l’area transalpina non hanno funzionato soltanto come confine, ma anche come corridoio di mobilità, matrimoni misti e scambi che hanno contribuito a plasmare il profilo biologico e culturale dell’Italia nord-occidentale.
-          </p>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <article>
-          <div class="text-[11px] font-mono uppercase tracking-wider text-muted mb-1">Asse IV · Barriere geografiche e deriva genetica</div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Montagne, valli e isolamento relativo
-          </h2>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-4">
-            La geografia fisica ha giocato un ruolo decisivo nel modulare questi processi: la catena dell’Appennino ligure e il sistema delle Alpi Marittime, pur attraversati da passi, mulattiere e direttrici fluviali, hanno costituito una parziale barriera orografica.
-          </p>
-          <p class="text-[15px] text-ink/90 leading-relaxed">
-            In comunità insediate su rilievi, valli appartate o fasce costiere relativamente contenute, un flusso genico più lento o selettivo rispetto alle grandi pianure aperte favorisce fenomeni di <em>deriva genetica</em> (la variazione casuale delle frequenze alleliche nelle popolazioni). Questo meccanismo aiuta a comprendere perché alcune specificità locali siano rimaste percepibili rispetto alle aree contigue della Pianura Padana e della Toscana.
-          </p>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <article>
-          <div class="text-[11px] font-mono uppercase tracking-wider text-muted mb-1">Asse V · L’approccio multidisciplinare</div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Geni, lingue e archeologia a confronto
-          </h2>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-4">
-            Il valore metodologico del lavoro di Cavalli-Sforza risiede nell’aver messo in dialogo la genetica delle popolazioni con la linguistica storica e l’archeologia, evitando letture deterministiche isolate e cercando convergenze tra processi biologici e traiettorie culturali.
-          </p>
-          <p class="text-[15px] text-ink/90 leading-relaxed">
-            Nell’area ligure-piemontese, la geografia dei marcatori genetici mostra corrispondenze significative con le aree di diffusione dei dialetti gallo-italici e con i contesti archeologici legati alla cultura di Golasecca e ai Liguri storici: un intreccio che invita a leggere ogni sito della mappa non come un punto isolato, ma come parte di un paesaggio stratificato.
+          <p class="text-[14px] text-muted leading-relaxed">
+            Accanto a colonie come <em>Luna</em> (177 a.C.) e <em>Dertona</em> (fine II sec. a.C.), molti centri indigeni evolvono in municipi prosperi (<em>Aquae Statiellae</em>, <em>Alba Pompeia</em>, <em>Hasta</em>, <em>Pollentia</em>, <em>Albium Ingaunum</em>, <em>Albintimilium</em>, <em>Genua</em>), mentre documenti epigrafici come la <strong><em>Sententia Minuciorum</em></strong> (Tavola di Polcevera, 117 a.C.) testimoniano la regolamentazione romana dei confini agro-pastorali tra Genua e i <em>Langenses Viturii</em>. Con la <em>Lex Pompeia</em> (89 a.C., diritto latino) e la <em>Lex Roscia</em> (49 a.C., cittadinanza romana), l’antico mosaico delle tribù liguri confluisce pienamente nella <strong><em>Regio IX Liguria</em></strong> di Augusto.
           </p>
         </article>
 
@@ -770,7 +868,7 @@
   <footer class="border-t border-rule bg-parchment/70 py-3 px-4 sm:px-8 text-[11px] text-muted">
     <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <span id="statusMessage">Sorgente dati: contenuti_mappa_liguri.csv</span>
-      <span class="font-mono">Atlas · Tribù &amp; Territori · Cronologia · Rotte · Musei · Tracce genetiche · OpenStreetMap</span>
+      <span class="font-mono">Atlas · Tribù &amp; Territori · Cronologia · Rotte · Riti · Romanizzazione · Musei · Tracce genetiche · OpenStreetMap</span>
     </div>
   </footer>
 
