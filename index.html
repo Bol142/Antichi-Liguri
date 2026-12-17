@@ -73,176 +73,35 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            paper: '#F6F1E7',
-            parchment: '#EFE8D8',
-            panel: '#FCF9F2',
-            ink: '#1E1B18',
-            muted: '#5E564C',
-            rule: '#D8CEBC',
-            terracotta: '#8F3D2E',
-            bronze: '#6E5A36',
-            maritime: '#284B63'
-          },
-          fontFamily: {
-            serif: ['Newsreader', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-
-  <style>
-    body {
-      background-color: #F6F1E7;
-      background-image:
-        radial-gradient(rgba(110, 90, 54, 0.045) 1px, transparent 0),
-        linear-gradient(to bottom, rgba(252, 249, 242, 0.6), rgba(239, 232, 216, 0.55));
-      background-size: 24px 24px, 100% 100%;
-      color: #1E1B18;
-      font-family: 'Inter', sans-serif;
-    }
-
-    .historical-rule {
-      border: 0;
-      height: 1px;
-      background: linear-gradient(to right, transparent, #C7B9A0 15%, #8F3D2E 50%, #C7B9A0 85%, transparent);
-    }
-
-    .historical-card {
-      background-color: #FCF9F2;
-      border: 1px solid #D8CEBC;
-      box-shadow: inset 0 0 0 1px rgba(255, 252, 245, 0.65);
-    }
-
-    .dropcap::first-letter {
-      font-family: 'Newsreader', Georgia, serif;
-      float: left;
-      font-size: 3.1rem;
-      line-height: 0.88;
-      padding-top: 0.14rem;
-      padding-right: 0.55rem;
-      color: #8F3D2E;
-      font-weight: 500;
-    }
-
-    #map {
-      width: 100%;
-      height: 100%;
-      background: #E8DFC8;
-      z-index: 1;
-    }
-
-    .map-warm-tiles .leaflet-tile-pane {
-      filter: sepia(0.24) contrast(0.96) brightness(0.98) saturate(0.88);
-    }
-
-    .custom-pin {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.15s ease;
-    }
-    .custom-pin:hover {
-      transform: scale(1.22);
-    }
-
-    .leaflet-popup-content-wrapper {
-      border-radius: 2px;
-      background-color: #FCF9F2;
-      box-shadow: 0 6px 20px rgba(30, 27, 24, 0.14);
-      border: 1px solid #C7B9A0;
-      font-family: 'Inter', sans-serif;
-      padding: 0;
-    }
-    .leaflet-popup-content {
-      margin: 10px 12px;
-      line-height: 1.4;
-    }
-    .leaflet-popup-tip {
-      background-color: #FCF9F2;
-      border: 1px solid #C7B9A0;
-    }
-
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F6F1E7;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #B9AA91;
-    }
-  </style>
+  <link rel="stylesheet" href="stile.css" />
 </head>
 <body class="min-h-screen flex flex-col map-warm-tiles">
 
   <!-- Barra superiore + Menu principale -->
-  <nav aria-label="Navigazione principale" class="bg-[#231F1B] text-[#F6F1E7] border-b border-[#4A4136]">
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-4 overflow-x-auto">
-        <span class="text-[11px] font-mono uppercase tracking-widest text-[#C7B9A0] hidden 2xl:inline whitespace-nowrap">
-          Regesto Cartografico · OpenStreetMap
-        </span>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <a href="#atlas" data-page="atlas" aria-current="page" class="nav-link px-2.5 py-1.5 text-xs font-mono uppercase tracking-wider bg-[#F6F1E7] text-[#1E1B18] font-medium transition cursor-pointer whitespace-nowrap">
-            Atlas
-          </a>
-          <a href="#origini" data-page="origini" class="nav-link px-2.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E6DEC8] hover:text-white border border-[#574D40] hover:border-[#A8967A] transition cursor-pointer whitespace-nowrap">
-            Origini
-          </a>
-          <a href="#tribu-territori" data-page="tribu" class="nav-link px-2.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E6DEC8] hover:text-white border border-[#574D40] hover:border-[#A8967A] transition cursor-pointer whitespace-nowrap">
-            Tribù &amp; Territori
-          </a>
-          <a href="#cronologia" data-page="cronologia" class="nav-link px-2.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E6DEC8] hover:text-white border border-[#574D40] hover:border-[#A8967A] transition cursor-pointer whitespace-nowrap">
-            Cronologia
-          </a>
-          <a href="#rotte-scambi" data-page="rotte" class="nav-link px-2.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E6DEC8] hover:text-white border border-[#574D40] hover:border-[#A8967A] transition cursor-pointer whitespace-nowrap">
-            Rotte &amp; Scambi
-          </a>
-          <a href="#riti-cultura" data-page="riti" class="nav-link px-2.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E6DEC8] hover:text-white border border-[#574D40] hover:border-[#A8967A] transition cursor-pointer whitespace-nowrap">
-            Riti &amp; Cultura
-          </a>
-          <a href="#romanizzazione" data-page="romanizzazione" class="nav-link px-2.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E6DEC8] hover:text-white border border-[#574D40] hover:border-[#A8967A] transition cursor-pointer whitespace-nowrap">
-            Romanizzazione
-          </a>
-          <a href="#musei-itinerari" data-page="musei" class="nav-link px-2.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E6DEC8] hover:text-white border border-[#574D40] hover:border-[#A8967A] transition cursor-pointer whitespace-nowrap">
-            Musei
-          </a>
-          <a href="#tracce-genetiche" data-page="genetica" class="nav-link px-2.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E6DEC8] hover:text-white border border-[#574D40] hover:border-[#A8967A] transition cursor-pointer whitespace-nowrap">
-            Tracce genetiche
-          </a>
-        </div>
-      </div>
-
-      <span class="text-[11px] font-mono uppercase tracking-widest text-[#C7B9A0] hidden sm:inline truncate">
-        I Liguri e Roma
-      </span>
-    </div>
-  </nav>
+  <button type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">Indice</button>
+  <nav id="menu" aria-label="Navigazione principale">
+    <a href="#atlas" data-page="atlas" class="nav-link">Atlas</a>
+    <a href="#origini" data-page="origini" class="nav-link">Origini</a>
+    <a href="#tribu-territori" data-page="tribu" class="nav-link">Tribù &amp; Territori</a>
+    <a href="#cronologia" data-page="cronologia" class="nav-link">Cronologia</a>
+    <a href="#rotte-scambi" data-page="rotte" class="nav-link">Rotte &amp; Scambi</a>
+    <a href="#riti-cultura" data-page="riti" class="nav-link">Riti &amp; Cultura</a>
+    <a href="#romanizzazione" data-page="romanizzazione" class="nav-link">Romanizzazione</a>
+    <a href="#musei-itinerari" data-page="musei" class="nav-link">Musei</a>
+    <a href="#tracce-genetiche" data-page="genetica" class="nav-link">Tracce genetiche</a>
+    </nav>
 
   <!-- ==================== PAGINA 1: ATLAS ==================== -->
   <div id="pageAtlas" class="flex-1 flex flex-col">
     <header class="border-b border-rule bg-panel">
       <div class="max-w-[1600px] mx-auto px-4 sm:px-8 py-5 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <div class="text-[11px] font-mono uppercase tracking-widest text-terracotta mb-1">
-            Tavola I · Cartografia Storico-Archeologica
-          </div>
+          
           <h1 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-ink leading-tight">
-            I Liguri e Roma — Geografia storica e luoghi
+            Liguri<span class="sr-only"> e Roma: geografia storica e luoghi</span>
           </h1>
           <p class="text-sm text-muted max-w-2xl mt-1.5 leading-relaxed">
             Mappatura interattiva dei siti e insediamenti liguri, dei ripostigli, dei musei archeologici e delle città etrusche, greche e celtiche in relazione con il mondo ligure.
@@ -268,6 +127,7 @@
                   class="w-full bg-panel border border-rule px-3 py-1.5 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-ink"
                 />
               </div>
+              <button type="button" id="elencoBtn">Elenco</button>
               <span id="counterBadge" class="text-xs font-mono text-muted whitespace-nowrap">
                 0 siti
               </span>
@@ -311,6 +171,7 @@
       <aside aria-label="Scheda e indice dei luoghi" class="lg:col-span-5 lg:h-[calc(100vh-265px)] overflow-y-auto flex flex-col bg-panel">
         <div class="sticky top-0 z-10 bg-panel border-b border-rule px-6 py-2.5 flex items-center justify-between">
           <div class="flex items-center gap-4 text-xs font-mono uppercase tracking-wider">
+            <button id="chiudiScheda" type="button" aria-label="Chiudi la scheda">×</button>
             <button id="tabDetailBtn" type="button" class="pb-1 border-b-2 border-ink text-ink font-medium">
               Scheda sito
             </button>
@@ -560,7 +421,7 @@
 
 
       <figure class="historical-card p-4 sm:p-6 mb-8">
-        <img src="mappestatiche/mappa_tribu.png" alt="Cartina della distribuzione geografica delle tribù liguri tra costa tirrenica, Alpi Marittime e Cozie, Piemonte meridionale e Appennino" loading="lazy" class="w-full max-w-2xl mx-auto rounded border border-rule shadow-sm" />
+        <img src="mappestatiche/mappa_tribu.webp" alt="Cartina della distribuzione geografica delle tribù liguri tra costa tirrenica, Alpi Marittime e Cozie, Piemonte meridionale e Appennino" loading="lazy" class="w-full max-w-2xl mx-auto rounded border border-rule shadow-sm" />
         <figcaption class="text-xs font-serif italic text-muted text-center mt-3 leading-relaxed">
           Distribuzione geografica delle principali tribù dei <strong>Liguri</strong> tra costa tirrenica, arco alpino sud-occidentale e dorsale appenninica: dagli <em>Intemelii</em>, <em>Ingauni</em> e <em>Sabazi</em> lungo la riviera di Ponente ai <em>Genuati</em> e ai <em>Veleiati</em> sul versante marittimo e appenninico, fino agli <em>Epanteri Montani</em>, ai <em>Bagienni</em>, agli <em>Statielli</em> e ai <em>Taurini</em> tra le valli del Tanaro, della Bormida, dello Scrivia e l’alta pianura piemontese.
         </figcaption>
@@ -722,7 +583,7 @@
       </header>
 
       <figure class="historical-card p-4 sm:p-6 mb-8">
-        <img src="mappestatiche/mappa_popolazioni.jfif" alt="Cartina delle popolazioni dell'Italia nord-occidentale preromana: Liguri, Celti, Etruschi e Greci" loading="lazy" class="w-full max-w-2xl mx-auto rounded border border-rule shadow-sm" />
+        <img src="mappestatiche/mappa_popolazioni.webp" alt="Cartina delle popolazioni dell'Italia nord-occidentale preromana: Liguri, Celti, Etruschi e Greci" loading="lazy" class="w-full max-w-2xl mx-auto rounded border border-rule shadow-sm" />
         <figcaption class="text-xs font-serif italic text-muted text-center mt-3 leading-relaxed">
           Quadro geopolitico dell’Italia nord-occidentale preromana: l’areale dei <strong>Liguri</strong> attraversato dai corridoi fluviali del <em>Tanaro</em>, della <em>Bormida</em> e dello <em>Scrivia</em> tra l’emporio costiero di <em>Genua</em>, l’area <strong>celtica</strong> di <em>Golasecca</em> e <em>Milano</em>, l’espansione <strong>etrusca</strong> a sud-est e le colonie <strong>greche</strong> di <em>Nikaia</em> e <em>Antipolis</em> a ponente.
         </figcaption>
@@ -1046,7 +907,7 @@
       </header>
 
       <figure class="historical-card p-4 sm:p-6 mb-8">
-        <img src="mappestatiche/mappa_genetica.png" alt="Cartina della geografia genetica e continuità preromana nell'area ligure tra Alpi, Appennino e Mediterraneo" loading="lazy" class="w-full max-w-2xl mx-auto rounded border border-rule shadow-sm" />
+        <img src="mappestatiche/mappa_genetica.webp" alt="Cartina della geografia genetica e continuità preromana nell'area ligure tra Alpi, Appennino e Mediterraneo" loading="lazy" class="w-full max-w-2xl mx-auto rounded border border-rule shadow-sm" />
         <figcaption class="text-xs font-serif italic text-muted text-center mt-3 leading-relaxed">
           Geografia genetica dell’area ligure e nord-occidentale: continuità del sostrato preromano, affinità transalpine e ruolo delle barriere orografiche tra Alpi Marittime, dorsale appenninica e arco ligure secondo le ricerche di <strong>Luigi Luca Cavalli-Sforza</strong> e <strong>Alberto Piazza</strong>.
         </figcaption>
@@ -1177,12 +1038,14 @@
 
     function getColorePopolazione(pop) {
       const p = String(pop || "").trim();
-      if (p === "Celti") return "#D4A017";
-      if (p === "Etruschi") return "#6A3B7A";
-      if (p === "Greci") return "#284B63";
-      if (p === "Romani") return "#4F5D6B";
-      return "#9E2A2B";
+      if (p === "Celti") return "#8a5a00";
+      if (p === "Etruschi") return "#7b2d8e";
+      if (p === "Greci") return "#12124a";
+      if (p === "Romani") return "#3d4a75";
+      return "#b8290c";
     }
+
+    const COLORI_MAPPA = { Celti: "#ff5230", Etruschi: "#ffb7d5", Greci: "#f3f4ff", Romani: "#12124a" };
 
     function getSimboloCategoria(cat) {
       const c = String(cat || "").trim().toLowerCase();
@@ -1193,7 +1056,7 @@
 
     function creaSvgCategoria(categoria, colore, size = 20) {
       const forma = getSimboloCategoria(categoria);
-      const stroke = "#FCF9F2";
+      const stroke = "#12124a";
       const sw = 1.8;
       if (forma === "triangolo") {
         return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,3 22,20 2,20" fill="${colore}" stroke="${stroke}" stroke-width="${sw}"/></svg>`;
@@ -1354,10 +1217,11 @@
       zoomControl: true
     });
 
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-      maxZoom: 19
-    }).addTo(map);
+    map.createPane("coste").style.zIndex = 200;
+    fetch("coste.json").then(r => r.json()).then(g => L.geoJSON(g, {
+      pane: "coste", interactive: false,
+      style: { fillColor: "#4e54f0", fillOpacity: 1, color: "#ffb7d5", weight: 1.5 }
+    }).addTo(map));
 
     const markersLayer = L.layerGroup().addTo(map);
     const markersById = {};
@@ -1486,9 +1350,13 @@
       aggiornaTutto();
 
       if (dataset.length > 0) {
-        const bounds = L.latLngBounds(dataset.map(d => [d.lat, d.lon]));
-        map.fitBounds(bounds, { padding: [45, 45], maxZoom: 10 });
+        vistaIniziale();
       }
+    }
+
+    function vistaIniziale() {
+      const largo = window.innerWidth > 900;
+      map.fitBounds([[43.75, 6.9], [45.15, 10.1]], { paddingTopLeft: [largo ? 260 : 10, 80], paddingBottomRight: [largo ? 240 : 10, 150] });
     }
 
     function caricaCsvDaUrl(url = CSV_DEFAULT_URL) {
@@ -1611,14 +1479,14 @@
     function renderFiltri() {
       const catContainer = document.getElementById("categoryFilters");
       const categorie = ["Tutte", "Insediamento", "Deposito", "Museo"];
-      const activePopColor = popolazioneAttiva !== "Tutte" ? getColorePopolazione(popolazioneAttiva) : "#1E1B18";
+      const activePopColor = popolazioneAttiva !== "Tutte" ? getColorePopolazione(popolazioneAttiva) : "#12124a";
 
       catContainer.innerHTML = `<span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Categoria:</span>` +
         categorie.map(cat => {
           const isActive = cat === categoriaAttiva;
           const symbol = cat === "Tutte"
             ? ""
-            : `<span class="inline-flex shrink-0">${creaSvgCategoria(cat, isActive ? "#F6F1E7" : activePopColor, 13)}</span>`;
+            : `<span class="inline-flex shrink-0">${creaSvgCategoria(cat, isActive ? "#f3f4ff" : activePopColor, 13)}</span>`;
           return `
             <button
               type="button"
@@ -1650,10 +1518,10 @@
       popContainer.innerHTML = `<span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Popolazione:</span>` +
         allPopButtons.map(p => {
           const isActive = p.name === popolazioneAttiva;
-          const col = p.name === "Tutte" ? "#1E1B18" : getColorePopolazione(p.name);
+          const col = p.name === "Tutte" ? "#12124a" : getColorePopolazione(p.name);
           const dot = p.name === "Tutte"
             ? ""
-            : `<span class="inline-block w-2 h-2 rounded-full shrink-0" style="background:${isActive ? "#FCF9F2" : col}"></span>`;
+            : `<span class="inline-block w-2 h-2 rounded-full shrink-0" style="background:${isActive ? "#f3f4ff" : col}"></span>`;
           return `
             <button
               type="button"
@@ -1753,7 +1621,7 @@
         const size = isSelected ? 26 : 20;
 
         const icon = L.divIcon({
-          html: `<div class="custom-pin" style="width:${size}px;height:${size}px;">${creaSvgCategoria(item.categoria, colore, size)}</div>`,
+          html: `<div class="custom-pin" style="width:${size}px;height:${size}px;">${creaSvgCategoria(item.categoria, COLORI_MAPPA[item.popolazione] || "#ffd43a", size)}</div>`,
           className: "",
           iconSize: [size, size],
           iconAnchor: [size / 2, size / 2]
@@ -1911,6 +1779,7 @@
     }
 
     function mostraTab(tab) {
+      document.body.classList.add("scheda");
       const detailView = document.getElementById("detailView");
       const listView = document.getElementById("listView");
       const tabDetailBtn = document.getElementById("tabDetailBtn");
@@ -1977,6 +1846,45 @@
 
     renderSezioneTribu();
     caricaCsvDaUrl(CSV_DEFAULT_URL);
+  </script>
+  <script>
+    (() => {
+      const menu = document.getElementById("menu"), btn = document.getElementById("menuBtn"), body = document.body;
+      const apri = v => { menu.classList.toggle("on", v); btn.textContent = v ? "Chiudi" : "Indice"; btn.setAttribute("aria-expanded", v); };
+      btn.addEventListener("click", () => apri(!menu.classList.contains("on")));
+      menu.addEventListener("click", e => e.target.closest("a") && apri(false));
+      document.getElementById("chiudiScheda").addEventListener("click", () => body.classList.remove("scheda"));
+      document.getElementById("elencoBtn").addEventListener("click", () => mostraTab("list"));
+      addEventListener("keydown", e => { if (e.key === "Escape") { apri(false); body.classList.remove("scheda"); } });
+
+      /* lastre apribili: il testo resta nell'HTML */
+      const titolo = c => c.querySelector(":scope > h2, :scope > h3, :scope > div > h2, :scope > div > h3, :scope > div > h4");
+      const imposta = (c, v) => { c.classList.toggle("on", v); titolo(c).setAttribute("aria-expanded", v); };
+      function prepara() {
+        document.querySelectorAll("section[id^=page] article:not(.lastra)").forEach(c => {
+          const t = titolo(c);
+          if (!t || c.closest("#museiCardsGrid")) return;
+          c.classList.add("lastra"); t.classList.add("titolo-lastra"); t.tabIndex = 0; t.setAttribute("role", "button"); t.setAttribute("aria-expanded", "false");
+          if (!c.parentElement.querySelector(":scope > article.on")) imposta(c, true);
+        });
+      }
+      const commuta = e => { const t = e.target.closest(".titolo-lastra"); if (t) { const c = t.closest(".lastra"); imposta(c, !c.classList.contains("on")); } };
+      document.addEventListener("click", commuta);
+      document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".titolo-lastra")) { e.preventDefault(); commuta(e); } });
+      document.addEventListener("click", e => {
+        const a = e.target.closest('a[href^="#"]:not(.nav-link)');
+        const c = a && document.getElementById(a.getAttribute("href").slice(1));
+        if (c && c.classList.contains("lastra")) imposta(c, true);
+      });
+      const pesa = () => document.querySelectorAll("#populationFilters .pop-btn").forEach(b => {
+        const s = b.querySelectorAll("span"), n = parseInt(s[s.length - 1].textContent.slice(1)), nome = s[s.length - 2];
+        if (b.dataset.pop !== "Tutte") nome.style.fontSize = Math.min(48, 17 + Math.sqrt(n) * 4.5) + "px";
+      });
+      new MutationObserver(pesa).observe(document.getElementById("populationFilters"), { childList: true });
+      pesa();
+      new MutationObserver(prepara).observe(document.querySelector("body"), { childList: true, subtree: true });
+      prepara();
+    })();
   </script>
 </body>
 </html>
