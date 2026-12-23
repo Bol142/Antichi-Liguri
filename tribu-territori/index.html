@@ -155,7 +155,7 @@
   <section id="presentazione" class="intro hidden" aria-labelledby="presentazioneTitolo">
     <h2 id="presentazioneTitolo">Antichi Liguri: l’atlante online interamente dedicato a un solo popolo</h2>
     <p class="intro-lead">Antichi Liguri è un sito monografico: tutto ciò che contiene — mappa, cronologia, fonti, musei, ricerche genetiche — riguarda i Liguri, il popolo preromano che abitò tra Alpi, Appennino e mar Ligure, e il suo incontro con Roma.</p>
-    <p>La mappa interattiva raccoglie oltre novanta luoghi: abitati, ripostigli e musei archeologici. Si possono filtrare per popolazione (Statielli, Vagienni, Sabates, Tigulli e altre), per periodo (età del Bronzo, età del Ferro, età preromana) e per tipo di sito, oppure cercare un nome o una località. Avvicinandosi, a richiesta, compare la mappa stradale per orientarsi sul territorio.</p>
+    <p>La mappa interattiva raccoglie oltre novanta luoghi: abitati, ripostigli e musei archeologici. Si possono filtrare per popolazione (Statielli, Vagienni, Sabates, Tigulli e altre), per periodo (età del Bronzo, età del Ferro, età preromana) e per tipo di sito, oppure cercare un nome o una località. Con il pulsante «Mappa stradale» si può sovrapporre in trasparenza la mappa reale, per orientarsi sul territorio.</p>
     <ul class="intro-grid"><li class="intro-c0"><a href="origini/" data-page="origini" class="nav-link"><strong>Origini</strong><span>Esiodo, Erodoto, Strabone: cosa dicono le fonti antiche sui Liguri.</span></a></li><li class="intro-c1"><a href="tribu-territori/" data-page="tribu" class="nav-link"><strong>Tribù e territori</strong><span>Statielli, Vagienni, Sabates, Tigulli, Ingauni, Intemelii e le altre genti liguri.</span></a></li><li class="intro-c2"><a href="cronologia/" data-page="cronologia" class="nav-link"><strong>Cronologia</strong><span>Dall’età del Bronzo all’età del Ferro, fino alla romanizzazione.</span></a></li><li class="intro-c3"><a href="rotte-scambi/" data-page="rotte" class="nav-link"><strong>Rotte e scambi</strong><span>Vie d’acqua, passi e commerci tra Alpi, Appennino e Mediterraneo.</span></a></li><li class="intro-c0"><a href="riti-cultura/" data-page="riti" class="nav-link"><strong>Riti e cultura</strong><span>Necropoli, statue stele e cultura simbolica.</span></a></li><li class="intro-c1"><a href="romanizzazione/" data-page="romanizzazione" class="nav-link"><strong>Romanizzazione</strong><span>Guerre liguri, strade consolari e colonie romane.</span></a></li><li class="intro-c2"><a href="musei-itinerari/" data-page="musei" class="nav-link"><strong>Musei e itinerari</strong><span>Dove vedere reperti, stele e collezioni.</span></a></li><li class="intro-c3"><a href="tracce-genetiche/" data-page="genetica" class="nav-link"><strong>Tracce genetiche</strong><span>La geografia dei geni nelle ricerche di Cavalli-Sforza e Piazza.</span></a></li></ul>
   </section>
   <section id="pageOrigini" aria-labelledby="originiHeading" class="hidden flex-1 bg-paper" data-src="origini/"></section>
@@ -462,8 +462,11 @@
     };
 
     const map = L.map("map", {
-      center: [44.45, 8.45],
-      zoom: 8,
+      center: [42, 12],
+      zoom: 5,
+      minZoom: 4,
+      maxBounds: [[18, -32], [72, 55]],
+      maxBoundsViscosity: 0.8,
       zoomControl: true
     });
 
@@ -473,39 +476,40 @@
       style: { fillColor: "#4e54f0", fillOpacity: 1, color: "#ffb7d5", weight: 1.5 }
     }).addTo(map));
 
-    /* mappa stradale OpenStreetMap: si carica solo dopo il consenso esplicito */
+    /* mappa stradale OpenStreetMap: spenta di base, la accende il pulsante, dopo il consenso */
     map.createPane("osm").style.zIndex = 250;
-    let osm = null, osmAttivo = false, osmChiesto = false;
+    let osm = null, osmAttivo = false;
     const CHIAVE = "osm-consenso";
     const leggi = () => { try { return sessionStorage.getItem(CHIAVE); } catch (e) { return null; } };
     const scrivi = v => { try { sessionStorage.setItem(CHIAVE, v); } catch (e) {} };
     const card = document.getElementById("osmCard"), toggle = document.getElementById("osmToggle");
-    function dissolvenza() {
-      const z = map.getZoom(), v = osmAttivo ? Math.max(0, Math.min(1, (z - 10) / 2)) : 0;
-      map.getPane("osm").style.opacity = v;
-      document.body.classList.toggle("osm-on", v > 0);
+    function aggiornaOsm() {
+      map.getPane("osm").style.opacity = osmAttivo ? 0.65 : 0;
+      document.body.classList.toggle("osm-on", osmAttivo);
       toggle.setAttribute("aria-pressed", osmAttivo);
       toggle.textContent = osmAttivo ? "Mappa stradale: sì" : "Mappa stradale: no";
-      if (!osmAttivo && !osmChiesto && z >= 10 && leggi() === null) { card.hidden = false; }
     }
     function attivaOsm() {
       if (!osm) {
         osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          pane: "osm", minZoom: 10, maxZoom: 19, opacity: 0.6,
+          pane: "osm", minZoom: 0, maxZoom: 19,
           attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         });
       }
-      osm.addTo(map); osmAttivo = true; scrivi("1"); card.hidden = true; dissolvenza();
+      osm.addTo(map); osmAttivo = true; scrivi("1"); card.hidden = true; aggiornaOsm();
     }
-    function disattivaOsm(v) {
+    function disattivaOsm() {
       if (osm) map.removeLayer(osm);
-      osmAttivo = false; osmChiesto = true; scrivi(v || "0"); card.hidden = true; dissolvenza();
+      osmAttivo = false; card.hidden = true; aggiornaOsm();
     }
     document.getElementById("osmSi").addEventListener("click", attivaOsm);
-    document.getElementById("osmNo").addEventListener("click", () => disattivaOsm("0"));
-    toggle.addEventListener("click", () => { if (osmAttivo) disattivaOsm("0"); else if (map.getZoom() >= 10 || true) { card.hidden = false; card.focus(); } });
-    map.on("zoom zoomend", dissolvenza);
-    if (leggi() === "1") attivaOsm(); else dissolvenza();
+    document.getElementById("osmNo").addEventListener("click", () => { card.hidden = true; });
+    toggle.addEventListener("click", () => {
+      if (osmAttivo) disattivaOsm();
+      else if (leggi() === "1") attivaOsm();
+      else { card.hidden = false; document.getElementById("osmSi").focus(); }
+    });
+    aggiornaOsm();
 
     const markersLayer = L.layerGroup().addTo(map);
     const markersById = {};
@@ -665,8 +669,15 @@
     function vistaIniziale() {
       if (map.getSize().x === 0) return;
       map._vistaOk = true;
+      adatta(dataset, 10);
+    }
+
+    /* inquadra i punti lasciando libero lo spazio di titolo, elenco tribu' e barre */
+    function adatta(punti, maxZoom) {
+      if (map.getSize().x === 0) return;
       const largo = window.innerWidth > 900;
-      map.fitBounds([[43.75, 6.9], [45.15, 10.1]], { paddingTopLeft: [largo ? 260 : 10, 80], paddingBottomRight: [largo ? 240 : 10, 150] });
+      const b = punti.length ? L.latLngBounds(punti.map(d => [d.lat, d.lon])) : L.latLngBounds([[34, -8], [52, 28]]);
+      map.fitBounds(b, { paddingTopLeft: [largo ? 60 : 10, largo ? 210 : 90], paddingBottomRight: [largo ? 250 : 10, 170], maxZoom: maxZoom || 10 });
     }
 
     function caricaCsvDaUrl(url = CSV_DEFAULT_URL) {
@@ -1145,9 +1156,9 @@
       const target = filtrati.length > 0 ? filtrati : dataset;
       if (target.length > 0) {
         const bounds = L.latLngBounds(target.map(d => [d.lat, d.lon]));
-        map.fitBounds(bounds, { padding: [45, 45], maxZoom: 10 });
+        adatta(target, 10);
       } else {
-        map.setView([44.45, 8.45], 8, { animate: true });
+        adatta([], 10);
       }
     });
 
