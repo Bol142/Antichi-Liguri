@@ -1,98 +1,58 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
+  <base href="./" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atlas — I Liguri e Roma: Geografia Storica, Origini, Tribù, Rotte e Tracce Genetiche</title>
-  <meta name="description" content="Atlante storico-archeologico interattivo su I Liguri e Roma: mappa OpenStreetMap senza accorpamento, tribù e territori, cronologia, rotte e scambi, musei e tracce genetiche." />
+  <title>Antichi Liguri — Atlante storico-archeologico interattivo</title>
+  <meta name="description" content="Atlante interattivo degli antichi Liguri: mappa di oltre 90 luoghi, tribù, cronologia, fonti, musei e tracce genetiche della Liguria preromana." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <link rel="canonical" href="https://bol142.github.io/Antichi-Liguri/" />
-
-  <!-- Open Graph / Social Sharing -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <link rel="canonical" href="https://antichiliguri.it/" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#2a2fe0" />
+  <!-- Google Search Console: per la verifica con tag HTML, inserire qui il tag fornito:
+  <meta name="google-site-verification" content="CODICE" /> -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="it_IT" />
-  <meta property="og:site_name" content="Atlas — I Liguri e Roma" />
-  <meta property="og:title" content="Atlas — I Liguri e Roma: Geografia Storica, Tribù, Rotte e Tracce Genetiche" />
-  <meta property="og:description" content="Esplora i 99 luoghi legati ai Liguri antichi su mappa interattiva, naviga tra tribù, cronologia, rotte e musei, e approfondisci le tracce genetiche." />
-  <meta property="og:url" content="https://bol142.github.io/Antichi-Liguri/" />
-
-  <!-- Twitter Card -->
+  <meta property="og:site_name" content="Antichi Liguri" />
+  <meta property="og:title" content="Antichi Liguri — Atlante storico-archeologico interattivo" />
+  <meta property="og:description" content="Atlante interattivo degli antichi Liguri: mappa di oltre 90 luoghi, tribù, cronologia, fonti, musei e tracce genetiche della Liguria preromana." />
+  <meta property="og:url" content="https://antichiliguri.it/" />
+  <meta property="og:image" content="https://antichiliguri.it/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Antichi Liguri: atlante storico-archeologico interattivo" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Atlas — I Liguri e Roma: Geografia Storica, Tribù, Rotte e Tracce Genetiche" />
-  <meta name="twitter:description" content="Mappa interattiva OpenStreetMap, tribù liguri, cronologia, rotte mediterranee e tracce genetiche tra Alpi, Appennino, Piemonte e Mediterraneo." />
+  <meta name="twitter:title" content="Antichi Liguri — Atlante storico-archeologico interattivo" />
+  <meta name="twitter:description" content="Atlante interattivo degli antichi Liguri: mappa di oltre 90 luoghi, tribù, cronologia, fonti, musei e tracce genetiche della Liguria preromana." />
+  <meta name="twitter:image" content="https://antichiliguri.it/assets/og-image.jpg" />
+  <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://antichiliguri.it/#website", "url": "https://antichiliguri.it/", "name": "Antichi Liguri", "alternateName": "Atlante degli antichi Liguri", "description": "Sito monografico interamente dedicato agli antichi Liguri: mappa interattiva, tribù, cronologia, fonti, musei e genetica.", "inLanguage": "it-IT"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Antichi Liguri", "item": "https://antichiliguri.it/"}]}, {"@type": "Dataset", "name": "Luoghi degli antichi Liguri", "description": "Elenco georeferenziato di abitati, ripostigli e musei archeologici legati ai Liguri e a Roma, con popolazione, periodo di fondazione, descrizione e riferimenti bibliografici.", "url": "https://antichiliguri.it/", "inLanguage": "it-IT", "keywords": ["Liguri", "Liguria preromana", "archeologia", "età del Bronzo", "età del Ferro", "musei archeologici"], "spatialCoverage": {"@type": "Place", "name": "Liguria, Piemonte meridionale e aree limitrofe"}, "distribution": {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://antichiliguri.it/contenuti_mappa_liguri.csv"}}]}</script>
 
-  <!-- Dati strutturati Schema.org (JSON-LD) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://bol142.github.io/Antichi-Liguri/#website",
-        "url": "https://bol142.github.io/Antichi-Liguri/",
-        "name": "Atlas — I Liguri e Roma",
-        "description": "Atlante storico-archeologico interattivo su tribù liguri, cronologia, rotte e scambi, musei archeologici e tracce genetiche.",
-        "inLanguage": "it-IT"
-      },
-      {
-        "@type": "Article",
-        "@id": "https://bol142.github.io/Antichi-Liguri/#tribu-cronologia",
-        "isPartOf": {
-          "@id": "https://bol142.github.io/Antichi-Liguri/#website"
-        },
-        "headline": "Tribù liguri, cronologia e rotte di scambio tra montagne, fiumi e mare",
-        "description": "Articolazione etnico-territoriale dei Liguri, fasi dal Bronzo all'età romana, rotte fluviali e marittime e poli museali.",
-        "inLanguage": "it-IT",
-        "about": [
-          "Tribù liguri",
-          "Cronologia protostorica e romana",
-          "Rotte e scambi mediterranei e fluviali",
-          "Musei e parchi archeologici"
-        ]
-      },
-      {
-        "@type": "Article",
-        "@id": "https://bol142.github.io/Antichi-Liguri/#tracce-genetiche",
-        "isPartOf": {
-          "@id": "https://bol142.github.io/Antichi-Liguri/#website"
-        },
-        "headline": "Tracce genetiche: continuità preromana, barriere orografiche e geografia dei geni",
-        "description": "Approfondimento sulle ricerche di Luigi Luca Cavalli-Sforza e Alberto Piazza sulla geografia genetica dell'area ligure e nord-occidentale.",
-        "inLanguage": "it-IT",
-        "about": [
-          "Geografia genetica dell'Italia",
-          "Luigi Luca Cavalli-Sforza",
-          "Alberto Piazza",
-          "Continuità genetica preromana dei Liguri",
-          "Deriva genetica e barriere alpine e appenniniche"
-        ]
-      }
-    ]
-  }
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
   <link rel="stylesheet" href="stile.css" />
 </head>
-<body class="min-h-screen flex flex-col map-warm-tiles">
+<body class="min-h-screen flex flex-col map-warm-tiles" data-page="atlas">
+  <noscript><div class="noscript"><p><strong>Antichi Liguri</strong> richiede JavaScript per la mappa interattiva. Le sezioni di testo sono disponibili anche senza:</p><p><a href="origini/">Origini dei Liguri</a> · <a href="tribu-territori/">Tribù liguri e territori</a> · <a href="cronologia/">Cronologia dei Liguri</a> · <a href="rotte-scambi/">Rotte e scambi dei Liguri</a> · <a href="riti-cultura/">Riti e cultura dei Liguri</a> · <a href="romanizzazione/">Romanizzazione della Liguria</a> · <a href="musei-itinerari/">Musei archeologici sui Liguri e itinerari</a> · <a href="tracce-genetiche/">Genetica dei Liguri antichi</a></p></div></noscript>
 
   <!-- Barra superiore + Menu principale -->
   <button type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">Indice</button>
   <nav id="menu" aria-label="Navigazione principale">
-    <a href="#atlas" data-page="atlas" class="nav-link">Atlas</a>
-    <a href="#origini" data-page="origini" class="nav-link">Origini</a>
-    <a href="#tribu-territori" data-page="tribu" class="nav-link">Tribù &amp; Territori</a>
-    <a href="#cronologia" data-page="cronologia" class="nav-link">Cronologia</a>
-    <a href="#rotte-scambi" data-page="rotte" class="nav-link">Rotte &amp; Scambi</a>
-    <a href="#riti-cultura" data-page="riti" class="nav-link">Riti &amp; Cultura</a>
-    <a href="#romanizzazione" data-page="romanizzazione" class="nav-link">Romanizzazione</a>
-    <a href="#musei-itinerari" data-page="musei" class="nav-link">Musei</a>
-    <a href="#tracce-genetiche" data-page="genetica" class="nav-link">Tracce genetiche</a>
-    </nav>
+    <a href="./" data-page="atlas" class="nav-link">Atlas</a>
+    <a href="origini/" data-page="origini" class="nav-link">Origini</a>
+    <a href="tribu-territori/" data-page="tribu" class="nav-link">Tribù &amp; Territori</a>
+    <a href="cronologia/" data-page="cronologia" class="nav-link">Cronologia</a>
+    <a href="rotte-scambi/" data-page="rotte" class="nav-link">Rotte &amp; Scambi</a>
+    <a href="riti-cultura/" data-page="riti" class="nav-link">Riti &amp; Cultura</a>
+    <a href="romanizzazione/" data-page="romanizzazione" class="nav-link">Romanizzazione</a>
+    <a href="musei-itinerari/" data-page="musei" class="nav-link">Musei</a>
+    <a href="tracce-genetiche/" data-page="genetica" class="nav-link">Tracce genetiche</a>
+      <p class="legale"><a href="privacy/">Privacy e cookie</a> <a href="crediti/">Crediti e note legali</a></p>
+  </nav>
 
   <!-- ==================== PAGINA 1: ATLAS ==================== -->
   <div id="pageAtlas" class="flex-1 flex flex-col">
@@ -101,11 +61,9 @@
         <div>
           
           <h1 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-ink leading-tight">
-            Antichi Liguri<span class="sr-only"> e Roma: geografia storica e luoghi</span>
+            <span class="h1-a">Antichi</span> <span class="h1-b">Liguri</span><span class="sr-only">: i Liguri e Roma, geografia storica e luoghi</span>
           </h1>
-          <p class="text-sm text-muted max-w-2xl mt-1.5 leading-relaxed">
-            Mappatura interattiva dei siti e insediamenti liguri, dei ripostigli, dei musei archeologici e delle città etrusche, greche e celtiche in relazione con il mondo ligure.
-          </p>
+          <p class="payoff"><strong>Un intero sito dedicato a una sola civiltà: gli antichi Liguri.</strong> Mappa interattiva, tribù, fonti antiche, musei e tracce genetiche.</p>
         </div>
       </div>
 
@@ -161,6 +119,11 @@
 
     <main class="flex-1 max-w-[1600px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 border-x border-rule bg-panel">
       <div class="lg:col-span-7 relative h-[52vh] lg:h-[calc(100vh-265px)] min-h-[420px] border-b lg:border-b-0 lg:border-r border-rule">
+        <div id="osmCard" role="dialog" aria-label="Mappa stradale OpenStreetMap" tabindex="-1" hidden>
+          <p><strong>Vuoi vedere la mappa stradale?</strong> Per mostrarla il tuo browser contatterà i server di OpenStreetMap, che riceveranno il tuo indirizzo IP. <a href="privacy/#osm">Dettagli</a></p>
+          <div><button type="button" id="osmSi">Attiva</button><button type="button" id="osmNo">No, grazie</button></div>
+        </div>
+        <button type="button" id="osmToggle" aria-pressed="false">Mappa stradale: no</button>
         <div id="map" role="region" aria-label="Mappa interattiva OpenStreetMap dei luoghi liguri e mediterranei"></div>
 
         <button id="resetZoomBtn" type="button" class="absolute top-3 right-3 z-[400] bg-panel border border-rule px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider text-ink hover:border-ink shadow-sm">
@@ -189,847 +152,44 @@
   </div>
 
   <!-- ==================== PAGINA: ORIGINI MITICHE E FONTI ANTICHE ==================== -->
-  <section id="pageOrigini" aria-labelledby="originiHeading" class="hidden flex-1 bg-paper">
-    <div class="max-w-5xl mx-auto px-4 sm:px-8 py-10">
-      <header class="border-b border-rule pb-7 mb-8">
-        <div class="text-[11px] font-mono uppercase tracking-widest text-terracotta mb-2">
-          Tavola · Mitografia, Etnografia Classica e Fonti Letterarie
-        </div>
-        <h2 id="originiHeading" class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-tight">
-          Origini: i Liguri tra mito greco e storiografia antica
-        </h2>
-        <p class="font-serif italic text-lg sm:text-xl text-muted mt-3 leading-relaxed">
-          Dalle prime menzioni arcaiche di Esiodo ed Erodoto alle leggende di Cicno ed Eracle, fino alle indagini degli storici greci e latini sull’antichità di un popolo avvolto nel mistero.
-        </p>
-        <div class="mt-4 pt-4 border-t border-rule/70 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-muted">
-          <span>Fonti primarie raccolte nei <em>Fontes Ligurum et Liguriae antiquae</em> e negli studi di protostoria ligure</span>
-          <a href="#atlas" data-page="atlas" class="nav-link text-terracotta underline underline-offset-4 hover:text-ink cursor-pointer">
-            Esplora i siti su Atlas &rarr;
-          </a>
-        </div>
-      </header>
-
-      <!-- Quadro sintetico a 3 colonne -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
-        <div class="historical-card p-5">
-          <div class="text-[10px] font-mono uppercase tracking-widest text-terracotta mb-1">VII – VI sec. a.C. · Poesia &amp; Mito</div>
-          <h3 class="font-serif text-xl font-medium text-ink mb-2">L’orizzonte mitico greco</h3>
-          <p class="text-xs text-muted leading-relaxed">
-            Nelle più antiche fonti greche i <em>Ligyes</em> appaiono come una delle stirpi primordiali dell’Occidente estremo, legati al fiume Eridano, al mito di Fetonte e al re-cantore Cicno.
-          </p>
-        </div>
-        <div class="historical-card p-5">
-          <div class="text-[10px] font-mono uppercase tracking-widest text-maritime mb-1">VI – IV sec. a.C. · Geografia &amp; Storia</div>
-          <h3 class="font-serif text-xl font-medium text-ink mb-2">Dall’Atlantico al Tirreno</h3>
-          <p class="text-xs text-muted leading-relaxed">
-            Storici e peripli arcaici attestano un areale ligure vastissimo dall’Iberia al Rodano fino all’Arno, progressivamente contratto e sospinto verso le montagne dalla pressione dei Celti.
-          </p>
-        </div>
-        <div class="historical-card p-5">
-          <div class="text-[10px] font-mono uppercase tracking-widest text-bronze mb-1">II sec. a.C. – I sec. d.C. · Dibattito</div>
-          <h3 class="font-serif text-xl font-medium text-ink mb-2">Autoctoni o migranti?</h3>
-          <p class="text-xs text-muted leading-relaxed">
-            Mentre Catone lamentava la perdita delle memorie d’origine dei Liguri, autori come Dionigi di Alicarnasso e Filisto li ritenevano tra le genti più antiche d’Italia, progenitori degli stessi Siculi.
-          </p>
-        </div>
-      </div>
-
-      <!-- Indice rapido delle fonti -->
-      <nav aria-label="Indice delle fonti sulle origini" class="historical-card p-4 sm:p-5 mb-8">
-        <div class="text-[10px] font-mono uppercase tracking-widest text-muted mb-2.5">Percorso tra le fonti antiche</div>
-        <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="#fonte-esiodo" class="px-2.5 py-1 bg-paper border border-rule hover:border-terracotta text-ink transition">1. Esiodo e il mito di Cicno</a>
-          <a href="#fonte-erodoto" class="px-2.5 py-1 bg-paper border border-rule hover:border-terracotta text-ink transition">2. Erodoto ed Ecateo di Mileto</a>
-          <a href="#fonte-eschilo" class="px-2.5 py-1 bg-paper border border-rule hover:border-terracotta text-ink transition">3. Eschilo ed Eracle nella Crau</a>
-          <a href="#fonte-avieno" class="px-2.5 py-1 bg-paper border border-rule hover:border-terracotta text-ink transition">4. Avieno, Pseudo-Scilace e i Celti</a>
-          <a href="#fonte-dionigi" class="px-2.5 py-1 bg-paper border border-rule hover:border-terracotta text-ink transition">5. Catone, Dionigi e Plinio</a>
-          <a href="#fonte-plutarco" class="px-2.5 py-1 bg-paper border border-rule hover:border-terracotta text-ink transition">6. Plutarco, Strabone e l’etnogenesi</a>
-        </div>
-      </nav>
-
-      <div class="space-y-6">
-
-        <!-- SEZIONE 1: ESIODO E IL MITO DI CICNO -->
-        <article id="fonte-esiodo" class="historical-card p-6 sm:p-8 scroll-mt-6">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-terracotta mb-1">Fonte I · VII – VI secolo a.C. · Mitografia Arcaica</div>
-          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Esiodo e il mito di Cicno: i Liguri ai confini dell’ecumene
-          </h3>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            La più antica menzione letteraria dei Liguri nella cultura occidentale risale alla tradizione poetica attribuita a <strong>Esiodo</strong> (<em>Catalogo delle donne</em> o <em>Eoie</em>, fr. 150 Merkelbach-West, conservato tramite <strong>Eratostene</strong> e <strong>Strabone</strong>, <em>Geografia</em>, VII, 3, 7). Nel descrivere i popoli che abitavano le estremità del mondo conosciuto, il poeta arcaico affianca i <strong>Liguri</strong> (<em>Ligyes</em>) agli <strong>Etiopi</strong> del profondo Sud e agli <strong>Sciti</strong> delle steppe settentrionali come una delle tre grandi stirpi fondamentali della terra, prima ancora che i Celti facessero la loro comparsa nell’etnografia greca.
-          </p>
-          <p class="text-[14px] text-ink/90 leading-relaxed mb-4">
-            A questo orizzonte mitico arcaico si lega strettamente la leggenda di <strong>Cicno</strong> (<em>Kyknos</em>), mitico re dei Liguri (tramandata dalla tradizione esiodea e ripresa poi da <strong>Euripide</strong> nell’<em>Ippolito</em>, da <strong>Virgilio</strong> nell’<em>Eneide</em> X, 185–193, da <strong>Ovidio</strong> nelle <em>Metamorfosi</em> II, 367–380 e da <strong>Pausania</strong> I, 30, 3). Secondo il mito, Cicno — celebre per la straordinaria dolcezza del suo canto e legato da profonda amicizia o parentela a <strong>Fetonte</strong> — accorse disperato lungo le rive del fiume <strong>Eridano</strong> (identificato dagli antichi con il Po o con il Rodano) dopo che Zeus aveva fulminato il giovane precipitato dal carro del Sole. Consumato dal dolore e dal pianto incessante tra i pioppi (le Eliadi trasformate in alberi che stillavano ambra), Cicno fu mutato dagli dèi in un <strong>cigno</strong>, l’uccello sacro ad Apollo che ancora in punto di morte intona un canto melodioso.
-          </p>
-          <blockquote class="border-l-4 border-terracotta pl-4 py-2 bg-parchment/50 rounded-r">
-            <p class="font-serif italic text-[15px] text-ink leading-relaxed">
-              «Etiopi, Liguri e Sciti mungitori di cavalle...»
-            </p>
-            <footer class="text-xs font-mono text-muted mt-1">
-              — <strong>Esiodo / Pseudo-Esiodo</strong>, fr. 150 M.-W. (citato in <strong>Strabone</strong>, <em>Geografia</em>, VII, 3, 7), che assegna ai <em>Ligyes</em> l’intero quadrante occidentale del mondo antico.
-            </footer>
-          </blockquote>
-          <p class="text-[13.5px] text-muted leading-relaxed mt-3">
-            Dietro il mito di Cicno e dell’Eridano si riflettono le antichissime rotte commerciali dell’<strong>ambra</strong> e dello stagno che dal Mare del Nord risalivano i grandi fiumi europei fino all’alto Adriatico e al Golfo del Leone, nonché la fama dei Liguri come cantori e musici — un motivo ripreso anche dall’erudito alessandrino <strong>Aristonico</strong> negli scolii all’<em>Iliade</em> (XVIII, 219), dove il flauto etrusco viene chiamato <em>ligûn</em>.
-          </p>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <!-- SEZIONE 2: ERODOTO ED ECATEO DI MILETO -->
-        <article id="fonte-erodoto" class="historical-card p-6 sm:p-8 scroll-mt-6">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-maritime mb-1">Fonte II · VI – V secolo a.C. · Logografia e Storiografia Ionica</div>
-          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Erodoto ed Ecateo di Mileto: dai coloni di Massalia ai mercenari di Imera
-          </h3>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            Con la nascita della geografia e della storiografia ionica tra la fine del VI e il V secolo a.C., i Liguri entrano nella storia documentata. <strong>Ecateo di Mileto</strong> (intorno al 500 a.C., nei frammenti della <em>Periegesi</em> conservati da Stefano di Bisanzio) traccia per la prima volta una distinzione geografica tra Celti e Liguri nel Mediterraneo nord-occidentale: egli definisce <em>Narbona</em> «città celtica», mentre qualifica <strong>Massalia</strong> (Marsiglia, fondata dai Greci di Focea intorno al 600 a.C.) come «<strong>città della Liguria</strong> presso la Celtica» (<em>polis tēs Ligystikēs kata tēn Keltikēn</em>), localizzando i Liguri tra il Golfo del Leone, Marsiglia e <em>Ampelos</em> (presso l’odierna Ventimiglia/Bordighera).
-          </p>
-          <p class="text-[14px] text-ink/90 leading-relaxed mb-4">
-            Mezzo secolo più tardi <strong>Erodoto di Alicarnasso</strong> (<em>Storie</em>, V, 9; VII, 165) conferma e amplia questa collocazione geografica e storica. Nel libro V, discutendo i misteriosi <em>Sigynnae</em> stanziati a nord del Danubio, Erodoto osserva che il loro costume ricorda quello dei Medi e precisa che nella lingua dei <strong>Liguri che abitano nell’entroterra sopra Massalia</strong> (<em>hoi hyper Massaliēs oikeontes Ligyes</em>) il termine <em>sigynnai</em> significa «mercanti ambulanti». Nel libro VII (VII, 165), narrando la grande spedizione cartaginese in Sicilia guidata da Amilcare contro Gelone di Siracusa nel <strong>480 a.C.</strong> (battaglia di Imera), lo storico attesta inoltre la presenza di un forte contingente di <strong>mercenari liguri</strong> al fianco di Fenici, Libi, Iberi, Sardi e Corsi.
-          </p>
-          <blockquote class="border-l-4 border-maritime pl-4 py-2 bg-parchment/50 rounded-r">
-            <p class="font-serif italic text-[15px] text-ink leading-relaxed">
-              «Amilcare condusse un esercito di trecentomila uomini composto da Fenici, Libi, Iberi, Liguri, Elisici, Sardi e Corsi...»
-            </p>
-            <footer class="text-xs font-mono text-muted mt-1">
-              — <strong>Erodoto</strong>, <em>Storie</em>, VII, 165 (prima attestazione storica del mercenariato ligure ed elisico nelle armate puniche).
-            </footer>
-          </blockquote>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <!-- SEZIONE 3: ESCHILO E IL MITO DI ERACLE -->
-        <article id="fonte-eschilo" class="historical-card p-6 sm:p-8 scroll-mt-6">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-bronze mb-1">Fonte III · V secolo a.C. · Tragedia Attica e Mito Eziologico</div>
-          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Eschilo e il mito di Eracle nella pianura pietrosa dei Liguri
-          </h3>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            Nel V secolo a.C. il grande tragediografo ateniese <strong>Eschilo</strong> inserisce i Liguri nel ciclo epico delle fatiche di Eracle. In un celebre frammento del <em>Prometeo liberato</em> (<em>Prometheus Lyomenos</em>, fr. 199 Radt, tramandato da <strong>Strabone</strong>, <em>Geografia</em>, IV, 1, 7, e ripreso anche da Dionigi di Alicarnasso, Pomponio Mela e Igino), il titano Prometeo predice a Eracle il cammino di ritorno dall’estremo Occidente, quando l’eroe dovrà attraversare le terre lungo la costa ligure con le mandrie sottratte al gigante Gerione.
-          </p>
-          <p class="text-[14px] text-ink/90 leading-relaxed mb-4">
-            Qui l’eroe si scontrerà con l’intrepido esercito dei Liguri (guidati, secondo altre versioni del mito, dai capi <em>Alebione</em> e <em>Dercino</em> o <em>Bergione</em>, figli di Poseidone). Esaurite tutte le frecce e privo di pietre su un suolo pianeggiante e sabbioso, Eracle rischia di soccombere al valore guerriero dei Liguri finché <strong>Zeus</strong>, impietosito, fa addensare una nube e scaglia dal cielo una fitta pioggia di massi tondeggianti: Eracle li raccoglie e respinge gli assalitori. Il racconto serviva ai Greci a spiegare l’origine della vasta distesa di ciottoli della pianura della <strong>Crau</strong> (il <em>Campus Lapideus</em> tra Marsiglia e le foci del Rodano), riconoscendo al contempo la temibile fama militare dei Liguri.
-          </p>
-          <blockquote class="border-l-4 border-bronze pl-4 py-2 bg-parchment/50 rounded-r">
-            <p class="font-serif italic text-[15px] text-ink leading-relaxed">
-              «Giungerai presso l’intrepido esercito dei Liguri, dove — pur valoroso che tu sia — non avrai da biasimare la battaglia: lì è destino che ti vengano a mancare persino i dardi...»
-            </p>
-            <footer class="text-xs font-mono text-muted mt-1">
-              — <strong>Eschilo</strong>, <em>Prometeo liberato</em>, fr. 199 Radt (in <strong>Strabone</strong>, <em>Geografia</em>, IV, 1, 7).
-            </footer>
-          </blockquote>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <!-- SEZIONE 4: AVIENO, PSEUDO-SCILACE E LA SPINTA DEI CELTI -->
-        <article id="fonte-avieno" class="historical-card p-6 sm:p-8 scroll-mt-6">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-maritime mb-1">Fonte IV · VI – IV secolo a.C. · Peripli Arcaici e Geografia Costiera</div>
-          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Avieno, lo Pseudo-Scilace e l’antico dominio ligure ridotto dai Celti
-          </h3>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            Una delle testimonianze più suggestive sull’originaria estensione dei Liguri è conservata nell’<em>Ora Maritima</em> del poeta latino <strong>Rufo Festo Avieno</strong> (IV secolo d.C.), il quale rielaborò un antichissimo <strong>periplo massaliota del VI secolo a.C.</strong> (vv. 129–145). Secondo questa fonte arcaica, i Liguri occupavano originariamente un’immensa area dell’Europa occidentale spingendosi a nord fino all’Oceano Atlantico e alle isole <em>Oestrymnides</em> (identificate con la Bretagna o la Cornovaglia), prima di essere scacciati dalle invasioni dei <strong>Celti</strong> e costretti a ripiegare verso le aspre e rocciose montagne affacciate sul Mediterraneo.
-          </p>
-          <p class="text-[14px] text-ink/90 leading-relaxed mb-4">
-            Nel IV secolo a.C., il <em>Periplo</em> dello <strong>Pseudo-Scilace</strong> (cap. 3–4) fotografa ormai il risultato di questo ridimensionamento geografico: dopo gli Iberi e una fascia mista di <strong>Liguri e Iberi</strong> tra i Pirenei e il Rodano (gli <em>Elisici</em>), i Liguri veri e propri sono collocati dal corso del <strong>Rodano</strong> fino ad <em>Antion</em> (Antibes), confine con la sfera etrusca e coloniale, e lungo l’arco costiero fino all’<strong>Arno</strong> e a Pisa.
-          </p>
-          <blockquote class="border-l-4 border-maritime pl-4 py-2 bg-parchment/50 rounded-r">
-            <p class="font-serif italic text-[15px] text-ink leading-relaxed">
-              «Un tempo i Liguri abitarono quelle terre, finché per l’urto dei Celti e le frequenti battaglie furono scacciati e giunsero in luoghi dove il suolo è irto di pietre, rupi scoscese e vette che toccano il cielo...»
-            </p>
-            <footer class="text-xs font-mono text-muted mt-1">
-              — <strong>Rufo Festo Avieno</strong>, <em>Ora Maritima</em>, vv. 130–142 (su fonte massaliota del VI sec. a.C.).
-            </footer>
-          </blockquote>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <!-- SEZIONE 5: CATONE, DIONIGI DI ALICARNASSO, FILISTO E PLINIO -->
-        <article id="fonte-dionigi" class="historical-card p-6 sm:p-8 scroll-mt-6">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-terracotta mb-1">Fonte V · II secolo a.C. – I secolo d.C. · Storiografia Romana ed Etnografia</div>
-          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Catone, Dionigi di Alicarnasso, Filisto e Plinio: il dilemma delle origini
-          </h3>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            Quando Roma entrò stabilmente in contatto con le genti liguri, gli eruditi greci e latini tentarono di ricostruirne la genealogia, scontrandosi però con l’assenza di una tradizione scritta indigena. <strong>Marco Porcio Catone</strong> nelle <em>Origines</em> (II secolo a.C., libro II, fr. 31 Peter, citato da Servio nel commento all’<em>Eneide</em> XI, 715) annotava con severità che i Liguri avevano smarrito la memoria della propria provenienza (<em>unde oriundi sunt, exacte memoria non tenent</em>), definendoli perciò illetterati e mendaci.
-          </p>
-          <p class="text-[14px] text-ink/90 leading-relaxed mb-4">
-            Un quadro ben più articolato emerge in <strong>Dionigi di Alicarnasso</strong> (<em>Antichità romane</em>, I, 10–13; I, 22), che dedica ampio spazio all’antichità dei Liguri nell’ambito della questione degli Aborigeni del Lazio. Dionigi riferisce tre diverse ipotesi circolanti tra gli storici greci:
-          </p>
-          <ul class="list-disc pl-5 space-y-2 text-[14px] text-ink/90 leading-relaxed mb-4">
-            <li><strong>Ipotesi dell’autoctonia italica (Dionigi di Alicarnasso, I, 10):</strong> i Liguri abitavano numerose regioni dell’Italia settentrionale e centrale fin da epoche remotissime, tanto che la loro origine prima risultava sconosciuta agli stessi Greci, e sarebbero stati tra i più antichi abitatori della penisola insieme agli Umbri.</li>
-            <li><strong>Ipotesi della migrazione marittima e dei progenitori dei Siculi (Filisto di Siracusa, IV sec. a.C., citato in Dionigi, I, 22, 4):</strong> secondo lo storico siracusano Filisto, i <em>Siculi</em> che passarono dall’Italia in Sicilia ottant’anni prima della guerra di Troia erano in realtà <strong>Liguri</strong> guidati da <em>Sikelos</em>, figlio di Italo, scacciati dall’Italia centrale da Umbri e Pelasgi.</li>
-            <li><strong>Ipotesi della provenienza gallica o transalpina (Plinio il Vecchio, <em>Naturalis Historia</em>, III, 47–49; 124):</strong> pur collocando i Liguri come stirpe antichissima tra il Varo e il Magra e distinguendoli dai Galli transalpini, Plinio registra i processi di fusione celto-ligure nella Padania occidentale, ricordando che i <em>Laevi</em> e i <em>Marici</em> (fondatori di <em>Ticinum</em>/Pavia) e i <em>Libui</em> (fondatori di <em>Vercellae</em>) discendevano dai <strong>Salluvii</strong> liguri stanziati lungo il Rodano.</li>
-          </ul>
-          <blockquote class="border-l-4 border-terracotta pl-4 py-2 bg-parchment/50 rounded-r">
-            <p class="font-serif italic text-[15px] text-ink leading-relaxed">
-              «Filisto di Siracusa afferma che il popolo passato dall’Italia in Sicilia non era né di Siculi né di Ausoni né di Elimi, ma di Liguri, guidati da Sicelo figlio di Italo...»
-            </p>
-            <footer class="text-xs font-mono text-muted mt-1">
-              — <strong>Dionigi di Alicarnasso</strong>, <em>Antichità romane</em>, I, 22, 4 (sulla testimonianza di <strong>Filisto</strong>, <em>FGrHist</em> 556 F 46).
-            </footer>
-          </blockquote>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <!-- SEZIONE 6: PLUTARCO, STRABONE E LA SINTESI ARCHEOLOGICA -->
-        <article id="fonte-plutarco" class="historical-card p-6 sm:p-8 scroll-mt-6">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-bronze mb-1">Fonte VI · Etnonimi, Diodoro Siculo, Strabone e Archeologia</div>
-          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Gli <em>Ambrones</em> di Plutarco, Strabone e l’etnogenesi storica
-          </h3>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            Un indizio prezioso sul nome che i Liguri davano a sé stessi ci è tramandato da <strong>Plutarco</strong> nella <em>Vita di Mario</em> (10, 5–6): narrando la battaglia di <em>Aquae Sextiae</em> (102 a.C.), durante la quale i contingenti liguri ausiliari dell’esercito romano si scontrarono con gli <strong>Ambroni</strong> alleati dei Teutoni, Plutarco riferisce che entrambi gli schieramenti gridarono il medesimo nome di battaglia, poiché <strong>i Liguri chiamavano sé stessi <em>Ambrones</em></strong> nella loro lingua d’origine (etnonimo che i linguisti accostano a <em>Insubres</em>, <em>Ombrikoi</em> e a toponimi fluviali). Al contrario, il nome <em>Ligyes / Ligures</em> sarebbe stato un esoetnonimo coniato dai navigatori greci o dagli Etruschi (forse per estensione dal gruppo dei <em>Libues/Ligues</em> incontrati sul delta del Rodano) e poi adottato dai Romani.
-          </p>
-          <p class="text-[14px] text-ink/90 leading-relaxed mb-3">
-            In età augustea, <strong>Diodoro Siculo</strong> (<em>Biblioteca storica</em>, IV, 20; V, 39) e <strong>Strabone</strong> (<em>Geografia</em>, II, 5, 28; IV, 6, 2–3) offrono il ritratto etnografico più completo dei Liguri: Strabone precisa che <strong>non appartengono alla stirpe dei Celti</strong> (<em>heteroethneis</em>), pur conducendo un genere di vita simile e confluendo con essi nei gruppi misti dei <em>Celtoligures</em>, mentre Diodoro esalta la loro straordinaria tempra fisica forgiata dal lavoro in una terra montuosa e pietrosa, dove uomini e donne dividono le stesse fatiche.
-          </p>
-          <p class="text-[14px] text-muted leading-relaxed">
-            Alla luce della ricerca archeologica e linguistica moderna, queste diverse tradizioni trovano una sintesi coerente: i Liguri non furono un popolo giunto improvvisamente da regioni lontane, bensì l’esito di un lungo processo di <strong>etnogenesi autoctona</strong> maturato nell’Italia nord-occidentale e nella Provenza fin dall’<strong>età del Bronzo</strong> (XVI–X secolo a.C.) all’interno di un comune sostrato protoceltico/celto-ligure, differenziatosi poi sul piano storico-culturale attraverso il dialogo privilegiato con gli <strong>Etruschi</strong> e i <strong>Greci</strong> rispetto ai Celti d’oltralpe.
-          </p>
-        </article>
-
-      </div>
-    </div>
+  <section id="presentazione" class="intro" aria-labelledby="presentazioneTitolo">
+    <h2 id="presentazioneTitolo">Antichi Liguri: l’atlante online interamente dedicato a un solo popolo</h2>
+    <p class="intro-lead">Antichi Liguri è un sito monografico: tutto ciò che contiene — mappa, cronologia, fonti, musei, ricerche genetiche — riguarda i Liguri, il popolo preromano che abitò tra Alpi, Appennino e mar Ligure, e il suo incontro con Roma.</p>
+    <p>La mappa interattiva raccoglie oltre novanta luoghi: abitati, ripostigli e musei archeologici. Si possono filtrare per popolazione (Statielli, Vagienni, Sabates, Tigulli e altre), per periodo (età del Bronzo, età del Ferro, età preromana) e per tipo di sito, oppure cercare un nome o una località. Avvicinandosi, a richiesta, compare la mappa stradale per orientarsi sul territorio.</p>
+    <ul class="intro-grid"><li class="intro-c0"><a href="origini/" data-page="origini" class="nav-link"><strong>Origini</strong><span>Esiodo, Erodoto, Strabone: cosa dicono le fonti antiche sui Liguri.</span></a></li><li class="intro-c1"><a href="tribu-territori/" data-page="tribu" class="nav-link"><strong>Tribù e territori</strong><span>Statielli, Vagienni, Sabates, Tigulli, Ingauni, Intemelii e le altre genti liguri.</span></a></li><li class="intro-c2"><a href="cronologia/" data-page="cronologia" class="nav-link"><strong>Cronologia</strong><span>Dall’età del Bronzo all’età del Ferro, fino alla romanizzazione.</span></a></li><li class="intro-c3"><a href="rotte-scambi/" data-page="rotte" class="nav-link"><strong>Rotte e scambi</strong><span>Vie d’acqua, passi e commerci tra Alpi, Appennino e Mediterraneo.</span></a></li><li class="intro-c0"><a href="riti-cultura/" data-page="riti" class="nav-link"><strong>Riti e cultura</strong><span>Necropoli, statue stele e cultura simbolica.</span></a></li><li class="intro-c1"><a href="romanizzazione/" data-page="romanizzazione" class="nav-link"><strong>Romanizzazione</strong><span>Guerre liguri, strade consolari e colonie romane.</span></a></li><li class="intro-c2"><a href="musei-itinerari/" data-page="musei" class="nav-link"><strong>Musei e itinerari</strong><span>Dove vedere reperti, stele e collezioni.</span></a></li><li class="intro-c3"><a href="tracce-genetiche/" data-page="genetica" class="nav-link"><strong>Tracce genetiche</strong><span>La geografia dei geni nelle ricerche di Cavalli-Sforza e Piazza.</span></a></li></ul>
   </section>
+  <section id="pageOrigini" aria-labelledby="originiHeading" class="hidden flex-1 bg-paper" data-src="origini/"></section>
 
   <!-- ==================== PAGINA 2: TRIBÙ & TERRITORI ==================== -->
-  <section id="pageTribu" aria-labelledby="tribuHeading" class="hidden flex-1 bg-paper">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-10">
-      <header class="border-b border-rule pb-7 mb-8">
-        <div class="text-[11px] font-mono uppercase tracking-widest text-terracotta mb-2">
-          Tavola II · Genti Liguri, Corridoi Fluviali e Confini
-        </div>
-        <h2 id="tribuHeading" class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-tight">
-          Tribù liguri e geografia dei territori
-        </h2>
-        <p class="font-serif italic text-lg sm:text-xl text-muted mt-3 leading-relaxed">
-          Dal Ponente costiero alle alte valli cuneesi e monferrine fino ai passi appenninici: il mosaico etnico-territoriale delle genti liguri, tra caratteri identitari, reti di scambio ed economie locali.
-        </p>
-        <div class="mt-4 pt-4 border-t border-rule/70 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-muted">
-          <span>Classificazione storico-geografica integrata con i luoghi censiti nel regesto</span>
-          <a href="#atlas" data-page="atlas" class="nav-link text-terracotta underline underline-offset-4 hover:text-ink cursor-pointer">
-            Apri la mappa completa (Atlas) &rarr;
-          </a>
-        </div>
-      </header>
-
-
-      <figure class="historical-card p-4 sm:p-6 mb-8">
-        <img src="mappestatiche/mappa_tribu.webp" alt="Cartina della distribuzione geografica delle tribù liguri tra costa tirrenica, Alpi Marittime e Cozie, Piemonte meridionale e Appennino" loading="lazy" class="w-full max-w-2xl mx-auto rounded border border-rule shadow-sm" />
-        <figcaption class="text-xs font-serif italic text-muted text-center mt-3 leading-relaxed">
-          Distribuzione geografica delle principali tribù dei <strong>Liguri</strong> tra costa tirrenica, arco alpino sud-occidentale e dorsale appenninica: dagli <em>Intemelii</em>, <em>Ingauni</em> e <em>Sabazi</em> lungo la riviera di Ponente ai <em>Genuati</em> e ai <em>Veleiati</em> sul versante marittimo e appenninico, fino agli <em>Epanteri Montani</em>, ai <em>Bagienni</em>, agli <em>Statielli</em> e ai <em>Taurini</em> tra le valli del Tanaro, della Bormida, dello Scrivia e l’alta pianura piemontese.
-        </figcaption>
-      </figure>
-
-      <!-- Le Tribù Liguri -->
-      <div>
-        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-3 mb-6">
-          <div>
-            <span class="text-[10px] font-mono uppercase tracking-widest text-terracotta block mb-1">Atlante Etnico-Territoriale</span>
-            <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink">Le Tribù dei Liguri</h3>
-          </div>
-          <span class="text-xs font-mono text-muted">11 compagini e gruppi territoriali tra costa, Alpi e Appennino</span>
-        </div>
-        <div id="tribuLiguriGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
-      </div>
-
-      <!-- Capitolo: Tribù liguri della Francia sud-orientale -->
-      <div class="mt-10">
-        <article class="historical-card p-6 sm:p-8">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-terracotta mb-2">
-            Capitolo · Versante Provenzale e Alpino Sud-Occidentale
-          </div>
-          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-4">
-            Le tribù liguri della Francia sud-orientale: gruppi e tratti distintivi
-          </h3>
-          <div class="space-y-4 text-sm text-ink/90 leading-relaxed">
-            <div>
-              <h4 class="font-serif text-lg font-medium text-ink mb-1">
-                1. Gruppo costiero e retrocostiero (Oxibili, Deciates, Vediantii)
-              </h4>
-              <p class="mb-1">
-                <strong>Chi sono:</strong> <strong>Oxibili</strong> (costa tra Cannes, Théoule-sur-Mer e massiccio dell’Esterel), <strong>Deciates</strong> (area di Antibes, Vallauris e dintorni) e <strong>Vediantii</strong> (Nizza e altura fortificata di <em>Cemenelum</em>/Cimiez).
-              </p>
-              <p>
-                <strong>Cosa li distingue:</strong> sono i più esposti al mare, ai contatti commerciali e alle frizioni con <em>Massalia</em> e Roma (come gli scontri del 155–154 a.C. legati alla costa provenzale/antibese e all’intervento del console Quinto Opimio), mentre i <strong>Vediantii</strong> uniscono alla proiezione verso il litorale di Nizza il presidio d’altura di <em>Cemenelum</em>, poi centro amministrativo provinciale.
-              </p>
-            </div>
-
-            <div class="pt-3 border-t border-rule/70">
-              <h4 class="font-serif text-lg font-medium text-ink mb-1">
-                2. Gruppo prealpino e collinare (Nerusii, Suetrii)
-              </h4>
-              <p class="mb-1">
-                <strong>Chi sono:</strong> <strong>Nerusii</strong> (entroterra collinare e montuoso di Vence/<em>Vintium</em>) e <strong>Suetrii</strong> (entroterra montuoso a nord di Draguignan).
-              </p>
-              <p>
-                <strong>Cosa li distingue:</strong> rispetto alla fascia costiera occupano rilievi interni e prealpini della Provenza orientale e dell’area nizzarda, con un profilo più legato al controllo dell’entroterra e ai raccordi tra bacini interni e costa, pur rientrando nel novero delle genti alpine e liguri censite da Roma.
-              </p>
-            </div>
-
-            <div class="pt-3 border-t border-rule/70">
-              <h4 class="font-serif text-lg font-medium text-ink mb-1">
-                3. Gruppo delle valli alpine (Vesubiani, Esubiani, Eguituri, Oratelli)
-              </h4>
-              <p class="mb-1">
-                <strong>Chi sono:</strong> <strong>Vesubiani</strong> (valle della Vésubie), <strong>Esubiani</strong> (valle dell’Ubaye), <strong>Eguituri</strong> (valle del Var) ed <strong>Oratelli</strong> (valle della Roya e della Bevera).
-              </p>
-              <p>
-                <strong>Cosa li distingue:</strong> sono le compagini più legate ai corridoi fluviali e ai passaggi montani delle Alpi sud-occidentali: gli <strong>Esubiani</strong> presiedono un’alta valle alpina (Ubaye) rivolta verso i valichi d’alta quota e il versante piemontese; <strong>Vesubiani</strong> ed <strong>Eguituri</strong> si articolano lungo l’asse del Var e del suo affluente Vésubie tra rilievi alpini e sbocco verso la costa; gli <strong>Oratelli</strong> controllano il corridoio Roya–Bevera, cerniera diretta tra l’entroterra ligure/intemelio e le Alpi Marittime.
-              </p>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
+  <section id="pageTribu" aria-labelledby="tribuHeading" class="hidden flex-1 bg-paper" data-src="tribu-territori/"></section>
 
   <!-- ==================== PAGINA 3: CRONOLOGIA ==================== -->
-  <section id="pageCronologia" aria-labelledby="cronologiaHeading" class="hidden flex-1 bg-paper">
-    <div class="max-w-5xl mx-auto px-4 sm:px-8 py-10">
-      <header class="border-b border-rule pb-7 mb-8">
-        <div class="text-[11px] font-mono uppercase tracking-widest text-bronze mb-2">
-          Tavola III · Orizzonti Culturali e Trasformazioni Storiche
-        </div>
-        <h2 id="cronologiaHeading" class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-tight">
-          Cronologia: dall’età del Bronzo all’incontro con Roma
-        </h2>
-        <p class="font-serif italic text-lg sm:text-xl text-muted mt-3 leading-relaxed">
-          Una lettura diacronica delle fasi protostoriche, preromane e romane che attraversano i siti liguri, gli empori mediterranei e i poli del territorio.
-        </p>
-      </header>
-
-      <div class="space-y-6">
-        <article class="historical-card p-6 sm:p-8">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="text-[11px] font-mono uppercase tracking-widest text-bronze">Fase I · XVI – X secolo a.C.</span>
-            <button type="button" onclick="filtraDaSezione('bronzo')" class="text-xs font-mono text-terracotta underline underline-offset-4 hover:text-ink">
-              Filtra Bronzo su mappa &rarr;
-            </button>
-          </div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Età del Bronzo: radicamento territoriale, ripostigli e facies locali
-          </h2>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            Tra Bronzo Medio e Bronzo Recente/Finale si consolidano forme insediative e metallurgiche riconoscibili tra Piemonte meridionale, Liguria e margini appenninici, con orizzonti come la <em>facies</em> Alba–Solero–Sant’Antonino di Perti e i ripostigli del Bronzo finale.
-          </p>
-          <p class="text-[14px] text-muted leading-relaxed">
-            In questa fase maturano reti di circolazione dei metalli, economie agro-pastorali e le prime premesse di siti costieri e interni (come Genova, Savona, Perti o i contesti cuneesi e valbormidesi).
-          </p>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <article class="historical-card p-6 sm:p-8">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="text-[11px] font-mono uppercase tracking-widest text-terracotta">Fase II · IX – V secolo a.C.</span>
-            <button type="button" onclick="filtraDaSezione('ferro')" class="text-xs font-mono text-terracotta underline underline-offset-4 hover:text-ink">
-              Filtra età del Ferro su mappa &rarr;
-            </button>
-          </div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Prima e media età del Ferro: oppida, scali fluviali ed empori
-          </h2>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            Con l’età del Ferro si strutturano gerarchie insediative più nette, necropoli con armamento e corredi di prestigio, statue-stele e collegamenti intensi tra la costa tirrenica e la Pianura Padana.
-          </p>
-          <p class="text-[14px] text-muted leading-relaxed">
-            Genova (<em>Genua</em>) assume un ruolo emporiale di primo piano in dialogo con il mondo etrusco, greco e padano, mentre scali fluviali interni come <em>Villa del Foro</em> lungo il Tanaro e nuclei come <em>Tortona</em> mettono in comunicazione vallate, passi e pianura.
-          </p>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <article class="historical-card p-6 sm:p-8">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="text-[11px] font-mono uppercase tracking-widest text-maritime">Fase III · IV – I secolo a.C. e Età Romana</span>
-            <button type="button" onclick="filtraDaSezione('romano')" class="text-xs font-mono text-terracotta underline underline-offset-4 hover:text-ink">
-              Filtra fase romana su mappa &rarr;
-            </button>
-          </div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Seconda età del Ferro, guerre liguri, viabilità consolare e romanizzazione
-          </h2>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            Tra IV e II secolo a.C. i rapporti con i Celti padani, i conflitti e i trattati con Roma e l’apertura delle grandi arterie viarie trasformano profondamente l’assetto politico e insediativo dell’area.
-          </p>
-          <p class="text-[14px] text-muted leading-relaxed">
-            Centri come <em>Aquae Statiellae</em>, <em>Dertona</em>, <em>Libarna</em>, <em>Pollentia</em> e le aree funerarie tardo-prerommiane (come <em>Montabone</em>, <em>Casal Cermelli</em> o <em>Centallo</em>) testimoniano il passaggio da comunità indigene autonome a un tessuto urbano e rurale integrato nel mondo romano.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
+  <section id="pageCronologia" aria-labelledby="cronologiaHeading" class="hidden flex-1 bg-paper" data-src="cronologia/"></section>
 
   <!-- ==================== PAGINA 4: ROTTE & SCAMBI ==================== -->
-  <section id="pageRotte" aria-labelledby="rotteHeading" class="hidden flex-1 bg-paper">
-    <div class="max-w-5xl mx-auto px-4 sm:px-8 py-10">
-      <header class="border-b border-rule pb-7 mb-8">
-        <div class="text-[11px] font-mono uppercase tracking-widest text-maritime mb-2">
-          Tavola IV · Vie d’Acqua, Valichi Appenninici e Scambi Mediterranei
-        </div>
-        <h2 id="rotteHeading" class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-tight">
-          Rotte e scambi: i Liguri tra Etruschi, Celti e Greci
-        </h2>
-        <p class="font-serif italic text-lg sm:text-xl text-muted mt-3 leading-relaxed">
-          Cerniera strategica tra il Tirreno e la Pianura Padana: dall’emporio etrusco di Genua alle vie dei metalli, ai contatti con Golasecca e Milano, fino alle guerre mediterranee e al mercenariato.
-        </p>
-      </header>
-
-      <figure class="historical-card p-4 sm:p-6 mb-8">
-        <img src="mappestatiche/mappa_popolazioni.webp" alt="Cartina delle popolazioni dell'Italia nord-occidentale preromana: Liguri, Celti, Etruschi e Greci" loading="lazy" class="w-full max-w-2xl mx-auto rounded border border-rule shadow-sm" />
-        <figcaption class="text-xs font-serif italic text-muted text-center mt-3 leading-relaxed">
-          Quadro geopolitico dell’Italia nord-occidentale preromana: l’areale dei <strong>Liguri</strong> attraversato dai corridoi fluviali del <em>Tanaro</em>, della <em>Bormida</em> e dello <em>Scrivia</em> tra l’emporio costiero di <em>Genua</em>, l’area <strong>celtica</strong> di <em>Golasecca</em> e <em>Milano</em>, l’espansione <strong>etrusca</strong> a sud-est e le colonie <strong>greche</strong> di <em>Nikaia</em> e <em>Antipolis</em> a ponente.
-        </figcaption>
-      </figure>
-
-      <div class="space-y-6">
-        <article class="historical-card p-6 sm:p-8">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-maritime mb-1">Capitolo I · Empori, Valichi e Risorse Minerarie</div>
-          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            L’emporio etrusco di Genua, i corridoi fluviali e le vie dei metalli
-          </h3>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            Nel sistema dei traffici preromani dell’Italia nord-occidentale, il territorio ligure funge da cerniera fondamentale tra il Mediterraneo e la Pianura Padana. A partire dalla fine del VII e dagli inizi del VI secolo a.C., la componente etrusca attiva l’emporio marittimo di <strong>Genua</strong> (dal celto-ligure <em>genaua</em>, «imboccatura», presso l’ansa del Bisagno), gestito da grandi famiglie etrusche più come scalo commerciale aperto che come vera colonia.
-          </p>
-          <p class="text-[14px] text-ink/90 leading-relaxed mb-3">
-            Dall’emporio genuate — e parallelamente dalla via orientale della foce del <strong>Magra</strong> (navigabile fino ad Aulla per poi valicare verso le valli del Taro e dell’Enza) — le merci mediterranee (ceramica etrusco-corinzia, vasetti per unguenti, coppe ioniche, bucchero ceretano e anfore vinarie) risalgono i valichi appenninici lungo due grandi assi fluviali:
-          </p>
-          <ul class="list-disc pl-5 space-y-2 text-[14px] text-ink/90 leading-relaxed mb-3">
-            <li><strong>La via dello Scrivia:</strong> presidiata dall’avamposto arroccato di <em>Serravalle Scrivia</em> e dall’<em>oppidum</em> di <em>Tortona</em> (<em>Dertona</em>, centro dei Dectunini), testa di ponte più diretta verso la pianura e l’asse milanese.</li>
-            <li><strong>Il bacino di Tanaro, Belbo e Bormida:</strong> il corso del <em>Tanaro</em> costituisce fin dall’età del Bronzo e della prima età del Ferro il principale corridoio verso il Piemonte meridionale e il Cuneese. Alla confluenza tra Tanaro, Belbo e Bormida sorge <em>Villa del Foro</em>, scalo fluviale stagionale (<em>gateway</em>) attivo tra la metà del VI e la metà del V secolo a.C., dove gli Statielli mediano gli scambi fornendo lana, derrate, manodopera e produzioni locali.</li>
-          </ul>
-          <p class="text-[14px] text-muted leading-relaxed">
-            In senso inverso, lungo queste stesse aste fluviali — in particolare lungo le vie del <strong>Tanaro</strong> e della <strong>Bormida</strong>, come attestano i grandi ripostigli metallurgici di <em>Chiusa di Pesio</em> e <em>Cairo Montenotte</em> (circa 40 kg di bronzo) — scendevano verso i centri etruschi (prima verso <em>Felsina</em>/Bologna tra IX e VIII secolo a.C., poi verso gli empori tirrenici come <em>Caere</em> e <em>Populonia</em>) le <strong>materie prime minerarie delle Alpi occidentali</strong>: soprattutto il rame estratto nelle vallate del Cuneese, del Torinese e nelle Alpi Marittime (come a Saint-Véran) e l’oro della falda piemontese.
-          </p>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <article class="historical-card p-6 sm:p-8">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-bronze mb-1">Capitolo II · Il Mondo Celtico Cisalpino</div>
-          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            I Celti della Cultura di Golasecca e l’ascesa di Milano
-          </h3>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            A nord del Po, le rotte commerciali provenienti dalla costa ligure e dall’Etruria incontrano il mondo celtico stanziale della <strong>Cultura di Golasecca</strong> (insediata tra Ticino, Verbano e Lombardia occidentale, con centri-portale come <em>Castelletto Ticino</em> e <em>Golasecca</em>), affine ai Liguri per lingua e radici dell’età del Bronzo. I Liguri dell’Oltrepò pavese, del Piacentino e del Tortonese gravitano fortemente verso la metallurgia golasecchiana, mentre i centri golasecchiani importano buccheri ceretani e anfore vinarie risalendo le vie d’acqua padane e liguri.
-          </p>
-          <p class="text-[14px] text-muted leading-relaxed">
-            Intorno alla metà del V secolo a.C., il peggioramento climatico con piene e alluvioni lungo Ticino e Tanaro (che manda in crisi scali di pianura come Castelletto Ticino e Villa del Foro) e i primi movimenti di gruppi celtici determinano un riassetto territoriale. Emerge il polo protourbano di <strong>Mediolanum</strong> (Milano), centro degli <strong>Insubri</strong>, che diventa il nuovo terminale settentrionale dell’asse commerciale proveniente da Genova attraverso la Valle Scrivia e Tortona. Anche dopo le invasioni galliche del IV secolo a.C., gli scambi tra Milano e i Liguri interni restano vitali, come mostra la ceramica dipinta insubre rinvenuta ad <em>Acqui Terme</em> lungo la direttrice verso Savona.
-          </p>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <article class="historical-card p-6 sm:p-8">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-terracotta mb-1">Capitolo III · L’Influenza Etrusca</div>
-          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Acculturazione delle élite liguri: scrittura, costumi e modelli sociali
-          </h3>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            Oltre a fondare e animare lo scalo di Genova, gli Etruschi esercitano un’influenza culturale e politica decisiva nel plasmare l’identità delle aristocrazie liguri, distinguendole dal resto del mondo celtico. Fin dall’VIII secolo a.C. i capi locali ricevono dalle élite bolognesi e tirreniche doni cerimoniali di prestigio (<em>keimelia</em>), come l’<strong>elmo crestato villanoviano</strong> deposto nel letto del Tanaro presso Asti o il coltello bolognese della Grotta del Bandito di Roaschia.
-          </p>
-          <p class="text-[14px] text-muted leading-relaxed">
-            Tra VI e V secolo a.C., lungo le vie appenniniche e fino al Cuneese, si diffondono l’alfabeto etrusco e l’onomastica bimembre etruschizzata — documentata sulle stele funerarie di <em>Busca</em>, <em>Mombasiglio</em>, <em>Passo Cento Croci</em> e nella Lunigiana a <em>Bigliolo</em> e <em>Filetto</em> — insieme a pratiche conviviali e sociali tipicamente etrusche, come il <strong>gioco dei dadi</strong> attestato a Villa del Foro e Castello di Annone.
-          </p>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <article class="historical-card p-6 sm:p-8">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-maritime mb-1">Capitolo IV · I Greci nel Tirreno e le Invasioni Galliche</div>
-          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Massalia, Siracusa e la strategia anti-etrusca dietro la discesa dei Celti
-          </h3>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            Lo scenario geopolitico cambia radicalmente per l’iniziativa delle potenze <strong>greche</strong> nel Mediterraneo occidentale: da un lato la colonia focese di <strong>Massalia</strong> (Marsiglia), in competizione commerciale lungo le coste provenzali e liguri, e dall’altro <strong>Siracusa</strong>, protagonista nello scontro navale contro gli Etruschi. Dopo le battaglie del Mare Sardo (540 a.C.) e di Cuma (474 a.C.) e le incursioni siracusane all’isola d’Elba (453-452 a.C.), l’egemonia marittima etrusca nell’alto Tirreno si indebolisce.
-          </p>
-          <p class="text-[14px] text-muted leading-relaxed">
-            Lungo la Liguria di Ponente, Massalia rompe i precedenti equilibri espandendosi con le fondazioni coloniali di <strong>Antipolis</strong> (Antibes, inizi IV secolo a.C.) e <strong>Nikaia</strong> (Nizza, III secolo a.C.). Allo stesso tempo, all’inizio del IV secolo a.C., le potenze greche (Siracusa e Massalia) favoriscono politicamente e finanziariamente la <strong>discesa militare dei Galli</strong> (Boi, Senoni, Lingoni) nella Pianura Padana proprio in funzione anti-etrusca, scardinando il sistema urbano dell’Etruria Padana e spingendo molte comunità liguri dell’interno ad abbandonare la pianura per arroccarsi nei <em>castellari</em> d’altura.
-          </p>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <article class="historical-card p-6 sm:p-8">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-bronze mb-1">Capitolo V · Sfera Bellica, Fenici e Panoplia Celtica</div>
-          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Il mercenariato presso i Fenici-Cartaginesi e le armature di tipo celtico
-          </h3>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            Inseriti negli equilibri mediterranei al fianco dei <strong>Fenici-Cartaginesi</strong> (tradizionali alleati degli Etruschi in funzione anti-greca fin dalla battaglia di Alalia/Mare Sardo), numerosi contingenti di guerrieri liguri intraprendono l’attività del <strong>mercenariato</strong>. Le fonti storiche (tra cui Polibio e Diodoro Siculo) attestano che i Liguri — a partire dagli <em>Elysici</em> della fascia costiera fino ai gruppi dell’entroterra reclutati attraverso gli scali occidentali come <strong>Savona</strong> (<em>Savo</em>), Albenga e Ventimiglia — combattono regolarmente negli eserciti punici in Sicilia (già ad <em>Himera</em> nel 480 a.C. e poi ad <em>Agrigento</em> nel 262 a.C.) e in Africa, dove partecipano anche alla rivolta dei mercenari dopo la prima guerra punica, lasciando tracce archeologiche di monetazione siceliota e punica lungo le valli liguri e piemontesi.
-          </p>
-          <p class="text-[14px] text-muted leading-relaxed">
-            Proprio la pratica del mercenariato e la stretta contiguità con i Celti trasformeranno profondamente l’equipaggiamento militare ligure. Se tra V e IV secolo a.C. si diffondono ancora elmi di derivazione etrusca (come l’elmo in bronzo a calotta fusa tipo <em>Cuneo</em>, raffigurato anche sulla stele di Lerici), i guerrieri liguri abbandonano progressivamente gli armamenti standardizzati di tipo oplitico-urbano per adottare una <strong>panoplia quasi identica a quella celtica e celtiberica</strong>: lunghi <strong>scudi ovali di tipo antico La Tène</strong> con umbone metallico (attestati precocemente nei contesti dei mercenari in Sicilia), <strong>spade lunghe in ferro</strong> o con pomo ad antenne atrofizzate (come sulla stele di Lerici), punte di lancia in ferro e cinturoni con placche metalliche a otto (documentati nelle sepolture armate di <em>Libarna</em> e <em>Rocca Grimalda</em>), al punto da indurre gli autori antichi a coniare per queste popolazioni l’etnonimo misto di <em>Celtoligures</em>.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
+  <section id="pageRotte" aria-labelledby="rotteHeading" class="hidden flex-1 bg-paper" data-src="rotte-scambi/"></section>
 
   <!-- ==================== PAGINA: RITI & CULTURA ==================== -->
-  <section id="pageRiti" aria-labelledby="ritiHeading" class="hidden flex-1 bg-paper">
-    <div class="max-w-5xl mx-auto px-4 sm:px-8 py-10">
-      <header class="border-b border-rule pb-7 mb-8">
-        <div class="text-[11px] font-mono uppercase tracking-widest text-terracotta mb-2">
-          Tavola · Pratiche Funerarie, Sacralità e Cultura Simbolica
-        </div>
-        <h2 id="ritiHeading" class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-tight">
-          Riti, necropoli e cultura simbolica nel mondo ligure
-        </h2>
-        <p class="font-serif italic text-lg sm:text-xl text-muted mt-3 leading-relaxed">
-          Dalle incinerazioni a pozzetto alle stele scolpite, dai corredi con armi o ornamenti alle offerte rituali: come si manifestavano identità e memoria nelle comunità preromane.
-        </p>
-      </header>
-
-      <div class="space-y-6">
-        <article class="historical-card p-6 sm:p-8">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-terracotta mb-1">Rituale Funerario · Incinerazione e Pozzetti</div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Le necropoli a cremazione: Chiavari, Montabone, Casal Cermelli e Centallo
-          </h2>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            Nel mondo ligure tra età del Bronzo/Ferro e fase tardo-preromanica prevale il rito dell’incinerazione, spesso in pozzetti scavati nel terreno o protetti da ciottoli, lastre o laterizi, talvolta raggruppati in nuclei familiari o sotto piccoli tumuli e recinti.
-          </p>
-          <p class="text-[14px] text-muted leading-relaxed">
-            A <em>Montabone</em>, <em>Casal Cermelli</em>, <em>Centallo</em>, <em>Rocca Grimalda</em> e <em>Narzole</em> i corredi affiancano vasi cinerari, ciotole-coperchio, fibule, borchie/placche a otto, boccali potori e oggetti di prestigio o di uso quotidiano, mostrando la tenuta di tradizioni rituali locali anche in piena fase di contatto con Roma.
-          </p>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <article class="historical-card p-6 sm:p-8">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-bronze mb-1">Monumentalità &amp; Segnacoli</div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Statue-stele, ciottoli iscritti e identità del territorio
-          </h2>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            Lungo i crinali, i fiumi e le aree di confine tra Liguria, Lunigiana e Piemonte compaiono monumenti e segnacoli — dalle statue-stele lunigianesi alle stele preromane come quella di <em>Centallo</em> o al ciottolo con iscrizione etrusca di <em>Busca</em> — che legano la memoria collettiva allo spazio vissuto.
-          </p>
-          <p class="text-[14px] text-muted leading-relaxed">
-            L’adozione o l’adattamento di grafie, motivi decorativi e formule onomastiche documenta una cultura aperta agli scambi ma capace di rielaborare i modelli in chiave locale.
-          </p>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <article class="historical-card p-6 sm:p-8">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-maritime mb-1">Banchetto, Offerte &amp; Quotidiano</div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Bevande fermentate, vasellame potorio e pratiche sociali
-          </h2>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            I contesti funerari e abitativi restituiscono coppe, boccali con tracce di impeciatura resinosa, scodelle e vasi legati al consumo di bevande e alle offerte alimentari, insieme a resti di cereali, legumi e ghiande.
-          </p>
-          <p class="text-[14px] text-muted leading-relaxed">
-            Questi indicatori permettono di ricostruire non solo le tecniche artigianali e agricole, ma anche i codici di ospitalità, status e appartenenza comunitaria.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
+  <section id="pageRiti" aria-labelledby="ritiHeading" class="hidden flex-1 bg-paper" data-src="riti-cultura/"></section>
 
   <!-- ==================== PAGINA: ROMANIZZAZIONE ==================== -->
-  <section id="pageRomanizzazione" aria-labelledby="romanizzazioneHeading" class="hidden flex-1 bg-paper">
-    <div class="max-w-5xl mx-auto px-4 sm:px-8 py-10">
-      <header class="border-b border-rule pb-7 mb-8">
-        <div class="text-[11px] font-mono uppercase tracking-widest text-maritime mb-2">
-          Tavola VI · Guerre Liguri, Seconda Guerra Punica e Romanizzazione
-        </div>
-        <h2 id="romanizzazioneHeading" class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-tight">
-          L’incontro con Roma: guerre liguri, Annibale e romanizzazione
-        </h2>
-        <p class="font-serif italic text-lg sm:text-xl text-muted mt-3 leading-relaxed">
-          Oltre ottant’anni di guerre aspre tra montagne e valichi, le fratture diplomatiche durante la discesa di Annibale, la deportazione di massa degli Apuani nel Sannio/Abruzzo e il ritratto dei Liguri nelle fonti latine.
-        </p>
-      </header>
-
-      <div class="space-y-6">
-        <article class="historical-card p-6 sm:p-8">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-terracotta mb-1">238 – 14 a.C. · Le Principali Battaglie</div>
-          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Cronologia delle guerre romano-liguri e degli scontri decisivi
-          </h3>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-4">
-            A differenza delle rapide campagne campali in pianura, la sottomissione della Liguria impegnò le legioni romane per oltre due secoli in una logorante guerra di montagna, fatta di imboscate nei passi appenninici, assedi ai <em>castellari</em> e campagne annuali dei consoli:
-          </p>
-          <ul class="list-disc pl-5 space-y-2.5 text-[14px] text-ink/90 leading-relaxed">
-            <li><strong>238–233 a.C. – L’apertura del fronte ligure:</strong> il console <em>Tiberio Sempronio Gracco</em> inaugura nel 238 a.C. le ostilità contro i Liguri (colpevoli anche di aver fornito mercenari a Cartagine nella prima guerra punica), seguito dalle campagne di <em>Publio Cornelio Lentulo Caudino</em> (236 a.C.) e <em>Quinto Fabio Massimo</em> (233 a.C.) contro gli Apuani tra Pisa e l’Appennino.</li>
-            <li><strong>222 a.C. – Battaglia di <em>Clastidium</em> (Casteggio):</strong> la vittoria romana sui Galli Insubri e sui loro alleati apre la via alla fondazione delle colonie latine di <em>Placentia</em> (Piacenza) e <em>Cremona</em> (218 a.C.), stringendo l’entroterra ligure in una tenaglia strategica.</li>
-            <li><strong>193–185 a.C. – L’assedio di <em>Pisa</em> e la disfatta del <em>Saltus Marcius</em> (186 a.C.):</strong> dopo la seconda guerra punica, i Liguri Apuani e Friniati assediano ripetutamente <em>Pisa</em> e saccheggiano il territorio di <em>Mutina</em> (Modena) e Bologna. Nel 186 a.C. il console <em>Quinto Marcio Filippo</em> viene attirato in un’imboscata nelle gole appenniniche (<em>Saltus Marcius</em>), perdendo circa 4.000 legionari e tre insegne militari.</li>
-            <li><strong>181 a.C. – L’assedio al campo di <em>Lucio Emilio Paolo</em>:</strong> accerchiato nel proprio accampamento fortificato dai Liguri Ingauni, il proconsole Emilio Paolo riesce a spezzare l’assedio con una sortita improvvisa, infliggendo oltre 15.000 perdite agli assalitori e ottenendo la resa della flotta piratica ingauna.</li>
-            <li><strong>173–172 a.C. – La battaglia di <em>Carystum</em> e il caso degli Statielli:</strong> il console <em>Marco Popilio Lenate</em> attacca senza provocazione i Liguri Statielli presso l’<em>oppidum</em> di <em>Carystum</em>; nonostante la resa (<em>deditio</em>), rade al suolo la città e vende la popolazione come schiava, suscitando l’intervento riparatore del Senato romano.</li>
-            <li><strong>125–14 a.C. – Le campagne sulle Alpi Marittime:</strong> le ultime operazioni di <em>Marco Fulvio Flacco</em> e <em>Gaio Sestio Calvino</em> (125–122 a.C.) fino alla sottomissione definitiva dei Liguri Comati e Capillati in età augustea (14 a.C., celebrata nel Trofeo delle Alpi a La Turbie) chiudono il conflitto.</li>
-          </ul>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <article class="historical-card p-6 sm:p-8">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-maritime mb-1">218 – 201 a.C. · La Discesa di Annibale</div>
-          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Lo spaccato delle alleanze liguri nella seconda guerra punica
-          </h3>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-4">
-            L’arrivo di Annibale in Italia nel 218 a.C. e lo sbarco successivo del fratello <strong>Magone</strong> nel 205 a.C. spaccano profondamente il mosaico delle tribù liguri, determinando destini opposti al momento della riconquista romana:
-          </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div class="border border-rule bg-paper-dark/50 p-4 rounded">
-              <div class="text-xs font-mono uppercase tracking-wider text-maritime font-semibold mb-1.5">Fronte Filo-Romano</div>
-              <ul class="list-disc pl-4 space-y-1.5 text-[13.5px] text-ink/90 leading-relaxed">
-                <li><strong>Genua (Genova):</strong> legata a Roma da un <em>foedus aequum</em> (circa 240 a.C.) e allineata all’alleata Massalia, resta il principale porto logistico romano nell’alto Tirreno; per questa fedeltà viene rasa al suolo da Magone nel 205 a.C. e ricostruita da Roma nel 203 a.C.</li>
-                <li><strong>Dectunini (area di Tortona):</strong> stretti alleati dei Genuati, mantengono la fedeltà a Roma lungo l’asse della Valle Scrivia.</li>
-                <li><strong>Bagienni (Cuneese):</strong> schierati con Roma (combatterono persino al fianco dei Romani a <em>Canne</em> nel 216 a.C., come ricorda Silio Italico), beneficiando poi di una romanizzazione graduale e non traumatica.</li>
-              </ul>
-            </div>
-            <div class="border border-rule bg-paper-dark/50 p-4 rounded">
-              <div class="text-xs font-mono uppercase tracking-wider text-terracotta font-semibold mb-1.5">Fronte Filo-Cartaginese</div>
-              <ul class="list-disc pl-4 space-y-1.5 text-[13.5px] text-ink/90 leading-relaxed">
-                <li><strong>Savo (Savona) e Sabates:</strong> offrono il proprio porto come base navale e centro di reclutamento mercenario a Magone nel 205 a.C., partecipando all’attacco contro Genova.</li>
-                <li><strong>Ingauni (Ponente):</strong> inizialmente alleati di Magone, negoziarono poi tempestivamente un <em>foedus</em> con Roma nel 201 a.C. per proteggere la rotta costiera verso Marsiglia.</li>
-                <li><strong>Statielli, Bagienni Montani e Apuani:</strong> appoggiano le operazioni puniche o proseguono le scorrerie contro gli alleati di Roma dopo il 201 a.C., esponendosi alle dure campagne punitive romane del II secolo a.C.</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <article class="historical-card p-6 sm:p-8">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-bronze mb-1">180 – 179 a.C. · Ingegneria Demografica Romana</div>
-          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            La deportazione di massa degli Apuani nel Sannio e in Abruzzo
-          </h3>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
-            Di fronte all’impossibilità di pacificare stabilmente i versanti impervi delle Alpi Apuane e dell’Appennino tosco-ligure, nel <strong>180 a.C.</strong> i proconsoli <em>Publio Cornelio Cetego</em> e <em>Marco Bebio Tamfilo</em> attuarono una delle più imponenti operazioni di deportazione forzata della storia repubblicana. Presi di sorpresa e costretti alla resa senza combattere, circa <strong>40.000 Liguri Apuani</strong> di condizione libera, insieme a donne e bambini (<em>cum feminis puerisque</em>) e alle loro masserizie, furono trasferiti a spese dell’erario pubblico nell’Italia centro-meridionale, nell’<strong>Ager Taurasinus</strong> (tra il Sannio beneventano e le aree interne verso l’Abruzzo, spopolate dopo la guerra annibalica), seguiti l’anno successivo da altri 7.000 deportati trasferiti dal console <em>Quinto Fulvio Flacco</em>.
-          </p>
-          <p class="text-[14px] text-muted leading-relaxed">
-            L’operazione seguiva un vero e proprio <strong>modello coloniale</strong>: ai deportati furono assegnati lotti di terra pubblica e un contributo economico per avviare l’agricoltura, trasformando guerrieri indomiti in coloni stanziali noti alle fonti imperiali come <em>Ligures Baebiani</em> e <em>Ligures Corneliani</em>, mentre sul confine ligure venivano dedotte le colonie romane di <em>Luca</em> (Lucca) e <em>Luna</em> (Luni, 177 a.C.).
-          </p>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <article class="historical-card p-6 sm:p-8">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-terracotta mb-1">Storiografia &amp; Immaginario · Le Fonti Latine</div>
-          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Il ritratto dei Liguri nelle fonti romane
-          </h3>
-          <p class="text-[14px] text-ink/90 leading-relaxed mb-4">
-            L’incontro con una società priva di città e di re, organizzata per villaggi d’altura (<em>castella vicosque</em>) e abituata a un territorio aspro, alimentò negli scrittori latini un duplice ritratto: da un lato l’ammirazione per la resistenza fisica e la sobrietà, dall’altro lo stereotipo dell’avversario imprendibile e sfuggente.
-          </p>
-          <div class="space-y-4">
-            <blockquote class="border-l-4 border-terracotta pl-4 py-1 bg-paper-dark/40 rounded-r">
-              <p class="font-serif italic text-[15px] text-ink leading-relaxed">
-                «Il Ligure avvezzo alle fatiche e alle privazioni (<em>adsuetumque malo Ligurem</em>)...»
-              </p>
-              <footer class="text-xs font-mono text-muted mt-1">
-                — <strong>Virgilio</strong>, <em>Georgiche</em>, II, 168 (che esalta la tempra indomita dei Liguri forgiata da una terra montuosa e severa)
-              </footer>
-            </blockquote>
-
-            <blockquote class="border-l-4 border-maritime pl-4 py-1 bg-paper-dark/40 rounded-r">
-              <p class="font-serif italic text-[15px] text-ink leading-relaxed">
-                «I Liguri, protetti dalle asperità dei luoghi, erano più difficili da scovare che da vincere (<em>inventu maiores quam vincendo fuere</em>)...»
-              </p>
-              <footer class="text-xs font-mono text-muted mt-1">
-                — <strong>Floro</strong>, <em>Epitome</em>, I, 19 (sulla tattica di guerriglia ligure tra gole appenniniche e rifugi montani)
-              </footer>
-            </blockquote>
-
-            <blockquote class="border-l-4 border-bronze pl-4 py-1 bg-paper-dark/40 rounded-r">
-              <p class="font-serif italic text-[15px] text-ink leading-relaxed">
-                «Un nemico nato apposta per tenere viva tra i Romani la disciplina militare negli intervalli tra le grandi guerre...»
-              </p>
-              <footer class="text-xs font-mono text-muted mt-1">
-                — <strong>Tito Livio</strong>, <em>Ab Urbe condita</em>, XXXIX, 1 (che descrive la Liguria come una palestra permanente per le legioni repubblicane)
-              </footer>
-            </blockquote>
-          </div>
-          <p class="text-[14px] text-muted leading-relaxed mt-4">
-            Con la successiva apertura delle grandi vie consolari (<em>Via Postumia</em>, <em>Via Fulvia</em>, <em>Via Aemilia Scauri</em>) e la fondazione dei centri urbani di <em>Dertona</em>, <em>Libarna</em>, <em>Aquae Statiellae</em>, <em>Hasta</em> e <em>Pollentia</em>, l’antico mosaico ligure confluì nella <em>Regio IX Liguria</em> augustea, conservando tuttavia a lungo nei corredi funerari e negli insediamenti rurali i tratti della propria identità originaria.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
+  <section id="pageRomanizzazione" aria-labelledby="romanizzazioneHeading" class="hidden flex-1 bg-paper" data-src="romanizzazione/"></section>
 
   <!-- ==================== PAGINA 5: MUSEI & ITINERARI ==================== -->
-  <section id="pageMusei" aria-labelledby="museiHeading" class="hidden flex-1 bg-paper">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-10">
-      <header class="border-b border-rule pb-7 mb-8">
-        <div class="text-[11px] font-mono uppercase tracking-widest text-terracotta mb-2">
-          Tavola V · Collezioni, Parchi e Luoghi della Memoria
-        </div>
-        <h2 id="museiHeading" class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-tight">
-          Musei e itinerari di visita
-        </h2>
-        <p class="font-serif italic text-lg sm:text-xl text-muted mt-3 leading-relaxed">
-          I 9 poli classificati come <em>Museo / Parco archeologico</em> nel dataset: dove osservare reperti, collezioni, stele e contesti legati ai Liguri e al territorio.
-        </p>
-      </header>
-
-      <div id="museiCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-    </div>
-  </section>
+  <section id="pageMusei" aria-labelledby="museiHeading" class="hidden flex-1 bg-paper" data-src="musei-itinerari/"></section>
 
   <!-- ==================== PAGINA 6: TRACCE GENETICHE ==================== -->
-  <section id="pageGenetica" aria-labelledby="geneticaHeading" class="hidden flex-1 bg-paper">
-    <div class="max-w-5xl mx-auto px-4 sm:px-8 py-10">
-
-      <!-- Intestazione editoriale -->
-      <header class="border-b border-rule pb-7 mb-8">
-        <div class="text-[11px] font-mono uppercase tracking-widest text-terracotta mb-2">
-          Tavola VI · Geografia dei Geni e Popoli Preromani
-        </div>
-        <h2 id="geneticaHeading" class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-tight">
-          La memoria genetica dell’area ligure tra Alpi, Appennino e Mediterraneo
-        </h2>
-        <p class="font-serif italic text-lg sm:text-xl text-muted mt-3 leading-relaxed">
-          Dalle ricerche di Luigi Luca Cavalli-Sforza e Alberto Piazza alla lettura integrata con archeologia e linguistica: come il paesaggio e le stratificazioni antiche hanno lasciato un’impronta duratura nelle popolazioni nord-occidentali.
-        </p>
-        <div class="mt-4 pt-4 border-t border-rule/70 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-muted">
-          <span>Rielaborazione da studi sulla geografia genetica dell’Italia (L. L. Cavalli-Sforza &amp; A. Piazza, <em>Storia e geografia dei geni umani</em>)</span>
-          <a
-            href="#atlas"
-            data-page="atlas"
-            class="nav-link text-terracotta underline underline-offset-4 hover:text-ink cursor-pointer"
-          >
-            Torna alla mappa interattiva (Atlas) &rarr;
-          </a>
-        </div>
-      </header>
-
-      <figure class="historical-card p-4 sm:p-6 mb-8">
-        <img src="mappestatiche/mappa_genetica.webp" alt="Cartina della geografia genetica e continuità preromana nell'area ligure tra Alpi, Appennino e Mediterraneo" loading="lazy" class="w-full max-w-2xl mx-auto rounded border border-rule shadow-sm" />
-        <figcaption class="text-xs font-serif italic text-muted text-center mt-3 leading-relaxed">
-          Geografia genetica dell’area ligure e nord-occidentale: continuità del sostrato preromano, affinità transalpine e ruolo delle barriere orografiche tra Alpi Marittime, dorsale appenninica e arco ligure secondo le ricerche di <strong>Luigi Luca Cavalli-Sforza</strong> e <strong>Alberto Piazza</strong>.
-        </figcaption>
-      </figure>
-
-      <!-- Quadro sintetico a 3 colonne -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
-        <div class="historical-card p-5">
-          <div class="text-[10px] font-mono uppercase tracking-widest text-terracotta mb-1">Sostrato &amp; Continuità</div>
-          <h2 class="font-serif text-xl font-medium text-ink mb-2">Radici preromane</h2>
-          <p class="text-xs text-muted leading-relaxed">
-            L’analisi multivariata di numerosi marcatori genetici mostra che la geografia genetica della penisola conserva tracce profonde della distribuzione dei popoli preromani, con un profilo distinto nell’area ligure e nord-occidentale.
-          </p>
-        </div>
-        <div class="historical-card p-5">
-          <div class="text-[10px] font-mono uppercase tracking-widest text-maritime mb-1">Ponti &amp; Contatti</div>
-          <h2 class="font-serif text-xl font-medium text-ink mb-2">Affinità transalpine</h2>
-          <p class="text-xs text-muted leading-relaxed">
-            L’area ligure-celtica presenta affinità significative con l’Europa centrale e la Francia meridionale, esito dell’intreccio tra un sostrato antico e le successive interazioni con le genti celtiche d’oltralpe.
-          </p>
-        </div>
-        <div class="historical-card p-5">
-          <div class="text-[10px] font-mono uppercase tracking-widest text-bronze mb-1">Orografia &amp; Metodo</div>
-          <h2 class="font-serif text-xl font-medium text-ink mb-2">Deriva e incrocio dei dati</h2>
-          <p class="text-xs text-muted leading-relaxed">
-            Appennino ligure e Alpi Marittime hanno modulato i flussi e favorito fenomeni di deriva genetica, in forte dialogo con i confini linguistici gallo-italici e i quadri archeologici come Golasecca e i Liguri storici.
-          </p>
-        </div>
-      </div>
-
-      <!-- Corpo approfondito in 5 assi -->
-      <div class="historical-card p-6 sm:p-10 space-y-9">
-
-        <article>
-          <div class="text-[11px] font-mono uppercase tracking-wider text-muted mb-1">Asse I · La suddivisione genetica dell’Italia</div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Una penisola che conserva l’eco dei popoli preromani
-          </h2>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-4">
-            Negli studi sulla geografia genetica dell’Italia condotti da Luigi Luca Cavalli-Sforza e Alberto Piazza — confluiti nella sintesi fondamentale <em>Storia e geografia dei geni umani</em> — l’esame di decine di marcatori genetici classici (come gruppi sanguigni ed enzimi) elaborato tramite tecniche statistiche quali l’analisi delle componenti principali ha messo in luce una struttura spaziale non casuale.
-          </p>
-          <p class="text-[15px] text-ink/90 leading-relaxed">
-            Piuttosto che apparire come un continuum uniforme, il patrimonio genetico delle popolazioni italiane riflette tuttora, in filigrana, le grandi articolazioni etnico-culturali dell’età preromana, modellate nei secoli da migrazioni, scambi demografici, insediamenti e gradi diversi di isolamento territoriale.
-          </p>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <article>
-          <div class="text-[11px] font-mono uppercase tracking-wider text-muted mb-1">Asse II · Il ruolo dei Liguri antichi</div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Un profilo distinto oltre i confini della Liguria attuale
-          </h2>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-4">
-            All’interno di questo mosaico peninsulare, l’area riconducibile all’antica Liguria — che in fase preromana abbracciava uno spazio ben più ampio dell’odierna regione, estendendosi su gran parte del Piemonte meridionale e lungo la fascia costiera provenzale — esibisce una propria fisionomia genetica, distinguibile sia dall’area etrusco-italica dell’Italia centrale sia dai quadri del Mezzogiorno e della Magna Grecia.
-          </p>
-          <p class="text-[15px] text-ink/90 leading-relaxed">
-            Questo dato rafforza l’idea di una continuità demografica di lunga durata lungo l’arco nord-occidentale, dove comunità radicate tra costa, valli interne e pedemonte hanno mantenuto tratti riconoscibili pur partecipando alle reti di relazione dell’Italia antica e, in seguito, all’orbita romana.
-          </p>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <article>
-          <div class="text-[11px] font-mono uppercase tracking-wider text-muted mb-1">Asse III · Affinità centro-europee e celtiche</div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Il crocevia ligure-celtico tra Europa centrale e Francia meridionale
-          </h2>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-4">
-            Uno degli aspetti più rilevanti emersi dalle analisi riguarda le affinità condivise dalle popolazioni dell’Italia nord-occidentale (spesso descritte in chiave ligure-celtica) con quelle dell’Europa centrale e della Francia meridionale.
-          </p>
-          <blockquote class="border-l-2 border-terracotta pl-4 py-1 my-4 font-serif italic text-ink/85 text-base">
-            Tali prossimità genetiche non si spiegano con un singolo evento, ma con la sovrapposizione storica tra il sostrato antico dei Liguri — inquadrato nel dibattito storico-linguistico come realtà pre-indoeuropea o para-celtica — e le successive ondate e contatti con gruppi celtici transalpini.
-          </blockquote>
-          <p class="text-[15px] text-ink/90 leading-relaxed">
-            L’arco alpino occidentale e l’area transalpina non hanno funzionato soltanto come confine, ma anche come corridoio di mobilità, matrimoni misti e scambi che hanno contribuito a plasmare il profilo biologico e culturale dell’Italia nord-occidentale.
-          </p>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <article>
-          <div class="text-[11px] font-mono uppercase tracking-wider text-muted mb-1">Asse IV · Barriere geografiche e deriva genetica</div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Montagne, valli e isolamento relativo
-          </h2>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-4">
-            La geografia fisica ha giocato un ruolo decisivo nel modulare questi processi: la catena dell’Appennino ligure e il sistema delle Alpi Marittime, pur attraversati da passi, mulattiere e direttrici fluviali, hanno costituito una parziale barriera orografica.
-          </p>
-          <p class="text-[15px] text-ink/90 leading-relaxed">
-            In comunità insediate su rilievi, valli appartate o fasce costiere relativamente contenute, un flusso genico più lento o selettivo rispetto alle grandi pianure aperte favorisce fenomeni di <em>deriva genetica</em> (la variazione casuale delle frequenze alleliche nelle popolazioni). Questo meccanismo aiuta a comprendere perché alcune specificità locali siano rimaste percepibili rispetto alle aree contigue della Pianura Padana e della Toscana.
-          </p>
-        </article>
-
-        <hr class="historical-rule" />
-
-        <article>
-          <div class="text-[11px] font-mono uppercase tracking-wider text-muted mb-1">Asse V · L’approccio multidisciplinare</div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
-            Geni, lingue e archeologia a confronto
-          </h2>
-          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-4">
-            Il valore metodologico del lavoro di Cavalli-Sforza risiede nell’aver messo in dialogo la genetica delle popolazioni con la linguistica storica e l’archeologia, evitando letture deterministiche isolate e cercando convergenze tra processi biologici e traiettorie culturali.
-          </p>
-          <p class="text-[15px] text-ink/90 leading-relaxed">
-            Nell’area ligure-piemontese, la geografia dei marcatori genetici mostra corrispondenze significative con le aree di diffusione dei dialetti gallo-italici e con i contesti archeologici legati alla cultura di Golasecca e ai Liguri storici: un intreccio che invita a leggere ogni sito della mappa non come un punto isolato, ma come parte di un paesaggio stratificato.
-          </p>
-        </article>
-
-      </div>
-    </div>
-  </section>
+  <section id="pageGenetica" aria-labelledby="geneticaHeading" class="hidden flex-1 bg-paper" data-src="tracce-genetiche/"></section>
 
   <footer class="border-t border-rule bg-parchment/70 py-3 px-4 sm:px-8 text-[11px] text-muted">
     <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <span id="statusMessage">Sorgente dati: contenuti_mappa_liguri.csv</span>
-      <span class="font-mono">Atlas · Origini · Tribù &amp; Territori · Cronologia · Rotte · Musei · Tracce genetiche · OpenStreetMap</span>
+      <nav aria-label="Note legali" class="font-mono"><a href="privacy/">Privacy e cookie</a> · <a href="crediti/">Crediti e note legali</a> · Dati cartografici su richiesta: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></nav>
     </div>
   </footer>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js" crossorigin=""></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/papaparse/papaparse.min.js"></script>
 
   <script>
     const CSV_DEFAULT_URL = "contenuti_mappa_liguri.csv";
@@ -1199,16 +359,17 @@
       if (searchEl) searchEl.value = "";
     }
 
+    const SITE_URL = "https://antichiliguri.it/";
     const PAGE_MAP = {
-      atlas: { elId: "pageAtlas", hash: "#atlas", title: "Atlas — I Liguri e Roma: Geografia Storica, Origini, Popolazioni, Rotte e Tracce Genetiche" },
-      origini: { elId: "pageOrigini", hash: "#origini", title: "Origini — Miti Greci e Fonti Storiche sugli Antichi Liguri" },
-      tribu: { elId: "pageTribu", hash: "#tribu-territori", title: "Tribù & Territori — Genti Liguri e Geografia Storica" },
-      cronologia: { elId: "pageCronologia", hash: "#cronologia", title: "Cronologia — Dal Bronzo, al Ferro e all'Età Preromana" },
-      rotte: { elId: "pageRotte", hash: "#rotte-scambi", title: "Rotte & Scambi — Vie d'Acqua, Passi e Cultura Materiale" },
-      riti: { elId: "pageRiti", hash: "#riti-cultura", title: "Riti & Cultura — Necropoli, Stele e Cultura Simbolica" },
-      romanizzazione: { elId: "pageRomanizzazione", hash: "#romanizzazione", title: "Romanizzazione — Conflitti, Strade Consolari e Trasformazioni" },
-      musei: { elId: "pageMusei", hash: "#musei-itinerari", title: "Musei & Itinerari — Collezioni e Parchi Archeologici" },
-      genetica: { elId: "pageGenetica", hash: "#tracce-genetiche", title: "Tracce Genetiche — Geografia dei Geni e Liguri Preromani" }
+      atlas: { elId: "pageAtlas", hash: "#atlas", path: "./", title: "Antichi Liguri — Atlante storico-archeologico interattivo", desc: "Atlante interattivo degli antichi Liguri: mappa di oltre 90 luoghi, tribù, cronologia, fonti, musei e tracce genetiche della Liguria preromana." },
+      origini: { elId: "pageOrigini", hash: "#origini", path: "origini/", title: "Origini dei Liguri: fonti greche e latine | Antichi Liguri", desc: "Le origini dei Liguri tra mito e storia: Esiodo, Erodoto, Strabone e le fonti greche e latine sugli antichi Liguri e la loro provenienza." },
+      tribu: { elId: "pageTribu", hash: "#tribu-territori", path: "tribu-territori/", title: "Tribù liguri e territori: Statielli, Vagienni, Tigulli | Antichi Liguri", desc: "Le tribù liguri e i loro territori: Statielli, Vagienni, Sabates, Tigulli, Ingauni e Intemelii tra Alpi, Appennino e mare, con mappa e schede." },
+      cronologia: { elId: "pageCronologia", hash: "#cronologia", path: "cronologia/", title: "Cronologia dei Liguri: Bronzo, Ferro e Roma | Antichi Liguri", desc: "Cronologia degli antichi Liguri: dall’età del Bronzo all’età del Ferro, fino all’incontro con Roma. Fasi, ripostigli e abitati." },
+      rotte: { elId: "pageRotte", hash: "#rotte-scambi", path: "rotte-scambi/", title: "Rotte e scambi dei Liguri: vie d’acqua e passi | Antichi Liguri", desc: "Rotte e scambi degli antichi Liguri: vie d’acqua, passi alpini e appenninici, commerci di metalli e cultura materiale nel Mediterraneo." },
+      riti: { elId: "pageRiti", hash: "#riti-cultura", path: "riti-cultura/", title: "Riti e cultura dei Liguri: necropoli e stele | Antichi Liguri", desc: "Riti e cultura dei Liguri: necropoli, statue stele e simboli del mondo religioso e funerario della Liguria preromana." },
+      romanizzazione: { elId: "pageRomanizzazione", hash: "#romanizzazione", path: "romanizzazione/", title: "Romanizzazione della Liguria: guerre e strade | Antichi Liguri", desc: "La romanizzazione della Liguria: guerre liguri, strade consolari, colonie romane e trasformazioni del territorio ligure." },
+      musei: { elId: "pageMusei", hash: "#musei-itinerari", path: "musei-itinerari/", title: "Musei archeologici sui Liguri e itinerari | Antichi Liguri", desc: "Musei e parchi archeologici sui Liguri: collezioni, stele e itinerari di visita per scoprire la Liguria preromana, con mappa dei luoghi." },
+      genetica: { elId: "pageGenetica", hash: "#tracce-genetiche", path: "tracce-genetiche/", title: "Genetica dei Liguri antichi: Cavalli-Sforza e Piazza | Antichi Liguri", desc: "Tracce genetiche dei Liguri antichi: le ricerche di Cavalli-Sforza e Piazza sulla geografia dei geni e la continuità preromana in area ligure." }
     };
 
     const map = L.map("map", {
@@ -1223,10 +384,44 @@
       style: { fillColor: "#4e54f0", fillOpacity: 1, color: "#ffb7d5", weight: 1.5 }
     }).addTo(map));
 
+    /* mappa stradale OpenStreetMap: si carica solo dopo il consenso esplicito */
+    map.createPane("osm").style.zIndex = 250;
+    let osm = null, osmAttivo = false, osmChiesto = false;
+    const CHIAVE = "osm-consenso";
+    const leggi = () => { try { return sessionStorage.getItem(CHIAVE); } catch (e) { return null; } };
+    const scrivi = v => { try { sessionStorage.setItem(CHIAVE, v); } catch (e) {} };
+    const card = document.getElementById("osmCard"), toggle = document.getElementById("osmToggle");
+    function dissolvenza() {
+      const z = map.getZoom(), v = osmAttivo ? Math.max(0, Math.min(1, (z - 10) / 2)) : 0;
+      map.getPane("osm").style.opacity = v;
+      document.body.classList.toggle("osm-on", v > 0);
+      toggle.setAttribute("aria-pressed", osmAttivo);
+      toggle.textContent = osmAttivo ? "Mappa stradale: sì" : "Mappa stradale: no";
+      if (!osmAttivo && !osmChiesto && z >= 10 && leggi() === null) { card.hidden = false; }
+    }
+    function attivaOsm() {
+      if (!osm) {
+        osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          pane: "osm", minZoom: 10, maxZoom: 19, opacity: 0.6,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        });
+      }
+      osm.addTo(map); osmAttivo = true; scrivi("1"); card.hidden = true; dissolvenza();
+    }
+    function disattivaOsm(v) {
+      if (osm) map.removeLayer(osm);
+      osmAttivo = false; osmChiesto = true; scrivi(v || "0"); card.hidden = true; dissolvenza();
+    }
+    document.getElementById("osmSi").addEventListener("click", attivaOsm);
+    document.getElementById("osmNo").addEventListener("click", () => disattivaOsm("0"));
+    toggle.addEventListener("click", () => { if (osmAttivo) disattivaOsm("0"); else if (map.getZoom() >= 10 || true) { card.hidden = false; card.focus(); } });
+    map.on("zoom zoomend", dissolvenza);
+    if (leggi() === "1") attivaOsm(); else dissolvenza();
+
     const markersLayer = L.layerGroup().addTo(map);
     const markersById = {};
 
-    function mostraPagina(pagina, aggiornaHash = true) {
+    function mostraPaginaBase(pagina, aggiornaHash = true) {
       const targetKey = PAGE_MAP[pagina] ? pagina : "atlas";
       if (targetKey !== "atlas") {
         resettaTuttiFiltri();
@@ -1255,11 +450,13 @@
       });
 
       document.title = PAGE_MAP[targetKey].title;
+      const md = document.querySelector('meta[name="description"]'); if (md) md.content = PAGE_MAP[targetKey].desc;
+      const cn = document.querySelector('link[rel="canonical"]'); if (cn) cn.href = SITE_URL + (PAGE_MAP[targetKey].path === "./" ? "" : PAGE_MAP[targetKey].path);
       if (aggiornaHash) {
-        history.replaceState(null, "", PAGE_MAP[targetKey].hash);
+        history.pushState({ p: targetKey }, "", PAGE_MAP[targetKey].path);
       }
       if (targetKey === "atlas") {
-        setTimeout(() => map.invalidateSize(), 60);
+        setTimeout(() => { map.invalidateSize(); if (!map._vistaOk) vistaIniziale(); }, 60);
       } else if (targetKey === "tribu") {
         renderSezioneTribu();
       }
@@ -1275,10 +472,32 @@
       }
     });
 
-    const hashToPage = Object.entries(PAGE_MAP).find(([, cfg]) => cfg.hash === window.location.hash);
-    if (hashToPage) {
-      mostraPagina(hashToPage[0], false);
+    async function mostraPagina(pagina, aggiornaHash = true) {
+      const key = PAGE_MAP[pagina] ? pagina : "atlas";
+      const sec = document.getElementById(PAGE_MAP[key].elId);
+      if (sec && sec.dataset.src && !sec.dataset.caricata) {
+        try {
+          const r = await fetch(sec.dataset.src);
+          if (!r.ok) throw new Error(r.status);
+          const doc = new DOMParser().parseFromString(await r.text(), "text/html");
+          sec.innerHTML = doc.getElementById(PAGE_MAP[key].elId).innerHTML;
+          sec.dataset.caricata = "1";
+          if (key === "musei") renderSezioneMusei();
+        } catch (e) { location.href = PAGE_MAP[key].path; return; }
+      }
+      document.getElementById("presentazione").classList.toggle("hidden", key !== "atlas");
+      mostraPaginaBase(key, aggiornaHash);
     }
+    window.addEventListener("popstate", () => {
+      const k = Object.keys(PAGE_MAP).find(x => x !== "atlas" && location.pathname.endsWith("/" + PAGE_MAP[x].path)) || "atlas";
+      mostraPagina(k, false);
+    });
+    (function avvio() {
+      const vecchio = Object.entries(PAGE_MAP).find(([, c]) => c.hash === location.hash && c.hash !== "#atlas");
+      if (vecchio) { location.replace(new URL(PAGE_MAP[vecchio[0]].path, document.baseURI).href); return; }
+      const iniziale = document.body.dataset.page || "atlas";
+      if (iniziale !== "atlas") mostraPagina(iniziale, false);
+    })();
 
     function filtraDaSezione(tipoFiltro) {
       resettaTuttiFiltri();
@@ -1355,6 +574,8 @@
     }
 
     function vistaIniziale() {
+      if (map.getSize().x === 0) return;
+      map._vistaOk = true;
       const largo = window.innerWidth > 900;
       map.fitBounds([[43.75, 6.9], [45.15, 10.1]], { paddingTopLeft: [largo ? 260 : 10, 80], paddingBottomRight: [largo ? 240 : 10, 150] });
     }
@@ -1427,7 +648,7 @@
                 Vedi su mappa (${count}) &rarr;
               </button>
             ` : `
-              <a href="#atlas" data-page="atlas" class="nav-link text-xs font-mono uppercase tracking-wider text-terracotta hover:text-ink transition">
+              <a href="./" data-page="atlas" class="nav-link text-xs font-mono uppercase tracking-wider text-terracotta hover:text-ink transition">
                 Esplora mappa &rarr;
               </a>
             `}
@@ -1872,9 +1093,10 @@
       document.addEventListener("click", commuta);
       document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".titolo-lastra")) { e.preventDefault(); commuta(e); } });
       document.addEventListener("click", e => {
-        const a = e.target.closest('a[href^="#"]:not(.nav-link)');
+        const a = e.target.closest('a[href^="#"]:not(.nav-link)'); if (a) e.preventDefault();
         const c = a && document.getElementById(a.getAttribute("href").slice(1));
         if (c && c.classList.contains("lastra")) imposta(c, true);
+        if (c) c.scrollIntoView({ behavior: "smooth", block: "start" });
       });
       const pesa = () => document.querySelectorAll("#populationFilters .pop-btn").forEach(b => {
         const s = b.querySelectorAll("span"), n = parseInt(s[s.length - 1].textContent.slice(1)), nome = s[s.length - 2];
