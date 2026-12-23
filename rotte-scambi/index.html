@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <base href="../" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rotte e scambi dei Liguri: vie d’acqua e passi | Antichi Liguri</title>
+  <meta name="description" content="Rotte e scambi degli antichi Liguri: vie d’acqua, passi alpini e appenninici, commerci di metalli e cultura materiale nel Mediterraneo." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <link rel="canonical" href="https://antichiliguri.it/rotte-scambi/" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#2a2fe0" />
+  <!-- Google Search Console: per la verifica con tag HTML, inserire qui il tag fornito:
+  <meta name="google-site-verification" content="CODICE" /> -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Antichi Liguri" />
+  <meta property="og:title" content="Rotte e scambi dei Liguri: vie d’acqua e passi | Antichi Liguri" />
+  <meta property="og:description" content="Rotte e scambi degli antichi Liguri: vie d’acqua, passi alpini e appenninici, commerci di metalli e cultura materiale nel Mediterraneo." />
+  <meta property="og:url" content="https://antichiliguri.it/rotte-scambi/" />
+  <meta property="og:image" content="https://antichiliguri.it/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Antichi Liguri: atlante storico-archeologico interattivo" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rotte e scambi dei Liguri: vie d’acqua e passi | Antichi Liguri" />
+  <meta name="twitter:description" content="Rotte e scambi degli antichi Liguri: vie d’acqua, passi alpini e appenninici, commerci di metalli e cultura materiale nel Mediterraneo." />
+  <meta name="twitter:image" content="https://antichiliguri.it/assets/og-image.jpg" />
+  <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://antichiliguri.it/#website", "url": "https://antichiliguri.it/", "name": "Antichi Liguri", "alternateName": "Atlante degli antichi Liguri", "description": "Sito monografico interamente dedicato agli antichi Liguri: mappa interattiva, tribù, cronologia, fonti, musei e genetica.", "inLanguage": "it-IT"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Antichi Liguri", "item": "https://antichiliguri.it/"}, {"@type": "ListItem", "position": 2, "name": "Rotte e scambi dei Liguri: vie d’acqua e passi", "item": "https://antichiliguri.it/rotte-scambi/"}]}, {"@type": "WebPage", "@id": "https://antichiliguri.it/rotte-scambi/#pagina", "url": "https://antichiliguri.it/rotte-scambi/", "name": "Rotte e scambi dei Liguri: vie d’acqua e passi", "description": "Rotte e scambi degli antichi Liguri: vie d’acqua, passi alpini e appenninici, commerci di metalli e cultura materiale nel Mediterraneo.", "inLanguage": "it-IT", "isPartOf": {"@id": "https://antichiliguri.it/#website"}, "about": "Antichi Liguri"}]}</script>
+
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="stile.css" />
+</head>
+<body class="min-h-screen flex flex-col map-warm-tiles" data-page="rotte">
+  <noscript><div class="noscript"><p><strong>Antichi Liguri</strong> richiede JavaScript per la mappa interattiva. Le sezioni di testo sono disponibili anche senza:</p><p><a href="origini/">Origini dei Liguri</a> · <a href="tribu-territori/">Tribù liguri e territori</a> · <a href="cronologia/">Cronologia dei Liguri</a> · <a href="rotte-scambi/">Rotte e scambi dei Liguri</a> · <a href="riti-cultura/">Riti e cultura dei Liguri</a> · <a href="romanizzazione/">Romanizzazione della Liguria</a> · <a href="musei-itinerari/">Musei archeologici sui Liguri e itinerari</a> · <a href="tracce-genetiche/">Genetica dei Liguri antichi</a></p></div></noscript>
+
+  <!-- Barra superiore + Menu principale -->
+  <button type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">Indice</button>
+  <nav id="menu" aria-label="Navigazione principale">
+    <a href="./" data-page="atlas" class="nav-link">Atlas</a>
+    <a href="origini/" data-page="origini" class="nav-link">Origini</a>
+    <a href="tribu-territori/" data-page="tribu" class="nav-link">Tribù &amp; Territori</a>
+    <a href="cronologia/" data-page="cronologia" class="nav-link">Cronologia</a>
+    <a href="rotte-scambi/" data-page="rotte" class="nav-link">Rotte &amp; Scambi</a>
+    <a href="riti-cultura/" data-page="riti" class="nav-link">Riti &amp; Cultura</a>
+    <a href="romanizzazione/" data-page="romanizzazione" class="nav-link">Romanizzazione</a>
+    <a href="musei-itinerari/" data-page="musei" class="nav-link">Musei</a>
+    <a href="tracce-genetiche/" data-page="genetica" class="nav-link">Tracce genetiche</a>
+      <p class="legale"><a href="privacy/">Privacy e cookie</a> <a href="crediti/">Crediti e note legali</a></p>
+  </nav>
+
+  <!-- ==================== PAGINA 1: ATLAS ==================== -->
+  <div id="pageAtlas" class="hidden flex-1 flex flex-col">
+    <header class="border-b border-rule bg-panel">
+      <div class="max-w-[1600px] mx-auto px-4 sm:px-8 py-5 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          
+          <h1 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-ink leading-tight">
+            <span class="h1-a">Antichi</span> <span class="h1-b">Liguri</span><span class="sr-only">: i Liguri e Roma, geografia storica e luoghi</span>
+          </h1>
+          <p class="payoff"><strong>Un intero sito dedicato a una sola civiltà: gli antichi Liguri.</strong> Mappa interattiva, tribù, fonti antiche, musei e tracce genetiche.</p>
+        </div>
+      </div>
+
+      <div class="border-t border-rule bg-parchment/75">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-8 py-3 space-y-2.5">
+          <!-- Riga 1: Filtri Categoria + Ricerca + Contatore -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Categoria:</span>
+            </div>
+
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+              <div class="relative flex-1 sm:w-64">
+                <label for="searchInput" class="sr-only">Cerca sito, popolazione, epoca o nota</label>
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Cerca sito, popolazione, epoca, nota..."
+                  class="w-full bg-panel border border-rule px-3 py-1.5 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-ink"
+                />
+              </div>
+              <button type="button" id="elencoBtn">Elenco</button>
+              <span id="counterBadge" class="text-xs font-mono text-muted whitespace-nowrap">
+                0 siti
+              </span>
+            </div>
+          </div>
+
+          <!-- Riga 2: Filtro Popolazione (ordinato per importanza/numero di punti) -->
+          <div class="pt-2 border-t border-rule/80 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5" id="populationFilters">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Popolazione:</span>
+            </div>
+
+            <button
+              type="button"
+              id="resetFiltersBtn"
+              class="hidden px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider border border-terracotta/50 bg-panel text-terracotta hover:border-terracotta transition"
+            >
+              Azzera filtri
+            </button>
+          </div>
+
+          <!-- Riga 3: Filtro Periodo di Fondazione -->
+          <div class="pt-2 border-t border-rule/80 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5" id="periodFilters">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Periodo fondazione:</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1600px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 border-x border-rule bg-panel">
+      <div class="lg:col-span-7 relative h-[52vh] lg:h-[calc(100vh-265px)] min-h-[420px] border-b lg:border-b-0 lg:border-r border-rule">
+        <div id="osmCard" role="dialog" aria-label="Mappa stradale OpenStreetMap" tabindex="-1" hidden>
+          <p><strong>Vuoi vedere la mappa stradale?</strong> Per mostrarla il tuo browser contatterà i server di OpenStreetMap, che riceveranno il tuo indirizzo IP. <a href="privacy/#osm">Dettagli</a></p>
+          <div><button type="button" id="osmSi">Attiva</button><button type="button" id="osmNo">No, grazie</button></div>
+        </div>
+        <button type="button" id="osmToggle" aria-pressed="false">Mappa stradale: no</button>
+        <div id="map" role="region" aria-label="Mappa interattiva OpenStreetMap dei luoghi liguri e mediterranei"></div>
+
+        <button id="resetZoomBtn" type="button" class="absolute top-3 right-3 z-[400] bg-panel border border-rule px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider text-ink hover:border-ink shadow-sm">
+          Vista generale
+        </button>
+      </div>
+
+      <aside aria-label="Scheda e indice dei luoghi" class="lg:col-span-5 lg:h-[calc(100vh-265px)] overflow-y-auto flex flex-col bg-panel">
+        <div class="sticky top-0 z-10 bg-panel border-b border-rule px-6 py-2.5 flex items-center justify-between">
+          <div class="flex items-center gap-4 text-xs font-mono uppercase tracking-wider">
+            <button id="chiudiScheda" type="button" aria-label="Chiudi la scheda">×</button>
+            <button id="tabDetailBtn" type="button" class="pb-1 border-b-2 border-ink text-ink font-medium">
+              Scheda sito
+            </button>
+            <button id="tabListBtn" type="button" class="pb-1 border-b-2 border-transparent text-muted hover:text-ink">
+              Indice luoghi (<span id="listCount">0</span>)
+            </button>
+          </div>
+          <span id="activeIdBadge" class="text-[11px] font-mono text-muted">—</span>
+        </div>
+
+        <div id="detailView" class="p-6 sm:p-8 flex-1"></div>
+        <div id="listView" class="hidden divide-y divide-rule"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- ==================== PAGINA: ORIGINI MITICHE E FONTI ANTICHE ==================== -->
+  <section id="presentazione" class="intro hidden" aria-labelledby="presentazioneTitolo">
+    <h2 id="presentazioneTitolo">Antichi Liguri: l’atlante online interamente dedicato a un solo popolo</h2>
+    <p class="intro-lead">Antichi Liguri è un sito monografico: tutto ciò che contiene — mappa, cronologia, fonti, musei, ricerche genetiche — riguarda i Liguri, il popolo preromano che abitò tra Alpi, Appennino e mar Ligure, e il suo incontro con Roma.</p>
+    <p>La mappa interattiva raccoglie oltre novanta luoghi: abitati, ripostigli e musei archeologici. Si possono filtrare per popolazione (Statielli, Vagienni, Sabates, Tigulli e altre), per periodo (età del Bronzo, età del Ferro, età preromana) e per tipo di sito, oppure cercare un nome o una località. Avvicinandosi, a richiesta, compare la mappa stradale per orientarsi sul territorio.</p>
+    <ul class="intro-grid"><li class="intro-c0"><a href="origini/" data-page="origini" class="nav-link"><strong>Origini</strong><span>Esiodo, Erodoto, Strabone: cosa dicono le fonti antiche sui Liguri.</span></a></li><li class="intro-c1"><a href="tribu-territori/" data-page="tribu" class="nav-link"><strong>Tribù e territori</strong><span>Statielli, Vagienni, Sabates, Tigulli, Ingauni, Intemelii e le altre genti liguri.</span></a></li><li class="intro-c2"><a href="cronologia/" data-page="cronologia" class="nav-link"><strong>Cronologia</strong><span>Dall’età del Bronzo all’età del Ferro, fino alla romanizzazione.</span></a></li><li class="intro-c3"><a href="rotte-scambi/" data-page="rotte" class="nav-link"><strong>Rotte e scambi</strong><span>Vie d’acqua, passi e commerci tra Alpi, Appennino e Mediterraneo.</span></a></li><li class="intro-c0"><a href="riti-cultura/" data-page="riti" class="nav-link"><strong>Riti e cultura</strong><span>Necropoli, statue stele e cultura simbolica.</span></a></li><li class="intro-c1"><a href="romanizzazione/" data-page="romanizzazione" class="nav-link"><strong>Romanizzazione</strong><span>Guerre liguri, strade consolari e colonie romane.</span></a></li><li class="intro-c2"><a href="musei-itinerari/" data-page="musei" class="nav-link"><strong>Musei e itinerari</strong><span>Dove vedere reperti, stele e collezioni.</span></a></li><li class="intro-c3"><a href="tracce-genetiche/" data-page="genetica" class="nav-link"><strong>Tracce genetiche</strong><span>La geografia dei geni nelle ricerche di Cavalli-Sforza e Piazza.</span></a></li></ul>
+  </section>
+  <section id="pageOrigini" aria-labelledby="originiHeading" class="hidden flex-1 bg-paper" data-src="origini/"></section>
+
+  <!-- ==================== PAGINA 2: TRIBÙ & TERRITORI ==================== -->
+  <section id="pageTribu" aria-labelledby="tribuHeading" class="hidden flex-1 bg-paper" data-src="tribu-territori/"></section>
+
+  <!-- ==================== PAGINA 3: CRONOLOGIA ==================== -->
+  <section id="pageCronologia" aria-labelledby="cronologiaHeading" class="hidden flex-1 bg-paper" data-src="cronologia/"></section>
+
+  <!-- ==================== PAGINA 4: ROTTE & SCAMBI ==================== -->
+  <section id="pageRotte" aria-labelledby="rotteHeading" class="flex-1 bg-paper">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 py-10">
+      <header class="border-b border-rule pb-7 mb-8">
+        <div class="text-[11px] font-mono uppercase tracking-widest text-maritime mb-2">
+          Tavola IV · Vie d’Acqua, Valichi Appenninici e Scambi Mediterranei
+        </div>
+        <h1 id="rotteHeading" class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-tight">
+          Rotte e scambi: i Liguri tra Etruschi, Celti e Greci
+        </h1>
+        <p class="font-serif italic text-lg sm:text-xl text-muted mt-3 leading-relaxed">
+          Cerniera strategica tra il Tirreno e la Pianura Padana: dall’emporio etrusco di Genua alle vie dei metalli, ai contatti con Golasecca e Milano, fino alle guerre mediterranee e al mercenariato.
+        </p>
+      </header>
+
+      <figure class="historical-card p-4 sm:p-6 mb-8">
+        <img src="mappestatiche/mappa_popolazioni.webp" alt="Cartina delle popolazioni dell'Italia nord-occidentale preromana: Liguri, Celti, Etruschi e Greci" loading="lazy" class="w-full max-w-2xl mx-auto rounded border border-rule shadow-sm" />
+        <figcaption class="text-xs font-serif italic text-muted text-center mt-3 leading-relaxed">
+          Quadro geopolitico dell’Italia nord-occidentale preromana: l’areale dei <strong>Liguri</strong> attraversato dai corridoi fluviali del <em>Tanaro</em>, della <em>Bormida</em> e dello <em>Scrivia</em> tra l’emporio costiero di <em>Genua</em>, l’area <strong>celtica</strong> di <em>Golasecca</em> e <em>Milano</em>, l’espansione <strong>etrusca</strong> a sud-est e le colonie <strong>greche</strong> di <em>Nikaia</em> e <em>Antipolis</em> a ponente.
+        </figcaption>
+      </figure>
+
+      <div class="space-y-6">
+        <article class="historical-card p-6 sm:p-8">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-maritime mb-1">Capitolo I · Empori, Valichi e Risorse Minerarie</div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            L’emporio etrusco di Genua, i corridoi fluviali e le vie dei metalli
+          </h3>
+          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
+            Nel sistema dei traffici preromani dell’Italia nord-occidentale, il territorio ligure funge da cerniera fondamentale tra il Mediterraneo e la Pianura Padana. A partire dalla fine del VII e dagli inizi del VI secolo a.C., la componente etrusca attiva l’emporio marittimo di <strong>Genua</strong> (dal celto-ligure <em>genaua</em>, «imboccatura», presso l’ansa del Bisagno), gestito da grandi famiglie etrusche più come scalo commerciale aperto che come vera colonia.
+          </p>
+          <p class="text-[14px] text-ink/90 leading-relaxed mb-3">
+            Dall’emporio genuate — e parallelamente dalla via orientale della foce del <strong>Magra</strong> (navigabile fino ad Aulla per poi valicare verso le valli del Taro e dell’Enza) — le merci mediterranee (ceramica etrusco-corinzia, vasetti per unguenti, coppe ioniche, bucchero ceretano e anfore vinarie) risalgono i valichi appenninici lungo due grandi assi fluviali:
+          </p>
+          <ul class="list-disc pl-5 space-y-2 text-[14px] text-ink/90 leading-relaxed mb-3">
+            <li><strong>La via dello Scrivia:</strong> presidiata dall’avamposto arroccato di <em>Serravalle Scrivia</em> e dall’<em>oppidum</em> di <em>Tortona</em> (<em>Dertona</em>, centro dei Dectunini), testa di ponte più diretta verso la pianura e l’asse milanese.</li>
+            <li><strong>Il bacino di Tanaro, Belbo e Bormida:</strong> il corso del <em>Tanaro</em> costituisce fin dall’età del Bronzo e della prima età del Ferro il principale corridoio verso il Piemonte meridionale e il Cuneese. Alla confluenza tra Tanaro, Belbo e Bormida sorge <em>Villa del Foro</em>, scalo fluviale stagionale (<em>gateway</em>) attivo tra la metà del VI e la metà del V secolo a.C., dove gli Statielli mediano gli scambi fornendo lana, derrate, manodopera e produzioni locali.</li>
+          </ul>
+          <p class="text-[14px] text-muted leading-relaxed">
+            In senso inverso, lungo queste stesse aste fluviali — in particolare lungo le vie del <strong>Tanaro</strong> e della <strong>Bormida</strong>, come attestano i grandi ripostigli metallurgici di <em>Chiusa di Pesio</em> e <em>Cairo Montenotte</em> (circa 40 kg di bronzo) — scendevano verso i centri etruschi (prima verso <em>Felsina</em>/Bologna tra IX e VIII secolo a.C., poi verso gli empori tirrenici come <em>Caere</em> e <em>Populonia</em>) le <strong>materie prime minerarie delle Alpi occidentali</strong>: soprattutto il rame estratto nelle vallate del Cuneese, del Torinese e nelle Alpi Marittime (come a Saint-Véran) e l’oro della falda piemontese.
+          </p>
+        </article>
+
+        <hr class="historical-rule" />
+
+        <article class="historical-card p-6 sm:p-8">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-bronze mb-1">Capitolo II · Il Mondo Celtico Cisalpino</div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            I Celti della Cultura di Golasecca e l’ascesa di Milano
+          </h3>
+          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
+            A nord del Po, le rotte commerciali provenienti dalla costa ligure e dall’Etruria incontrano il mondo celtico stanziale della <strong>Cultura di Golasecca</strong> (insediata tra Ticino, Verbano e Lombardia occidentale, con centri-portale come <em>Castelletto Ticino</em> e <em>Golasecca</em>), affine ai Liguri per lingua e radici dell’età del Bronzo. I Liguri dell’Oltrepò pavese, del Piacentino e del Tortonese gravitano fortemente verso la metallurgia golasecchiana, mentre i centri golasecchiani importano buccheri ceretani e anfore vinarie risalendo le vie d’acqua padane e liguri.
+          </p>
+          <p class="text-[14px] text-muted leading-relaxed">
+            Intorno alla metà del V secolo a.C., il peggioramento climatico con piene e alluvioni lungo Ticino e Tanaro (che manda in crisi scali di pianura come Castelletto Ticino e Villa del Foro) e i primi movimenti di gruppi celtici determinano un riassetto territoriale. Emerge il polo protourbano di <strong>Mediolanum</strong> (Milano), centro degli <strong>Insubri</strong>, che diventa il nuovo terminale settentrionale dell’asse commerciale proveniente da Genova attraverso la Valle Scrivia e Tortona. Anche dopo le invasioni galliche del IV secolo a.C., gli scambi tra Milano e i Liguri interni restano vitali, come mostra la ceramica dipinta insubre rinvenuta ad <em>Acqui Terme</em> lungo la direttrice verso Savona.
+          </p>
+        </article>
+
+        <hr class="historical-rule" />
+
+        <article class="historical-card p-6 sm:p-8">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-terracotta mb-1">Capitolo III · L’Influenza Etrusca</div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            Acculturazione delle élite liguri: scrittura, costumi e modelli sociali
+          </h3>
+          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
+            Oltre a fondare e animare lo scalo di Genova, gli Etruschi esercitano un’influenza culturale e politica decisiva nel plasmare l’identità delle aristocrazie liguri, distinguendole dal resto del mondo celtico. Fin dall’VIII secolo a.C. i capi locali ricevono dalle élite bolognesi e tirreniche doni cerimoniali di prestigio (<em>keimelia</em>), come l’<strong>elmo crestato villanoviano</strong> deposto nel letto del Tanaro presso Asti o il coltello bolognese della Grotta del Bandito di Roaschia.
+          </p>
+          <p class="text-[14px] text-muted leading-relaxed">
+            Tra VI e V secolo a.C., lungo le vie appenniniche e fino al Cuneese, si diffondono l’alfabeto etrusco e l’onomastica bimembre etruschizzata — documentata sulle stele funerarie di <em>Busca</em>, <em>Mombasiglio</em>, <em>Passo Cento Croci</em> e nella Lunigiana a <em>Bigliolo</em> e <em>Filetto</em> — insieme a pratiche conviviali e sociali tipicamente etrusche, come il <strong>gioco dei dadi</strong> attestato a Villa del Foro e Castello di Annone.
+          </p>
+        </article>
+
+        <hr class="historical-rule" />
+
+        <article class="historical-card p-6 sm:p-8">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-maritime mb-1">Capitolo IV · I Greci nel Tirreno e le Invasioni Galliche</div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            Massalia, Siracusa e la strategia anti-etrusca dietro la discesa dei Celti
+          </h3>
+          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
+            Lo scenario geopolitico cambia radicalmente per l’iniziativa delle potenze <strong>greche</strong> nel Mediterraneo occidentale: da un lato la colonia focese di <strong>Massalia</strong> (Marsiglia), in competizione commerciale lungo le coste provenzali e liguri, e dall’altro <strong>Siracusa</strong>, protagonista nello scontro navale contro gli Etruschi. Dopo le battaglie del Mare Sardo (540 a.C.) e di Cuma (474 a.C.) e le incursioni siracusane all’isola d’Elba (453-452 a.C.), l’egemonia marittima etrusca nell’alto Tirreno si indebolisce.
+          </p>
+          <p class="text-[14px] text-muted leading-relaxed">
+            Lungo la Liguria di Ponente, Massalia rompe i precedenti equilibri espandendosi con le fondazioni coloniali di <strong>Antipolis</strong> (Antibes, inizi IV secolo a.C.) e <strong>Nikaia</strong> (Nizza, III secolo a.C.). Allo stesso tempo, all’inizio del IV secolo a.C., le potenze greche (Siracusa e Massalia) favoriscono politicamente e finanziariamente la <strong>discesa militare dei Galli</strong> (Boi, Senoni, Lingoni) nella Pianura Padana proprio in funzione anti-etrusca, scardinando il sistema urbano dell’Etruria Padana e spingendo molte comunità liguri dell’interno ad abbandonare la pianura per arroccarsi nei <em>castellari</em> d’altura.
+          </p>
+        </article>
+
+        <hr class="historical-rule" />
+
+        <article class="historical-card p-6 sm:p-8">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-bronze mb-1">Capitolo V · Sfera Bellica, Fenici e Panoplia Celtica</div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-3">
+            Il mercenariato presso i Fenici-Cartaginesi e le armature di tipo celtico
+          </h3>
+          <p class="dropcap text-[15px] text-ink/90 leading-relaxed mb-3">
+            Inseriti negli equilibri mediterranei al fianco dei <strong>Fenici-Cartaginesi</strong> (tradizionali alleati degli Etruschi in funzione anti-greca fin dalla battaglia di Alalia/Mare Sardo), numerosi contingenti di guerrieri liguri intraprendono l’attività del <strong>mercenariato</strong>. Le fonti storiche (tra cui Polibio e Diodoro Siculo) attestano che i Liguri — a partire dagli <em>Elysici</em> della fascia costiera fino ai gruppi dell’entroterra reclutati attraverso gli scali occidentali come <strong>Savona</strong> (<em>Savo</em>), Albenga e Ventimiglia — combattono regolarmente negli eserciti punici in Sicilia (già ad <em>Himera</em> nel 480 a.C. e poi ad <em>Agrigento</em> nel 262 a.C.) e in Africa, dove partecipano anche alla rivolta dei mercenari dopo la prima guerra punica, lasciando tracce archeologiche di monetazione siceliota e punica lungo le valli liguri e piemontesi.
+          </p>
+          <p class="text-[14px] text-muted leading-relaxed">
+            Proprio la pratica del mercenariato e la stretta contiguità con i Celti trasformeranno profondamente l’equipaggiamento militare ligure. Se tra V e IV secolo a.C. si diffondono ancora elmi di derivazione etrusca (come l’elmo in bronzo a calotta fusa tipo <em>Cuneo</em>, raffigurato anche sulla stele di Lerici), i guerrieri liguri abbandonano progressivamente gli armamenti standardizzati di tipo oplitico-urbano per adottare una <strong>panoplia quasi identica a quella celtica e celtiberica</strong>: lunghi <strong>scudi ovali di tipo antico La Tène</strong> con umbone metallico (attestati precocemente nei contesti dei mercenari in Sicilia), <strong>spade lunghe in ferro</strong> o con pomo ad antenne atrofizzate (come sulla stele di Lerici), punte di lancia in ferro e cinturoni con placche metalliche a otto (documentati nelle sepolture armate di <em>Libarna</em> e <em>Rocca Grimalda</em>), al punto da indurre gli autori antichi a coniare per queste popolazioni l’etnonimo misto di <em>Celtoligures</em>.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGINA: RITI & CULTURA ==================== -->
+  <section id="pageRiti" aria-labelledby="ritiHeading" class="hidden flex-1 bg-paper" data-src="riti-cultura/"></section>
+
+  <!-- ==================== PAGINA: ROMANIZZAZIONE ==================== -->
+  <section id="pageRomanizzazione" aria-labelledby="romanizzazioneHeading" class="hidden flex-1 bg-paper" data-src="romanizzazione/"></section>
+
+  <!-- ==================== PAGINA 5: MUSEI & ITINERARI ==================== -->
+  <section id="pageMusei" aria-labelledby="museiHeading" class="hidden flex-1 bg-paper" data-src="musei-itinerari/"></section>
+
+  <!-- ==================== PAGINA 6: TRACCE GENETICHE ==================== -->
+  <section id="pageGenetica" aria-labelledby="geneticaHeading" class="hidden flex-1 bg-paper" data-src="tracce-genetiche/"></section>
+
+  <footer class="border-t border-rule bg-parchment/70 py-3 px-4 sm:px-8 text-[11px] text-muted">
+    <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span id="statusMessage">Sorgente dati: contenuti_mappa_liguri.csv</span>
+      <nav aria-label="Note legali" class="font-mono"><a href="privacy/">Privacy e cookie</a> · <a href="crediti/">Crediti e note legali</a> · Dati cartografici su richiesta: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></nav>
+    </div>
+  </footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/papaparse/papaparse.min.js"></script>
+
+  <script>
+    const CSV_DEFAULT_URL = "contenuti_mappa_liguri.csv";
+
+    const POPOLAZIONI_NON_LIGURI = new Set(["Celti", "Etruschi", "Greci", "Romani"]);
+
+    function getColorePopolazione(pop) {
+      const p = String(pop || "").trim();
+      if (p === "Celti") return "#8a5a00";
+      if (p === "Etruschi") return "#7b2d8e";
+      if (p === "Greci") return "#12124a";
+      if (p === "Romani") return "#3d4a75";
+      return "#b8290c";
+    }
+
+    const COLORI_MAPPA = { Celti: "#ff5230", Etruschi: "#ffb7d5", Greci: "#f3f4ff", Romani: "#12124a" };
+
+    function getSimboloCategoria(cat) {
+      const c = String(cat || "").trim().toLowerCase();
+      if (c === "deposito") return "triangolo";
+      if (c === "museo") return "casetta";
+      return "pallino";
+    }
+
+    function creaSvgCategoria(categoria, colore, size = 20) {
+      const forma = getSimboloCategoria(categoria);
+      const stroke = "#12124a";
+      const sw = 1.8;
+      if (forma === "triangolo") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,3 22,20 2,20" fill="${colore}" stroke="${stroke}" stroke-width="${sw}"/></svg>`;
+      }
+      if (forma === "casetta") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,3 22,11 19,11 19,21 5,21 5,11 2,11" fill="${colore}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/></svg>`;
+      }
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="${colore}" stroke="${stroke}" stroke-width="${sw}"/></svg>`;
+    }
+
+    const PERIOD_FILTERS_LIST = [
+      { id: "Tutti", label: "Tutti i periodi" },
+      { id: "Età del Bronzo", label: "Età del Bronzo", match: val => /età del bronzo/i.test(val) },
+      { id: "Età del Ferro", label: "Età del Ferro", match: val => /età del ferro/i.test(val) },
+      { id: "Età preromana", label: "Età preromana", match: val => /età preromana/i.test(val) }
+    ];
+
+    const TRIBU_LIGURI_DETTAGLIO = [
+      {
+        nome: "Statielli",
+        matchPopolazioni: ["Statielli"],
+        area: "Piemonte sud-orientale tra Tanaro, spartiacque Bormida–Belbo, crinale appenninico e spartiacque Scrivia–Orba",
+        territorio: "Occupavano un ampio comprensorio del Piemonte sud-orientale delimitato dal corso del Tanaro, dallo spartiacque tra Bormida e Belbo, dal crinale appenninico e dallo spartiacque Scrivia–Orba, corrispondente all'Acquese, al Monferrato meridionale e a parte dell'Alessandrino e dell'Astigiano, con centro fortificato principale in Carystum (area acquese).",
+        caratteri: "L'endoetnico rinvia alla radice indoeuropea *stā- / stare, legata all'idea di stanzialità e autoctonia. La cultura materiale si distingue per la parure bronzea con placche di cintura a «otto», bottoni conici e a scudetto, nonché per le scodelle-coperchio decorate internamente a raggiera con sostanza resinosa. Alleati dei Cartaginesi nella seconda guerra punica, subirono nel 173 a.C. la dura repressione del console Marco Popillio Lenate con parziale deportazione oltre il Po.",
+        influenze: "Posti sullo snodo strategico tra Tirreno e Pianura Padana lungo i corridoi fluviali di Bormida, Orba e Tanaro (con scali come Villa del Foro), assorbirono intensi apporti etruschi (ceramica etrusco-corinzia, iscrizioni, dadi), celtici e insubri (ceramica dipinta, fibule medio La Tène, perline vitree) e mediterranei (ceramica a vernice nera, kalathoi iberici, anelli con castone).",
+        economia: "L'economia integrava l'allevamento (bovini di piccola taglia in quota, ovicaprini e suini) e la policoltura cerealicola (orzo, miglio, farro, frumento, segale) con leguminose e raccolta di frutti spontanei. Rilevanti erano la lavorazione e la tintura della lana con la robbia, lo sfruttamento forestale, il commercio di miele, pelli, legname e schiavi verso gli scali costieri (Savona) e il mercenariato."
+      },
+      {
+        nome: "Bagienni",
+        matchPopolazioni: ["Vagienni (Bagienni)", "Bagienni"],
+        area: "Piemonte sud-occidentale tra il torrente Belbo a est e il Po a nord (Cuneese)",
+        territorio: "Stanziati nel Piemonte sud-occidentale tra il torrente Belbo a est e il corso del Po a nord, coprivano gran parte dell'attuale Cuneese, includendo centri e siti chiave quali Fossano, Montaldo di Mondovì, Breolungi, Narzole, Centallo e Valdieri.",
+        caratteri: "L'etnonimo è connesso alla radice *bhāgos («faggio», albero sacro). Rispetto ad altre compagini liguri mostrano un più marcato conservatorismo insediativo (sparsi per saxa) e produzioni vascolari autonome, come i caratteristici boccali da vino con presa a faccia umana stilizzata e rivestimento interno impermeabilizzante e aromatizzante in resina (la celebre pece nemeturica). Mantennero la fedeltà a Roma anche dopo la sconfitta di Canne (216 a.C.).",
+        influenze: "Coltivarono precoci rapporti transalpini lungo i bacini del Rodano e del Reno e significative aperture etrusche lungo la via del Tanaro — documentate dalle stele iscritte di Busca (VI sec. a.C.) e Mombasiglio (IV sec. a.C.) — conservando al contempo forte autonomia rispetto all'area golasecchiana e celtica e intrattenendo legami diretti con l'estremo Ponente (Intemelii).",
+        economia: "Accanto alle attività silvo-pastorali e all'agricoltura (coltivazione di cereali, inclusa la segale, e ortive), disponevano di importanti risorse minerarie nelle valli alpine del Cuneese, dove l'estrazione del rame e forse dell'oro è attestata sin dall'età del Bronzo, affiancata dall'invio regolare di mercenari verso gli scali della Liguria costiera."
+      },
+      {
+        nome: "Bagienni Montani (Ligures Montani)",
+        matchPopolazioni: ["Vagienni (Bagienni)", "Bagienni Montani"],
+        area: "Fasce montane e valli alpine interne del Cuneese e delle Alpi Marittime e Liguri",
+        territorio: "Occupa le fasce montane e le valli alpine più interne del Cuneese e delle Alpi Marittime e Liguri, configurandosi come una componente enucleata e distinta dal più ampio comprensorio bagienno pedemontano e di pianura.",
+        caratteri: "Presentavano un assetto socio-insediativo più marcatamente alpino e una netta contrapposizione politica rispetto ai Bagienni alleati di Roma: proseguirono infatti incursioni e razzie contro i Liguri Ingauni della costa anche dopo il 201 a.C., provocando dure campagne militari romane e deportazioni all'inizio del II secolo a.C. (179 a.C.).",
+        influenze: "Mantennero stretti legami con il versante transalpino e radicate tradizioni guerriere alpine, riflesse nelle incisioni rupestri con raffigurazioni di danze armate e nell'adozione di un armamento di matrice celtiberica e italica.",
+        economia: "L'economia poggiava sullo sfruttamento silvo-pastorale d'alta quota e delle risorse boschive (faggio, quercia, acero), integrate dal mercenariato e dalle razzie. In età tardo-repubblicana i fondi montani di quest'area furono inoltre interessati da sperimentazioni agricole avanzate, come quelle condotte dagli agronomi di origine etrusca Saserna."
+      },
+      {
+        nome: "Dectunini",
+        matchPopolazioni: ["Dectunini"],
+        area: "Tortonese e alta Valle Scrivia (destra Scrivia, colline tortonesi e fascia verso il Po)",
+        territorio: "Insediati nel Tortonese e nell'alta Valle Scrivia — tra la destra Scrivia, le colline tortonesi e la fascia di pianura verso il Po — avevano il loro fulcro nell'abitato d'altura di Dertona (Tortona, toponimo dal celtico *derco-, «luogo in vista/altura») e nell'avamposto di Libarna (Serravalle Scrivia).",
+        caratteri: "Dertona sviluppò precocemente i caratteri di un oppidum strutturato nella Liguria interna, mantenendo continuità insediativa anche durante le invasioni galliche. La cultura materiale si connota per le brocche biconiche in impasto a becco aperto e le grandi fibule in lamina di bronzo ad arco foliato decorato («tipo tortonese»). Gravitarono nell'orbita di Genua e furono alleati di Roma.",
+        influenze: "La posizione chiave sull'asse di collegamento tra Genova e Milano (Mediolanum) favorì una doppia convergenza culturale etrusco-genuate e golasecchiana/insubre, ben visibile nella metallurgia e nelle brocche a becco, rielaborazione locale in ambito celtico delle Schnabelkannen etrusche.",
+        economia: "Basavano la propria prosperità sul controllo e sul pedaggio dei traffici tra il mar Tirreno e la Pianura Padana, sull'agricoltura pedecollinare e di pianura e su un artigianato metallurgico altamente specializzato (tra cui spiccano le Maskenfibeln rinvenute a Libarna)."
+      },
+      {
+        nome: "Genuates",
+        matchPopolazioni: ["Genuati", "Genuates"],
+        area: "Golfo di Genova e immediato entroterra appenninico (val Polcevera, val Bisagno, alta valle Scrivia e Valbrevenna)",
+        territorio: "Controllavano l'arco del Golfo di Genova e il suo immediato entroterra appenninico, comprendendo la val Polcevera, la val Bisagno, l'alta valle Scrivia e la Valbrevenna.",
+        caratteri: "Genua rappresentò l'unico centro costiero ligure con marcata vocazione urbana ed emporica, raccordato a una rete di castellari dell'entroterra. Strinsero un trattato paritario (foedus aequum) con Roma intorno al 240 a.C. e restarono fedeli all'alleanza durante la seconda guerra punica, subendo per questo la distruzione della città ad opera del cartaginese Magone nel 205 a.C.",
+        influenze: "Fin dall'VIII–VII secolo a.C. una forte componente etrusca (proveniente da centri tirrenici quali Caere e Populonia) trasformò Genua in un emporio aperto ai traffici tirrenici, greco-massalioti, italici e iberici, innestato su una solida base onomastica e identitaria celto-ligure.",
+        economia: "Fondata sul commercio marittimo e sullo smistamento tra Mediterraneo e piano padano (importazione di vino, ceramiche fini e unguenti; esportazione di metalli, legname e prodotti pastorali), mentre nell'entroterra — come documenta la Tavola di Polcevera — prevalevano la piccola proprietà agricola e l'uso comunitario di pascoli e boschi (compascua)."
+      },
+      {
+        nome: "Sabates",
+        matchPopolazioni: ["Sabates"],
+        area: "Comprensorio del Savonese incentrato su Vada Sabatia (Vado Ligure) e Savo (Savona), fino alla Val Bormida",
+        territorio: "Occupavano il comprensorio del Savonese imperniato sugli scali di Vada Sabatia (Vado Ligure) e Savo (Savona), articolato su una fitta rete di castellari retrocostieri e d'entroterra (Bergeggi, Sant'Antonino di Perti, Monte Trabocchetto) in diretto collegamento con la Val Bormida.",
+        caratteri: "Mostrarono una lunga continuità con gli insediamenti d'altura dell'età del Bronzo, integrando funzionalmente gli approdi costieri con gli abitati arroccati. Durante la seconda guerra punica gravitarono nell'orbita cartaginese, alleandosi con Magone nel 205 a.C. in funzione antiromana e antigenuate.",
+        influenze: "Svilupparono stretti contatti con il mondo punico (attestati da monete cartaginesi e sarde e dal reclutamento mercenario) e scambi costanti con gli Statielli dell'entroterra piemontese lungo la direttrice della Val Bormida.",
+        economia: "L'economia abbinava attività portuali e marittime (reclutamento di mercenari e mercato degli schiavi) alla produzione del sale nella piana di Vado Ligure, alla coltivazione di cereali resistenti (orzo, miglio, panico), alla raccolta boschiva — come le ghiande a uso alimentare documentate a Bergeggi — e al transito di metalli lungo la Bormida."
+      },
+      {
+        nome: "Ingauni",
+        matchPopolazioni: ["Ingauni"],
+        area: "Liguria di Ponente, piana di Albenga (Albingaunum) e abitati d'altura limitrofi",
+        territorio: "Stanziati nella Liguria di Ponente, avevano il proprio fulcro nella fertile piana di Albenga (Albingaunum) e nella corona di abitati d'altura e vallivi retrostanti.",
+        caratteri: "Caratterizzati da una spiccata proiezione marittima e navale, dopo un iniziale schieramento filo-punico durante la guerra annibalica stipularono nel 201 a.C. un foedus con Roma anche per garantirsi protezione contro le ricorrenti incursioni dei Bagienni Montani.",
+        influenze: "Inseriti pienamente nelle rotte costiere dirette verso la Gallia, intrattennero intensi scambi con i circuiti commerciali tirrenici, cartaginesi e greco-massalioti.",
+        economia: "Poggiava sul commercio marittimo, sulla navigazione costiera e d'altura, sul reclutamento di mercenari e sullo sfruttamento agricolo intensivo della piana albenganese."
+      },
+      {
+        nome: "Intemelii",
+        matchPopolazioni: ["Intemelii"],
+        area: "Estremo Ponente ligure, Ventimiglia (Albintimilium) e abitati d'altura tra Sanremo e Bordighera",
+        territorio: "Insediati nell'estremo Ponente ligure, facevano capo al centro di Ventimiglia (Albintimilium) e a un sistema di abitati d'altura retrocostieri compresi tra Sanremo e Bordighera.",
+        caratteri: "Definirono una precisa identità territoriale a partire dal IV secolo a.C., mantenendo stretti e continui collegamenti attraverso i valichi alpini con l'interno cuneese abitato dai Bagienni.",
+        influenze: "Subirono la pressione e l'influsso dell'espansione greco-massaliota lungo la costa provenzale (Antipolis e Nikaia), partecipando al contempo alle reti commerciali cartaginesi del Mediterraneo nord-occidentale.",
+        economia: "Combinava i traffici marittimi e portuali, la pesca e lo sfruttamento delle risorse costiere con la raccolta e l'imbarco di contingenti mercenari provenienti dall'area alpina e cuneese."
+      },
+      {
+        nome: "Tigulli",
+        matchPopolazioni: ["Tigulli"],
+        area: "Golfo del Tigullio (Liguria centro-orientale), fascia costiera (Chiavari, Rapallo, Zoagli) e rilievi appenninici",
+        territorio: "Distribuita nel Golfo del Tigullio nella Liguria centro-orientale, la compagine tigulla abbracciava la fascia costiera tra Chiavari, Rapallo e Zoagli e i rilievi appenninici retrostanti, presidiati dai castellari di Uscio, Camogli e Case Cordona.",
+        caratteri: "Tra Bronzo finale e prima età del Ferro conobbero una precoce aggregazione nella piana di Chiavari, documentata dalla celebre necropoli articolata per gruppi parentelari, cui seguì dal V secolo a.C. il ritorno al sistema diffuso dei castellari d'altura lungo i crinali.",
+        influenze: "Parteciparono fin dall'età arcaica agli scambi tirrenici ed etruschi lungo la rotta marittima verso Genova, conservando al tempo stesso specifiche tradizioni funerarie e produzioni ceramiche locali (impasti caratterizzati da inclusi di gabbro).",
+        economia: "Basata su una stretta integrazione tra costa ed entroterra: agricoltura e produzione del sale nella piana di Chiavari, attività silvo-pastorali, taglio selettivo del legname (carpino nero, maggiociondolo, quercia) e lavorazione ceramica nei castellari montani."
+      },
+      {
+        nome: "Apuani",
+        matchPopolazioni: ["Apuani"],
+        area: "Estremo Levante ligure e Toscana nord-occidentale (Lunigiana, Garfagnana, Versilia e Alpi Apuane)",
+        territorio: "Occupavano l'estremo Levante ligure e la Toscana nord-occidentale — tra Lunigiana, Garfagnana, Versilia e Alpi Apuane — controllando l'importante scalo fluviale di Ameglia alla foce del fiume Magra.",
+        caratteri: "Dotati di spiccata bellicosità e coesione militare, si espansero verso l'Etruria nord-occidentale opponendo una lunga e tenace resistenza a Roma tra il III e gli inizi del II secolo a.C., fino alla sconfitta definitiva e alla deportazione di massa nel Sannio (180 a.C.).",
+        influenze: "Insediati in un'area di cerniera tra mondo ligure ed etrusco, assimilarono precocemente modelli culturali e alfabetici tirrenici, come attestano le statue-stele della Lunigiana con iscrizioni e onomastica celto-ligure etruschizzata.",
+        economia: "Alternavano la pastorizia e l'economia montana sulle Alpi Apuane al controllo strategico dello scalo del Magra (navigabile fino ad Aulla) e delle vie transappenniniche verso le valli del Taro e dell'Enza, snodo vitale tra Tirreno e area padana."
+      },
+      {
+        nome: "Gruppi appenninici padani (Veleiates, Ilvates, Celines, Anares/Anamares)",
+        matchPopolazioni: ["Veleiates", "Ilvates", "Celines", "Anares", "Anamares", "Gruppi appenninici padani"],
+        area: "Versante settentrionale dell'Appennino tra Oltrepò pavese e Piacentino (valli di Staffora, Tidone e Trebbia)",
+        territorio: "Distribuiti sul versante settentrionale dell'Appennino tra Oltrepò pavese e Piacentino, lungo le valli di Staffora, Tidone e Trebbia: i Veleiates erano verosimilmente stanziati sulla destra Trebbia, gli Ilvates nell'Appennino limitrofo, i Celines forse presso Clastidium (Casteggio) e gli Anares/Anamares nella fascia cispadana verso il Po.",
+        caratteri: "L'organizzazione territoriale si fondava su un sistema di castellari d'altura (tra cui Guardamonte, Zavattarello e Pianello Val Tidone) interessati da fasi alterne di abbandono e rioccupazione tra l'età del Bronzo e la media età del Ferro.",
+        influenze: "Costituivano un'area di cerniera aperta verso la Pianura Padana, caratterizzata da marcati influssi golasecchiani e insubri riscontrabili soprattutto nella metallurgia e negli ornamenti personali, come le tipiche borchie in bronzo del Piacentino.",
+        economia: "Univa le attività silvo-pastorali d'altura al controllo dei traffici a lunga distanza lungo gli assi fluviali Trebbia–Po e attraverso il Passo Cento Croci, collegamento diretto tra la valle del Vara–Magra e l'Emilia occidentale."
+      }
+    ];
+
+    const TRIBU_DESC = Object.fromEntries(
+      TRIBU_LIGURI_DETTAGLIO.flatMap(t => [
+        [t.nome, `${t.territorio} ${t.caratteri}`],
+        ...(t.matchPopolazioni || []).map(alias => [alias, `${t.territorio} ${t.caratteri}`])
+      ])
+    );
+
+    let dataset = [];
+    let categoriaAttiva = "Tutte";
+    let popolazioneAttiva = "Tutte";
+    let periodoAttivo = "Tutti";
+    let queryRicerca = "";
+    let sitoSelezionatoId = null;
+
+    function resettaTuttiFiltri() {
+      categoriaAttiva = "Tutte";
+      popolazioneAttiva = "Tutte";
+      periodoAttivo = "Tutti";
+      queryRicerca = "";
+      const searchEl = document.getElementById("searchInput");
+      if (searchEl) searchEl.value = "";
+    }
+
+    const SITE_URL = "https://antichiliguri.it/";
+    const PAGE_MAP = {
+      atlas: { elId: "pageAtlas", hash: "#atlas", path: "./", title: "Antichi Liguri — Atlante storico-archeologico interattivo", desc: "Atlante interattivo degli antichi Liguri: mappa di oltre 90 luoghi, tribù, cronologia, fonti, musei e tracce genetiche della Liguria preromana." },
+      origini: { elId: "pageOrigini", hash: "#origini", path: "origini/", title: "Origini dei Liguri: fonti greche e latine | Antichi Liguri", desc: "Le origini dei Liguri tra mito e storia: Esiodo, Erodoto, Strabone e le fonti greche e latine sugli antichi Liguri e la loro provenienza." },
+      tribu: { elId: "pageTribu", hash: "#tribu-territori", path: "tribu-territori/", title: "Tribù liguri e territori: Statielli, Vagienni, Tigulli | Antichi Liguri", desc: "Le tribù liguri e i loro territori: Statielli, Vagienni, Sabates, Tigulli, Ingauni e Intemelii tra Alpi, Appennino e mare, con mappa e schede." },
+      cronologia: { elId: "pageCronologia", hash: "#cronologia", path: "cronologia/", title: "Cronologia dei Liguri: Bronzo, Ferro e Roma | Antichi Liguri", desc: "Cronologia degli antichi Liguri: dall’età del Bronzo all’età del Ferro, fino all’incontro con Roma. Fasi, ripostigli e abitati." },
+      rotte: { elId: "pageRotte", hash: "#rotte-scambi", path: "rotte-scambi/", title: "Rotte e scambi dei Liguri: vie d’acqua e passi | Antichi Liguri", desc: "Rotte e scambi degli antichi Liguri: vie d’acqua, passi alpini e appenninici, commerci di metalli e cultura materiale nel Mediterraneo." },
+      riti: { elId: "pageRiti", hash: "#riti-cultura", path: "riti-cultura/", title: "Riti e cultura dei Liguri: necropoli e stele | Antichi Liguri", desc: "Riti e cultura dei Liguri: necropoli, statue stele e simboli del mondo religioso e funerario della Liguria preromana." },
+      romanizzazione: { elId: "pageRomanizzazione", hash: "#romanizzazione", path: "romanizzazione/", title: "Romanizzazione della Liguria: guerre e strade | Antichi Liguri", desc: "La romanizzazione della Liguria: guerre liguri, strade consolari, colonie romane e trasformazioni del territorio ligure." },
+      musei: { elId: "pageMusei", hash: "#musei-itinerari", path: "musei-itinerari/", title: "Musei archeologici sui Liguri e itinerari | Antichi Liguri", desc: "Musei e parchi archeologici sui Liguri: collezioni, stele e itinerari di visita per scoprire la Liguria preromana, con mappa dei luoghi." },
+      genetica: { elId: "pageGenetica", hash: "#tracce-genetiche", path: "tracce-genetiche/", title: "Genetica dei Liguri antichi: Cavalli-Sforza e Piazza | Antichi Liguri", desc: "Tracce genetiche dei Liguri antichi: le ricerche di Cavalli-Sforza e Piazza sulla geografia dei geni e la continuità preromana in area ligure." }
+    };
+
+    const map = L.map("map", {
+      center: [44.45, 8.45],
+      zoom: 8,
+      zoomControl: true
+    });
+
+    map.createPane("coste").style.zIndex = 200;
+    fetch("coste.json").then(r => r.json()).then(g => L.geoJSON(g, {
+      pane: "coste", interactive: false,
+      style: { fillColor: "#4e54f0", fillOpacity: 1, color: "#ffb7d5", weight: 1.5 }
+    }).addTo(map));
+
+    /* mappa stradale OpenStreetMap: si carica solo dopo il consenso esplicito */
+    map.createPane("osm").style.zIndex = 250;
+    let osm = null, osmAttivo = false, osmChiesto = false;
+    const CHIAVE = "osm-consenso";
+    const leggi = () => { try { return sessionStorage.getItem(CHIAVE); } catch (e) { return null; } };
+    const scrivi = v => { try { sessionStorage.setItem(CHIAVE, v); } catch (e) {} };
+    const card = document.getElementById("osmCard"), toggle = document.getElementById("osmToggle");
+    function dissolvenza() {
+      const z = map.getZoom(), v = osmAttivo ? Math.max(0, Math.min(1, (z - 10) / 2)) : 0;
+      map.getPane("osm").style.opacity = v;
+      document.body.classList.toggle("osm-on", v > 0);
+      toggle.setAttribute("aria-pressed", osmAttivo);
+      toggle.textContent = osmAttivo ? "Mappa stradale: sì" : "Mappa stradale: no";
+      if (!osmAttivo && !osmChiesto && z >= 10 && leggi() === null) { card.hidden = false; }
+    }
+    function attivaOsm() {
+      if (!osm) {
+        osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          pane: "osm", minZoom: 10, maxZoom: 19, opacity: 0.6,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        });
+      }
+      osm.addTo(map); osmAttivo = true; scrivi("1"); card.hidden = true; dissolvenza();
+    }
+    function disattivaOsm(v) {
+      if (osm) map.removeLayer(osm);
+      osmAttivo = false; osmChiesto = true; scrivi(v || "0"); card.hidden = true; dissolvenza();
+    }
+    document.getElementById("osmSi").addEventListener("click", attivaOsm);
+    document.getElementById("osmNo").addEventListener("click", () => disattivaOsm("0"));
+    toggle.addEventListener("click", () => { if (osmAttivo) disattivaOsm("0"); else if (map.getZoom() >= 10 || true) { card.hidden = false; card.focus(); } });
+    map.on("zoom zoomend", dissolvenza);
+    if (leggi() === "1") attivaOsm(); else dissolvenza();
+
+    const markersLayer = L.layerGroup().addTo(map);
+    const markersById = {};
+
+    function mostraPaginaBase(pagina, aggiornaHash = true) {
+      const targetKey = PAGE_MAP[pagina] ? pagina : "atlas";
+      if (targetKey !== "atlas") {
+        resettaTuttiFiltri();
+        if (dataset.length > 0) {
+          aggiornaTutto(false);
+        }
+      }
+      Object.entries(PAGE_MAP).forEach(([key, cfg]) => {
+        const section = document.getElementById(cfg.elId);
+        if (section) {
+          section.classList.toggle("hidden", key !== targetKey);
+        }
+      });
+
+      document.querySelectorAll("nav .nav-link").forEach(link => {
+        const isCurrent = link.getAttribute("data-page") === targetKey;
+        if (isCurrent) {
+          link.classList.add("bg-[#F6F1E7]", "text-[#1E1B18]", "font-medium");
+          link.classList.remove("text-[#E6DEC8]", "border", "border-[#574D40]");
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.classList.remove("bg-[#F6F1E7]", "text-[#1E1B18]", "font-medium");
+          link.classList.add("text-[#E6DEC8]", "border", "border-[#574D40]");
+          link.removeAttribute("aria-current");
+        }
+      });
+
+      document.title = PAGE_MAP[targetKey].title;
+      const md = document.querySelector('meta[name="description"]'); if (md) md.content = PAGE_MAP[targetKey].desc;
+      const cn = document.querySelector('link[rel="canonical"]'); if (cn) cn.href = SITE_URL + (PAGE_MAP[targetKey].path === "./" ? "" : PAGE_MAP[targetKey].path);
+      if (aggiornaHash) {
+        history.pushState({ p: targetKey }, "", PAGE_MAP[targetKey].path);
+      }
+      if (targetKey === "atlas") {
+        setTimeout(() => { map.invalidateSize(); if (!map._vistaOk) vistaIniziale(); }, 60);
+      } else if (targetKey === "tribu") {
+        renderSezioneTribu();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest(".nav-link");
+      if (link) {
+        e.preventDefault();
+        const pg = link.getAttribute("data-page") || "atlas";
+        mostraPagina(pg);
+      }
+    });
+
+    async function mostraPagina(pagina, aggiornaHash = true) {
+      const key = PAGE_MAP[pagina] ? pagina : "atlas";
+      const sec = document.getElementById(PAGE_MAP[key].elId);
+      if (sec && sec.dataset.src && !sec.dataset.caricata) {
+        try {
+          const r = await fetch(sec.dataset.src);
+          if (!r.ok) throw new Error(r.status);
+          const doc = new DOMParser().parseFromString(await r.text(), "text/html");
+          sec.innerHTML = doc.getElementById(PAGE_MAP[key].elId).innerHTML;
+          sec.dataset.caricata = "1";
+          if (key === "musei") renderSezioneMusei();
+        } catch (e) { location.href = PAGE_MAP[key].path; return; }
+      }
+      document.getElementById("presentazione").classList.toggle("hidden", key !== "atlas");
+      mostraPaginaBase(key, aggiornaHash);
+    }
+    window.addEventListener("popstate", () => {
+      const k = Object.keys(PAGE_MAP).find(x => x !== "atlas" && location.pathname.endsWith("/" + PAGE_MAP[x].path)) || "atlas";
+      mostraPagina(k, false);
+    });
+    (function avvio() {
+      const vecchio = Object.entries(PAGE_MAP).find(([, c]) => c.hash === location.hash && c.hash !== "#atlas");
+      if (vecchio) { location.replace(new URL(PAGE_MAP[vecchio[0]].path, document.baseURI).href); return; }
+      const iniziale = document.body.dataset.page || "atlas";
+      if (iniziale !== "atlas") mostraPagina(iniziale, false);
+    })();
+
+    function filtraDaSezione(tipoFiltro) {
+      resettaTuttiFiltri();
+      if (tipoFiltro === "bronzo") {
+        periodoAttivo = "Età del Bronzo";
+      } else if (tipoFiltro === "ferro") {
+        periodoAttivo = "Età del Ferro";
+      } else if (tipoFiltro === "preromana") {
+        periodoAttivo = "Età preromana";
+      }
+      mostraPagina("atlas");
+      aggiornaTutto(true);
+    }
+
+    function filtraDaPopolazione(popName) {
+      resettaTuttiFiltri();
+      popolazioneAttiva = popName || "Tutte";
+      mostraPagina("atlas");
+      aggiornaTutto(true);
+    }
+
+    function apriSitoInAtlas(id) {
+      resettaTuttiFiltri();
+      sitoSelezionatoId = id;
+      mostraPagina("atlas");
+      mostraTab("detail");
+      aggiornaTutto();
+      setTimeout(() => centraSuSito(id), 120);
+    }
+
+    function normalizzaRighe(rows) {
+      return rows
+        .map((row, idx) => {
+          const clean = {};
+          Object.keys(row || {}).forEach(k => {
+            const nk = String(k || "").replace(/^\uFEFF/, "").trim().toLowerCase();
+            const val = row[k];
+            clean[nk] = val === null || val === undefined ? "" : String(val).trim();
+          });
+
+          const rawLat = clean.latitudine || clean.lat || "";
+          const rawLon = clean.longitudine || clean.lon || "";
+          const descEstesa = clean.descrizione || clean.testo_storico || "";
+          const cronologia = clean.fondazione || clean.periodo || "";
+          const pop = clean.popolazione || clean.tribu_ligure || "Statielli";
+
+          return {
+            id: clean.id || `LIG-${String(idx + 1).padStart(3, "0")}`,
+            nome: clean.nome || "Sito senza nome",
+            categoria: clean.categoria || "Insediamento",
+            popolazione: pop,
+            periodo: cronologia,
+            lat: parseFloat(rawLat.replace(",", ".")),
+            lon: parseFloat(rawLon.replace(",", ".")),
+            testo_storico: descEstesa,
+            fonti: clean.fonti || ""
+          };
+        })
+        .filter(r => !isNaN(r.lat) && !isNaN(r.lon));
+    }
+
+    function applicaDataset(righeValide, fonteLabel) {
+      dataset = righeValide;
+      resettaTuttiFiltri();
+      sitoSelezionatoId = dataset[0]?.id || null;
+      document.getElementById("statusMessage").textContent = `Sorgente dati: ${fonteLabel} (${dataset.length} luoghi)`;
+      renderSezioneTribu();
+      renderSezioneMusei();
+      aggiornaTutto();
+
+      if (dataset.length > 0) {
+        vistaIniziale();
+      }
+    }
+
+    function vistaIniziale() {
+      if (map.getSize().x === 0) return;
+      map._vistaOk = true;
+      const largo = window.innerWidth > 900;
+      map.fitBounds([[43.75, 6.9], [45.15, 10.1]], { paddingTopLeft: [largo ? 260 : 10, 80], paddingBottomRight: [largo ? 240 : 10, 150] });
+    }
+
+    function caricaCsvDaUrl(url = CSV_DEFAULT_URL) {
+      fetch(`${url}?t=${Date.now()}`)
+        .then(res => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.text();
+        })
+        .then(csvText => {
+          Papa.parse(csvText, {
+            header: true,
+            skipEmptyLines: true,
+            complete: function (results) {
+              const righeValide = normalizzaRighe(results.data);
+              applicaDataset(righeValide, url);
+            }
+          });
+        })
+        .catch(() => {
+          document.getElementById("statusMessage").textContent =
+            `Impossibile caricare ${url}.`;
+          aggiornaTutto();
+        });
+    }
+
+    function getPopolazioniOrdinate() {
+      const counts = {};
+      dataset.forEach(d => {
+        const p = d.popolazione || "Statielli";
+        counts[p] = (counts[p] || 0) + 1;
+      });
+      return Object.entries(counts)
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "it"))
+        .map(([name, count]) => ({ name, count }));
+    }
+
+    function buildCardPopolazione(item) {
+      const aliases = item.matchPopolazioni && item.matchPopolazioni.length > 0 ? item.matchPopolazioni : [item.nome];
+      const matches = dataset.filter(d => aliases.includes(d.popolazione));
+      const count = matches.length;
+      const sampleNames = matches.slice(0, 6).map(x => x.nome).join(", ");
+      const primaryPopFilter = matches.length > 0 ? matches[0].popolazione : aliases[0];
+      const colore = getColorePopolazione(primaryPopFilter);
+      return `
+        <article class="historical-card p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest" style="color:${colore}">
+                <span class="inline-block w-2 h-2 rounded-full" style="background:${colore}"></span>
+                Tribù ligure
+              </span>
+              <span class="text-xs font-mono text-muted">${count} ${count === 1 ? "luogo" : "luoghi"}</span>
+            </div>
+            <h4 class="font-serif text-2xl sm:text-[26px] font-medium text-ink leading-snug mb-1.5">${item.nome}</h4>
+            <div class="text-xs font-mono text-muted mb-4 pb-3 border-b border-rule/70">${item.area}</div>
+            <div class="space-y-3 text-sm text-ink/90 leading-relaxed">
+              <p><strong class="font-mono text-[11px] uppercase tracking-wider text-terracotta">Territorio:</strong> ${item.territorio}</p>
+              <p><strong class="font-mono text-[11px] uppercase tracking-wider text-bronze">Caratteri distintivi:</strong> ${item.caratteri}</p>
+              <p><strong class="font-mono text-[11px] uppercase tracking-wider text-maritime">Influenze:</strong> ${item.influenze}</p>
+              <p><strong class="font-mono text-[11px] uppercase tracking-wider text-[#2F664A]">Economia:</strong> ${item.economia}</p>
+            </div>
+            ${sampleNames ? `<p class="mt-4 pt-3 border-t border-rule/60 text-xs text-muted leading-relaxed"><strong class="font-mono uppercase text-[10px] tracking-wider">Luoghi nel regesto:</strong> ${sampleNames}${matches.length > 6 ? "…" : ""}</p>` : ""}
+          </div>
+          <div class="mt-5 pt-3 border-t border-rule flex items-center justify-between">
+            <span class="text-[11px] font-mono text-muted">${count > 0 ? "Schede collegate su Atlas" : "Inquadramento storico-geografico"}</span>
+            ${count > 0 ? `
+              <button type="button" onclick="filtraDaPopolazione('${primaryPopFilter.replace(/'/g, "\'")}')" class="text-xs font-mono uppercase tracking-wider text-terracotta hover:text-ink transition">
+                Vedi su mappa (${count}) &rarr;
+              </button>
+            ` : `
+              <a href="./" data-page="atlas" class="nav-link text-xs font-mono uppercase tracking-wider text-terracotta hover:text-ink transition">
+                Esplora mappa &rarr;
+              </a>
+            `}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSezioneTribu() {
+      const liguriGrid = document.getElementById("tribuLiguriGrid");
+      if (liguriGrid) {
+        liguriGrid.innerHTML = TRIBU_LIGURI_DETTAGLIO.map(t => buildCardPopolazione(t)).join("");
+      }
+    }
+
+    function renderSezioneMusei() {
+      const grid = document.getElementById("museiCardsGrid");
+      if (!grid) return;
+      const musei = dataset.filter(d => d.categoria === "Museo");
+      if (musei.length === 0) {
+        grid.innerHTML = `<div class="historical-card p-6 text-sm text-muted">Nessun museo censito nel dataset.</div>`;
+        return;
+      }
+      grid.innerHTML = musei.map(m => {
+        const colore = getColorePopolazione(m.popolazione);
+        return `
+          <article class="historical-card p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[10px] font-mono uppercase tracking-widest text-[#2F664A]">Museo</span>
+                <span class="text-[10px] font-mono text-muted">${m.id}</span>
+              </div>
+              <h2 class="font-serif text-xl font-medium text-ink mb-1.5">${m.nome}</h2>
+              <div class="text-xs font-mono mb-2" style="color:${colore}">${m.popolazione}</div>
+              ${m.periodo ? `<div class="text-xs text-muted mb-3">Fondazione / Collezioni: ${m.periodo}</div>` : ""}
+              <p class="text-xs text-ink/85 leading-relaxed line-clamp-4">${m.testo_storico || "Scheda museale del dataset."}</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-rule flex items-center justify-between">
+              <span class="text-[11px] font-mono text-muted">${m.lat.toFixed(4)}° N, ${m.lon.toFixed(4)}° E</span>
+              <button type="button" onclick="apriSitoInAtlas('${m.id}')" class="text-xs font-mono uppercase tracking-wider text-terracotta hover:text-ink transition">
+                Scheda &amp; mappa &rarr;
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderFiltri() {
+      const catContainer = document.getElementById("categoryFilters");
+      const categorie = ["Tutte", "Insediamento", "Deposito", "Museo"];
+      const activePopColor = popolazioneAttiva !== "Tutte" ? getColorePopolazione(popolazioneAttiva) : "#12124a";
+
+      catContainer.innerHTML = `<span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Categoria:</span>` +
+        categorie.map(cat => {
+          const isActive = cat === categoriaAttiva;
+          const symbol = cat === "Tutte"
+            ? ""
+            : `<span class="inline-flex shrink-0">${creaSvgCategoria(cat, isActive ? "#f3f4ff" : activePopColor, 13)}</span>`;
+          return `
+            <button
+              type="button"
+              data-cat="${cat}"
+              class="filter-btn inline-flex items-center gap-1.5 px-2.5 py-1 text-xs border transition ${
+                isActive ? "bg-ink text-paper border-ink font-medium" : "bg-panel text-ink border-rule hover:border-ink"
+              }"
+            >
+              ${symbol}
+              <span>${cat}</span>
+            </button>
+          `;
+        }).join("");
+
+      catContainer.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          categoriaAttiva = btn.getAttribute("data-cat");
+          aggiornaTutto();
+        });
+      });
+
+      const popContainer = document.getElementById("populationFilters");
+      const popsOrdinate = getPopolazioniOrdinate();
+      const allPopButtons = [
+        { name: "Tutte", count: dataset.length },
+        ...popsOrdinate
+      ];
+
+      popContainer.innerHTML = `<span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Popolazione:</span>` +
+        allPopButtons.map(p => {
+          const isActive = p.name === popolazioneAttiva;
+          const col = p.name === "Tutte" ? "#12124a" : getColorePopolazione(p.name);
+          const dot = p.name === "Tutte"
+            ? ""
+            : `<span class="inline-block w-2 h-2 rounded-full shrink-0" style="background:${isActive ? "#f3f4ff" : col}"></span>`;
+          return `
+            <button
+              type="button"
+              data-pop="${p.name.replace(/"/g, "&quot;")}"
+              class="pop-btn inline-flex items-center gap-1.5 px-2 py-0.5 text-[11px] border transition ${
+                isActive ? "text-paper font-medium" : "bg-panel text-ink border-rule hover:border-ink"
+              }"
+              style="${isActive ? `background:${col};border-color:${col};` : ""}"
+            >
+              ${dot}
+              <span>${p.name}</span>
+              <span class="opacity-80 font-mono text-[10px]">(${p.count})</span>
+            </button>
+          `;
+        }).join("");
+
+      popContainer.querySelectorAll(".pop-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          popolazioneAttiva = btn.getAttribute("data-pop");
+          aggiornaTutto(true);
+        });
+      });
+
+      const periodContainer = document.getElementById("periodFilters");
+      periodContainer.innerHTML = `<span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1">Periodo fondazione:</span>` +
+        PERIOD_FILTERS_LIST.map(p => {
+          const isActive = p.id === periodoAttivo;
+          const count = p.id === "Tutti"
+            ? dataset.length
+            : dataset.filter(d => p.match(d.periodo)).length;
+          return `
+            <button
+              type="button"
+              data-period="${p.id}"
+              class="period-btn inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] border transition ${
+                isActive ? "bg-bronze text-paper border-bronze font-medium" : "bg-panel text-ink border-rule hover:border-ink"
+              }"
+            >
+              <span>${p.label}</span>
+              <span class="opacity-80 font-mono text-[10px]">(${count})</span>
+            </button>
+          `;
+        }).join("");
+
+      periodContainer.querySelectorAll(".period-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          periodoAttivo = btn.getAttribute("data-period");
+          aggiornaTutto(true);
+        });
+      });
+
+      const hasActiveFilter =
+        categoriaAttiva !== "Tutte" ||
+        popolazioneAttiva !== "Tutte" ||
+        periodoAttivo !== "Tutti" ||
+        queryRicerca.trim() !== "";
+      const resetBtn = document.getElementById("resetFiltersBtn");
+      if (hasActiveFilter) {
+        resetBtn.classList.remove("hidden");
+      } else {
+        resetBtn.classList.add("hidden");
+      }
+    }
+
+    function getDatiFiltrati() {
+      const periodObj = PERIOD_FILTERS_LIST.find(p => p.id === periodoAttivo);
+      return dataset.filter(item => {
+        const matchCat = categoriaAttiva === "Tutte" || item.categoria === categoriaAttiva;
+        const matchPop = popolazioneAttiva === "Tutte" || item.popolazione === popolazioneAttiva;
+        const matchPeriodo =
+          periodoAttivo === "Tutti" || !periodObj || !periodObj.match
+            ? true
+            : periodObj.match(item.periodo);
+
+        const q = queryRicerca.trim().toLowerCase();
+        const matchQuery = !q || [
+          item.id,
+          item.nome,
+          item.categoria,
+          item.popolazione,
+          item.periodo,
+          item.testo_storico,
+          item.fonti
+        ].some(field => (field || "").toLowerCase().includes(q));
+
+        return matchCat && matchPop && matchPeriodo && matchQuery;
+      });
+    }
+
+    function renderMappa(datiFiltrati) {
+      markersLayer.clearLayers();
+      Object.keys(markersById).forEach(k => delete markersById[k]);
+
+      datiFiltrati.forEach(item => {
+        const colore = getColorePopolazione(item.popolazione);
+        const isSelected = item.id === sitoSelezionatoId;
+        const size = isSelected ? 26 : 20;
+
+        const icon = L.divIcon({
+          html: `<div class="custom-pin" style="width:${size}px;height:${size}px;">${creaSvgCategoria(item.categoria, COLORI_MAPPA[item.popolazione] || "#ffd43a", size)}</div>`,
+          className: "",
+          iconSize: [size, size],
+          iconAnchor: [size / 2, size / 2]
+        });
+
+        const marker = L.marker([item.lat, item.lon], {
+          icon,
+          zIndexOffset: isSelected ? 1000 : 0
+        });
+
+        marker.bindPopup(`
+          <div class="min-w-[205px]">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-muted">${item.categoria}</div>
+            <div class="font-serif text-base font-medium text-ink mt-0.5">${item.nome}</div>
+            <div class="text-[11px] font-medium mt-0.5" style="color:${colore}">${item.popolazione}</div>
+            ${item.periodo ? `<div class="text-[10px] font-mono text-muted mt-0.5">${item.periodo}</div>` : ""}
+          </div>
+        `);
+
+        marker.on("click", () => {
+          sitoSelezionatoId = item.id;
+          mostraTab("detail");
+          renderMappa(datiFiltrati);
+          renderDettaglio(datiFiltrati);
+          renderElenco(datiFiltrati);
+          markersById[item.id]?.openPopup();
+        });
+
+        markersById[item.id] = marker;
+        markersLayer.addLayer(marker);
+      });
+    }
+
+    function renderDettaglio(datiFiltrati = dataset) {
+      const container = document.getElementById("detailView");
+      const badgeId = document.getElementById("activeIdBadge");
+      const item = datiFiltrati.find(d => d.id === sitoSelezionatoId)
+        || dataset.find(d => d.id === sitoSelezionatoId)
+        || datiFiltrati[0]
+        || dataset[0];
+
+      if (!item) {
+        badgeId.textContent = "—";
+        container.innerHTML = `<p class="text-sm text-muted">Nessun luogo disponibile per i filtri selezionati.</p>`;
+        return;
+      }
+
+      if (sitoSelezionatoId !== item.id && datiFiltrati.length > 0) {
+        sitoSelezionatoId = item.id;
+      }
+
+      badgeId.textContent = item.id || "";
+      const colore = getColorePopolazione(item.popolazione);
+
+      const paragrafi = (item.testo_storico || "")
+        .split(/\n+/)
+        .filter(p => p.trim().length > 0)
+        .map(p => `<p class="mb-4 leading-relaxed text-[15px] text-ink/90">${p}</p>`)
+        .join("");
+
+      container.innerHTML = `
+        <article>
+          <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider mb-2" style="color:${colore}">
+            ${creaSvgCategoria(item.categoria, colore, 15)}
+            <span>${item.categoria}</span>
+          </div>
+
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink leading-snug">
+            ${item.nome}
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-5 py-3.5 border-y border-rule text-xs">
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-muted">Popolazione</div>
+              <div class="font-medium mt-0.5" style="color:${colore}">${item.popolazione || "—"}</div>
+            </div>
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-muted">Fondazione</div>
+              <div class="font-medium text-ink mt-0.5">${item.periodo || "—"}</div>
+            </div>
+            <div class="sm:col-span-2">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-muted">Coordinate</div>
+              <div class="font-mono text-[11px] text-ink mt-0.5">${item.lat.toFixed(5)}° N, ${item.lon.toFixed(5)}° E</div>
+            </div>
+          </div>
+
+          ${paragrafi ? `<div>${paragrafi}</div>` : `<p class="text-sm italic text-muted">Descrizione storica non presente nel CSV.</p>`}
+
+          ${item.fonti ? `
+            <div class="mt-6 pt-4 border-t border-rule">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Riferimenti / Pagine</div>
+              <p class="text-xs text-muted leading-relaxed">${item.fonti}</p>
+            </div>
+          ` : ""}
+
+          <div class="mt-6">
+            <button type="button" onclick="centraSuSito('${item.id}')" class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-mono border border-rule hover:border-ink transition">
+              <span>Centra sulla mappa</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderElenco(datiFiltrati) {
+      const container = document.getElementById("listView");
+      if (datiFiltrati.length === 0) {
+        container.innerHTML = `<div class="p-6 text-sm text-muted">Nessun luogo corrisponde ai filtri selezionati.</div>`;
+        return;
+      }
+
+      container.innerHTML = datiFiltrati.map(item => {
+        const colore = getColorePopolazione(item.popolazione);
+        const isSelected = item.id === sitoSelezionatoId;
+        const snippet = item.testo_storico
+          ? item.testo_storico.slice(0, 125) + (item.testo_storico.length > 125 ? "…" : "")
+          : "";
+        return `
+          <button
+            type="button"
+            onclick="selezionaDaElenco('${item.id}')"
+            class="w-full text-left p-5 hover:bg-parchment/60 transition flex items-start gap-3 ${isSelected ? "bg-parchment/70" : ""}"
+          >
+            <span class="mt-1 shrink-0">${creaSvgCategoria(item.categoria, colore, 17)}</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-mono uppercase tracking-wider font-medium truncate" style="color:${colore}">${item.popolazione}</span>
+                <span class="text-[10px] font-mono text-muted shrink-0">${item.id}</span>
+              </div>
+              <div class="font-serif text-lg font-medium text-ink mt-0.5">${item.nome}</div>
+              ${item.periodo ? `<div class="text-[11px] font-mono text-muted mt-0.5">${item.periodo}</div>` : ""}
+              ${snippet ? `<div class="text-xs text-muted mt-1 line-clamp-2">${snippet}</div>` : ""}
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function centraSuSito(id) {
+      const item = dataset.find(d => d.id === id);
+      if (!item) return;
+      map.setView([item.lat, item.lon], 12, { animate: true });
+      const marker = markersById[id];
+      if (marker) {
+        marker.openPopup();
+      }
+    }
+
+    function selezionaDaElenco(id) {
+      sitoSelezionatoId = id;
+      mostraTab("detail");
+      aggiornaTutto();
+      centraSuSito(id);
+    }
+
+    function mostraTab(tab) {
+      document.body.classList.add("scheda");
+      const detailView = document.getElementById("detailView");
+      const listView = document.getElementById("listView");
+      const tabDetailBtn = document.getElementById("tabDetailBtn");
+      const tabListBtn = document.getElementById("tabListBtn");
+
+      if (tab === "detail") {
+        detailView.classList.remove("hidden");
+        listView.classList.add("hidden");
+        tabDetailBtn.classList.add("border-ink", "text-ink", "font-medium");
+        tabDetailBtn.classList.remove("border-transparent", "text-muted");
+        tabListBtn.classList.remove("border-ink", "text-ink", "font-medium");
+        tabListBtn.classList.add("border-transparent", "text-muted");
+      } else {
+        detailView.classList.add("hidden");
+        listView.classList.remove("hidden");
+        tabListBtn.classList.add("border-ink", "text-ink", "font-medium");
+        tabListBtn.classList.remove("border-transparent", "text-muted");
+        tabDetailBtn.classList.remove("border-ink", "text-ink", "font-medium");
+        tabDetailBtn.classList.add("border-transparent", "text-muted");
+      }
+    }
+
+    function aggiornaTutto(fitToFiltered = false) {
+      const filtrati = getDatiFiltrati();
+      if (filtrati.length > 0 && !filtrati.some(d => d.id === sitoSelezionatoId)) {
+        sitoSelezionatoId = filtrati[0].id;
+      }
+      document.getElementById("counterBadge").textContent = `${filtrati.length} ${filtrati.length === 1 ? "sito" : "siti"}`;
+      document.getElementById("listCount").textContent = filtrati.length;
+      renderFiltri();
+      renderMappa(filtrati);
+      renderDettaglio(filtrati);
+      renderElenco(filtrati);
+
+      if (fitToFiltered && filtrati.length > 0) {
+        const bounds = L.latLngBounds(filtrati.map(d => [d.lat, d.lon]));
+        map.fitBounds(bounds, { padding: [45, 45], maxZoom: 11 });
+      }
+    }
+
+    document.getElementById("tabDetailBtn").addEventListener("click", () => mostraTab("detail"));
+    document.getElementById("tabListBtn").addEventListener("click", () => mostraTab("list"));
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      queryRicerca = e.target.value;
+      aggiornaTutto();
+    });
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      resettaTuttiFiltri();
+      aggiornaTutto(true);
+    });
+    document.getElementById("resetZoomBtn").addEventListener("click", () => {
+      const filtrati = getDatiFiltrati();
+      const target = filtrati.length > 0 ? filtrati : dataset;
+      if (target.length > 0) {
+        const bounds = L.latLngBounds(target.map(d => [d.lat, d.lon]));
+        map.fitBounds(bounds, { padding: [45, 45], maxZoom: 10 });
+      } else {
+        map.setView([44.45, 8.45], 8, { animate: true });
+      }
+    });
+
+    setTimeout(() => map.invalidateSize(), 200);
+    window.addEventListener("resize", () => map.invalidateSize());
+
+    renderSezioneTribu();
+    caricaCsvDaUrl(CSV_DEFAULT_URL);
+  </script>
+  <script>
+    (() => {
+      const menu = document.getElementById("menu"), btn = document.getElementById("menuBtn"), body = document.body;
+      const apri = v => { menu.classList.toggle("on", v); btn.textContent = v ? "Chiudi" : "Indice"; btn.setAttribute("aria-expanded", v); };
+      btn.addEventListener("click", () => apri(!menu.classList.contains("on")));
+      menu.addEventListener("click", e => e.target.closest("a") && apri(false));
+      document.getElementById("chiudiScheda").addEventListener("click", () => body.classList.remove("scheda"));
+      document.getElementById("elencoBtn").addEventListener("click", () => mostraTab("list"));
+      addEventListener("keydown", e => { if (e.key === "Escape") { apri(false); body.classList.remove("scheda"); } });
+
+      /* lastre apribili: il testo resta nell'HTML */
+      const titolo = c => c.querySelector(":scope > h2, :scope > h3, :scope > div > h2, :scope > div > h3, :scope > div > h4");
+      const imposta = (c, v) => { c.classList.toggle("on", v); titolo(c).setAttribute("aria-expanded", v); };
+      function prepara() {
+        document.querySelectorAll("section[id^=page] article:not(.lastra)").forEach(c => {
+          const t = titolo(c);
+          if (!t || c.closest("#museiCardsGrid")) return;
+          c.classList.add("lastra"); t.classList.add("titolo-lastra"); t.tabIndex = 0; t.setAttribute("role", "button"); t.setAttribute("aria-expanded", "false");
+          if (!c.parentElement.querySelector(":scope > article.on")) imposta(c, true);
+        });
+      }
+      const commuta = e => { const t = e.target.closest(".titolo-lastra"); if (t) { const c = t.closest(".lastra"); imposta(c, !c.classList.contains("on")); } };
+      document.addEventListener("click", commuta);
+      document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".titolo-lastra")) { e.preventDefault(); commuta(e); } });
+      document.addEventListener("click", e => {
+        const a = e.target.closest('a[href^="#"]:not(.nav-link)'); if (a) e.preventDefault();
+        const c = a && document.getElementById(a.getAttribute("href").slice(1));
+        if (c && c.classList.contains("lastra")) imposta(c, true);
+        if (c) c.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      const pesa = () => document.querySelectorAll("#populationFilters .pop-btn").forEach(b => {
+        const s = b.querySelectorAll("span"), n = parseInt(s[s.length - 1].textContent.slice(1)), nome = s[s.length - 2];
+        if (b.dataset.pop !== "Tutte") nome.style.fontSize = Math.min(48, 17 + Math.sqrt(n) * 4.5) + "px";
+      });
+      new MutationObserver(pesa).observe(document.getElementById("populationFilters"), { childList: true });
+      pesa();
+      new MutationObserver(prepara).observe(document.querySelector("body"), { childList: true, subtree: true });
+      prepara();
+    })();
+  </script>
+</body>
+</html>
